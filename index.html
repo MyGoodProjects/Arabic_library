@@ -840,7 +840,8 @@
       width: 100%;
     }
     .reader-container.mode-stacked,
-    .reader-container.mode-practice {
+    .reader-container.lang-fa,
+    .reader-container.lang-ar {
       max-width: 820px;
     }
 
@@ -905,10 +906,21 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       margin-top: 16px;
       padding-top: 14px;
       border-top: 1px solid var(--border);
+    }
+    .chapter-toolbar-modes {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      max-width: 100%;
+    }
+    .chapter-toolbar-modes .segmented {
+      flex-wrap: wrap;
+      max-width: 100%;
     }
     .page-size-inline {
       display: inline-flex;
@@ -1083,7 +1095,8 @@
       padding-left: 24px;
     }
     .mode-stacked .paragraph-body,
-    .mode-practice .paragraph-body {
+    .lang-fa .paragraph-body,
+    .lang-ar .paragraph-body {
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -1091,6 +1104,13 @@
     .mode-stacked .col-fa {
       padding-top: 14px;
       border-top: 1px dashed var(--border);
+    }
+    .lang-fa .col-fa,
+    .lang-ar .col-ar {
+      border-left: none;
+      border-top: none;
+      padding-left: 0;
+      padding-top: 0;
     }
     .col-label {
       font-size: 11px;
@@ -1137,20 +1157,6 @@
     mark.hl-pink { background: var(--hl-pink); }
     mark.hl-has-note {
       border-bottom: 2px dotted var(--text-secondary);
-    }
-
-    /* Practice mode translation toggle */
-    .practice-toggle-wrap {
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-    }
-    .practice-fa-box {
-      margin-top: 10px;
-      padding: 14px 16px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      animation: fadeSlideIn 0.18s ease-out;
     }
 
     /* Standalone Paragraph Note */
@@ -2510,11 +2516,18 @@
           </button>
           <div class="dropdown-panel hidden" id="settingsDropdown">
             <div class="menu-section">
-              <div class="menu-label">حالت مطالعه</div>
+              <div class="menu-label">چیدمان مطالعه</div>
               <div class="segmented" id="layoutModeControl">
                 <button data-mode="side-by-side">دو ستونه</button>
                 <button data-mode="stacked">زیر هم</button>
-                <button data-mode="practice">تمرین</button>
+              </div>
+            </div>
+            <div class="menu-section">
+              <div class="menu-label">زبان نمایش</div>
+              <div class="segmented" id="langModeControl">
+                <button data-lang-mode="fa">فقط فارسی</button>
+                <button data-lang-mode="ar">فقط عربی</button>
+                <button data-lang-mode="both">هم فارسی و هم عربی</button>
               </div>
             </div>
             <div class="menu-section">
@@ -3466,6 +3479,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       const DEFAULT_PREFS = {
         theme: "light",
         layoutMode: "side-by-side",
+        langMode: "both",
         arSize: 24,
         faSize: 16,
         arFont: "Amiri",
@@ -3500,7 +3514,6 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         notesScope: "current",
         notesColorFilter: "all",
         notesOnlyWithText: false,
-        practiceRevealed: new Set(),
         pendingImportSections: null,
         pendingRestoreData: null,
         activeMultiSelection: null,
@@ -4204,8 +4217,16 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         if ($("arFontSelect")) $("arFontSelect").value = arFontKey;
         if ($("faFontSelect")) $("faFontSelect").value = faFontKey;
 
+        const effectiveLayout = state.prefs.layoutMode === "stacked" ? "stacked" : "side-by-side";
+        const effectiveLang = (state.prefs.langMode === "fa" || state.prefs.langMode === "ar") ? state.prefs.langMode : "both";
+        state.prefs.layoutMode = effectiveLayout;
+        state.prefs.langMode = effectiveLang;
+
         document.querySelectorAll("#layoutModeControl button").forEach(btn => {
-          btn.classList.toggle("active", btn.dataset.mode === state.prefs.layoutMode);
+          btn.classList.toggle("active", btn.dataset.mode === effectiveLayout);
+        });
+        document.querySelectorAll("#langModeControl button").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.langMode === effectiveLang);
         });
         document.querySelectorAll("#pageSizeControl button").forEach(btn => {
           btn.classList.toggle("active", Number(btn.dataset.size) === Number(state.prefs.pageSize));
@@ -4216,8 +4237,8 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
 
         $("sidebar").classList.toggle("collapsed", !state.prefs.sidebarOpen);
         const rc = $("readerContainer");
-        rc.classList.remove("mode-side-by-side", "mode-stacked", "mode-practice");
-        rc.classList.add(`mode-${state.prefs.layoutMode}`);
+        rc.classList.remove("mode-side-by-side", "mode-stacked", "mode-practice", "lang-fa", "lang-ar", "lang-both");
+        rc.classList.add(`mode-${effectiveLayout}`, `lang-${effectiveLang}`);
       }
 
       /* =====================================================================
@@ -4675,7 +4696,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         hero.innerHTML = `
           <div class="bookshelf-hero-text">
             <h1>کتابخانه دوزبانه عربی — فارسی</h1>
-            <p>هر کتاب عربی با ترجمه فارسی را اضافه و مدیریت کنید؛ از متون کلاسیک و دعا تا شعر، داستان و مقاله‌ها — با هایلایت، یادداشت، نشانک، حالت تمرین و واژه‌نامه آفلاین.</p>
+            <p>هر کتاب عربی با ترجمه فارسی را اضافه و مدیریت کنید؛ از متون کلاسیک و دعا تا شعر، داستان و مقاله‌ها — با هایلایت، یادداشت، نشانک، نمایش فارسی/عربی و واژه‌نامه آفلاین.</p>
             <div class="bookshelf-stats">
               <span class="badge badge-accent">${toFaDigits(state.books.length)} کتاب</span>
               <span class="badge">${toFaDigits(totalChapters)} بخش</span>
@@ -5344,8 +5365,12 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       function renderReader() {
         const container = $("readerContainer");
         container.innerHTML = "";
-        container.classList.remove("mode-side-by-side", "mode-stacked", "mode-practice");
-        container.classList.add(`mode-${state.prefs.layoutMode}`);
+        const effectiveLayout = state.prefs.layoutMode === "stacked" ? "stacked" : "side-by-side";
+        const effectiveLang = (state.prefs.langMode === "fa" || state.prefs.langMode === "ar") ? state.prefs.langMode : "both";
+        state.prefs.layoutMode = effectiveLayout;
+        state.prefs.langMode = effectiveLang;
+        container.classList.remove("mode-side-by-side", "mode-stacked", "mode-practice", "lang-fa", "lang-ar", "lang-both");
+        container.classList.add(`mode-${effectiveLayout}`, `lang-${effectiveLang}`);
 
         const ch = getChapterById(state.currentChapterId);
         const activeBook = state.currentBookId ? getBookById(state.currentBookId) : null;
@@ -5411,10 +5436,16 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           </div>
           ${ch.sourceNote ? `<p class="chapter-source-note">${escapeHtml(ch.sourceNote)}</p>` : ""}
           <div class="chapter-toolbar">
-            <div class="segmented" id="inlineLayoutSwitcher">
-              <button data-mode="side-by-side" class="${state.prefs.layoutMode === "side-by-side" ? "active" : ""}">دو ستونه</button>
-              <button data-mode="stacked" class="${state.prefs.layoutMode === "stacked" ? "active" : ""}">زیر هم</button>
-              <button data-mode="practice" class="${state.prefs.layoutMode === "practice" ? "active" : ""}">حالت تمرین</button>
+            <div class="chapter-toolbar-modes">
+              <div class="segmented" id="inlineLayoutSwitcher">
+                <button data-mode="side-by-side" class="${effectiveLayout === "side-by-side" ? "active" : ""}">دو ستونه</button>
+                <button data-mode="stacked" class="${effectiveLayout === "stacked" ? "active" : ""}">زیر هم</button>
+              </div>
+              <div class="segmented" id="inlineLangSwitcher">
+                <button data-lang-mode="fa" class="${effectiveLang === "fa" ? "active" : ""}">فقط فارسی</button>
+                <button data-lang-mode="ar" class="${effectiveLang === "ar" ? "active" : ""}">فقط عربی</button>
+                <button data-lang-mode="both" class="${effectiveLang === "both" ? "active" : ""}">هم فارسی و هم عربی</button>
+              </div>
             </div>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
               <button class="btn btn-secondary btn-sm" id="btnOpenShareCard">
@@ -5430,13 +5461,20 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
                   <option value="0" ${pageSize === 0 ? "selected" : ""}>همه</option>
                 </select>
               </label>
-              ${state.prefs.layoutMode === "practice" ? `<button class="btn btn-secondary btn-sm" id="btnToggleAllTranslations">${areAllTranslationsRevealed(ch) ? "پنهان کردن همه ترجمه‌ها" : "نمایش همه ترجمه‌ها"}</button>` : ""}
             </div>
           </div>
         `;
         headerCard.querySelectorAll("#inlineLayoutSwitcher button").forEach(btn => {
           btn.addEventListener("click", () => {
             state.prefs.layoutMode = btn.dataset.mode;
+            savePrefs();
+            applyPrefsUI();
+            renderReader();
+          });
+        });
+        headerCard.querySelectorAll("#inlineLangSwitcher button").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.prefs.langMode = btn.dataset.langMode;
             savePrefs();
             applyPrefsUI();
             renderReader();
@@ -5456,18 +5494,6 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         const showBmHeaderBtn = headerCard.querySelector("#btnHeaderShowBookmarks");
         if (showBmHeaderBtn) {
           showBmHeaderBtn.addEventListener("click", () => openBookmarksSidebarForChapter(ch.id));
-        }
-        const toggleAllBtn = headerCard.querySelector("#btnToggleAllTranslations");
-        if (toggleAllBtn) {
-          toggleAllBtn.addEventListener("click", () => {
-            const allOpen = areAllTranslationsRevealed(ch);
-            allParagraphs.forEach(p => {
-              const key = pNoteId(ch.id, p.id);
-              if (allOpen) state.practiceRevealed.delete(key);
-              else state.practiceRevealed.add(key);
-            });
-            renderReader();
-          });
         }
         container.appendChild(headerCard);
 
@@ -5492,21 +5518,25 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
 
           const parsedHeading = parseHeadingField(p.heading);
           if (parsedHeading) {
-            const subheading = document.createElement("div");
-            subheading.className = "paragraph-subheading";
-            if (parsedHeading.ar) {
-              const hAr = document.createElement("div");
-              hAr.className = "subheading-ar";
-              hAr.textContent = parsedHeading.ar;
-              subheading.appendChild(hAr);
+            const showHAr = effectiveLang !== "fa" && parsedHeading.ar;
+            const showHFa = effectiveLang !== "ar" && parsedHeading.fa;
+            if (showHAr || showHFa) {
+              const subheading = document.createElement("div");
+              subheading.className = "paragraph-subheading";
+              if (showHAr) {
+                const hAr = document.createElement("div");
+                hAr.className = "subheading-ar";
+                hAr.textContent = parsedHeading.ar;
+                subheading.appendChild(hAr);
+              }
+              if (showHFa) {
+                const hFa = document.createElement("div");
+                hFa.className = "subheading-fa";
+                hFa.textContent = parsedHeading.fa;
+                subheading.appendChild(hFa);
+              }
+              card.appendChild(subheading);
             }
-            if (parsedHeading.fa) {
-              const hFa = document.createElement("div");
-              hFa.className = "subheading-fa";
-              hFa.textContent = parsedHeading.fa;
-              subheading.appendChild(hFa);
-            }
-            card.appendChild(subheading);
           }
 
           const head = document.createElement("div");
@@ -5533,55 +5563,25 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           body.className = "paragraph-body";
 
           // Arabic Column
-          const colAr = document.createElement("div");
-          colAr.className = "col-ar";
-          const lblAr = document.createElement("div");
-          lblAr.className = "col-label";
-          lblAr.textContent = "متن عربی";
-          const txtAr = document.createElement("div");
-          txtAr.className = "text-ar";
-          txtAr.dataset.chapterId = ch.id;
-          txtAr.dataset.paragraphId = p.id;
-          txtAr.dataset.lang = "ar";
-          txtAr.appendChild(buildHighlightedFragment(p.ar || "", arHighlights));
-          colAr.appendChild(lblAr);
-          colAr.appendChild(txtAr);
-          body.appendChild(colAr);
+          if (effectiveLang !== "fa") {
+            const colAr = document.createElement("div");
+            colAr.className = "col-ar";
+            const lblAr = document.createElement("div");
+            lblAr.className = "col-label";
+            lblAr.textContent = "متن عربی";
+            const txtAr = document.createElement("div");
+            txtAr.className = "text-ar";
+            txtAr.dataset.chapterId = ch.id;
+            txtAr.dataset.paragraphId = p.id;
+            txtAr.dataset.lang = "ar";
+            txtAr.appendChild(buildHighlightedFragment(p.ar || "", arHighlights));
+            colAr.appendChild(lblAr);
+            colAr.appendChild(txtAr);
+            body.appendChild(colAr);
+          }
 
           // Persian Column
-          if (state.prefs.layoutMode === "practice") {
-            const revealed = state.practiceRevealed.has(pKey);
-            const wrap = document.createElement("div");
-            wrap.className = "practice-toggle-wrap";
-            const tgl = document.createElement("button");
-            tgl.className = "btn btn-secondary btn-sm";
-            tgl.textContent = revealed ? "پنهان کردن ترجمه فارسی" : "نمایش ترجمه فارسی";
-            wrap.appendChild(tgl);
-
-            const faBox = document.createElement("div");
-            faBox.className = `practice-fa-box${revealed ? "" : " hidden"}`;
-            const txtFa = document.createElement("div");
-            txtFa.className = "text-fa";
-            txtFa.dataset.chapterId = ch.id;
-            txtFa.dataset.paragraphId = p.id;
-            txtFa.dataset.lang = "fa";
-            txtFa.appendChild(buildHighlightedFragment(p.fa || "", faHighlights));
-            faBox.appendChild(txtFa);
-            wrap.appendChild(faBox);
-
-            tgl.addEventListener("click", () => {
-              if (state.practiceRevealed.has(pKey)) {
-                state.practiceRevealed.delete(pKey);
-                faBox.classList.add("hidden");
-                tgl.textContent = "نمایش ترجمه فارسی";
-              } else {
-                state.practiceRevealed.add(pKey);
-                faBox.classList.remove("hidden");
-                tgl.textContent = "پنهان کردن ترجمه فارسی";
-              }
-            });
-            body.appendChild(wrap);
-          } else {
+          if (effectiveLang !== "ar") {
             const colFa = document.createElement("div");
             colFa.className = "col-fa";
             const lblFa = document.createElement("div");
@@ -5650,10 +5650,6 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         }
       }
 
-      function areAllTranslationsRevealed(ch) {
-        if (!ch.paragraphs || !ch.paragraphs.length) return false;
-        return ch.paragraphs.every(p => state.practiceRevealed.has(pNoteId(ch.id, p.id)));
-      }
 
       function refreshParagraphBlock(chapterId, paragraphId, lang) {
         const el = document.querySelector(`.text-${lang}[data-chapter-id="${CSS.escape(chapterId)}"][data-paragraph-id="${CSS.escape(paragraphId)}"]`);
@@ -7696,6 +7692,14 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           applyPrefsUI();
           renderReader();
         });
+        $("langModeControl").addEventListener("click", (e) => {
+          const btn = e.target.closest("button");
+          if (!btn) return;
+          state.prefs.langMode = btn.dataset.langMode;
+          savePrefs();
+          applyPrefsUI();
+          renderReader();
+        });
         $("pageSizeControl").addEventListener("click", (e) => {
           const btn = e.target.closest("button");
           if (!btn) return;
@@ -8593,7 +8597,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       const st = window.__libraryApp.getState();
       const prefs = {};
       const srcPrefs = st.prefs || {};
-      const allowedPrefKeys = ["theme", "layoutMode", "pageSize", "arSize", "faSize", "arFont", "faFont", "sidebarOpen", "lastHighlightColor"];
+      const allowedPrefKeys = ["theme", "layoutMode", "langMode", "pageSize", "arSize", "faSize", "arFont", "faFont", "sidebarOpen", "lastHighlightColor"];
       allowedPrefKeys.forEach(k => {
         if (k in srcPrefs) prefs[k] = srcPrefs[k];
       });
