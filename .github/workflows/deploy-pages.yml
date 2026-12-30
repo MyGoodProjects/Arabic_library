@@ -37,32 +37,8 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Inject Firebase config from GitHub Secret
-        env:
-          FIREBASE_CONFIG_JSON: ${{ secrets.FIREBASE_CONFIG_JSON }}
-        run: |
-          if [ -z "$FIREBASE_CONFIG_JSON" ]; then
-            echo "::error::Secret FIREBASE_CONFIG_JSON is missing. Add it under Settings -> Secrets and variables -> Actions, then re-run this workflow."
-            exit 1
-          fi
-          node -e '
-            try {
-              const raw = process.env.FIREBASE_CONFIG_JSON.trim();
-              const cfg = JSON.parse(raw);
-              for (const k of ["projectId", "firestoreDatabaseId", "apiKey", "authDomain", "appId"]) {
-                if (!cfg[k]) {
-                  console.log("::error::Missing required field in FIREBASE_CONFIG_JSON: " + k);
-                  process.exit(1);
-                }
-              }
-            } catch (e) {
-              console.log("::error::FIREBASE_CONFIG_JSON is not valid JSON: " + e.message);
-              process.exit(1);
-            }
-          '
-          printf '%s' "$FIREBASE_CONFIG_JSON" > dist/firebase-applet-config.json
-          touch dist/.nojekyll
-          echo "Firebase config injected into dist/firebase-applet-config.json"
+      - name: Prepare Pages output
+        run: touch dist/.nojekyll
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

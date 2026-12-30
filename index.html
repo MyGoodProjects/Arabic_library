@@ -2258,196 +2258,6 @@
 
     .btn-library-nav.is-hidden-desktop-text .lib-nav-label { display: inline; }
 
-    /* Account & Cloud Sync UI */
-    .account-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      height: 36px;
-      padding: 0 11px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      white-space: nowrap;
-    }
-    .account-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-    .account-btn.signed-in {
-      padding: 0 9px 0 6px;
-    }
-    .account-btn svg {
-      width: 17px;
-      height: 17px;
-      flex-shrink: 0;
-    }
-    .account-avatar {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      background: var(--accent);
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-    .account-profile-card {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 14px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 14px;
-    }
-    .account-profile-card .account-avatar {
-      width: 46px;
-      height: 46px;
-      font-size: 18px;
-    }
-    .account-profile-info {
-      min-width: 0;
-      flex: 1;
-    }
-    .account-profile-name {
-      font-weight: 700;
-      font-size: 14.5px;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .account-profile-email {
-      font-size: 12px;
-      color: var(--text-muted);
-      direction: ltr;
-      text-align: right;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .account-stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .account-stat {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 8px;
-      text-align: center;
-    }
-    .account-stat strong {
-      display: block;
-      font-size: 16px;
-      color: var(--accent);
-    }
-    .account-stat span {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-    .sync-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .sync-actions .btn {
-      width: 100%;
-      justify-content: center;
-    }
-    .sync-note {
-      font-size: 12px;
-      line-height: 1.65;
-      color: var(--text-muted);
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-top: 12px;
-    }
-    .google-signin-btn {
-      width: 100%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 11px 16px;
-      border-radius: 11px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-    .google-signin-btn:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-    .google-signin-btn:disabled {
-      opacity: 0.6;
-      cursor: wait;
-    }
-    .google-signin-btn svg {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-    }
-    .account-signedout-box {
-      text-align: center;
-      padding: 8px 2px 4px;
-    }
-    .account-signedout-icon {
-      width: 52px;
-      height: 52px;
-      margin: 0 auto 12px;
-      border-radius: 16px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .account-signedout-icon svg {
-      width: 26px;
-      height: 26px;
-    }
-    .account-signedout-box h3 {
-      margin: 0 0 8px;
-      font-size: 16px;
-      color: var(--text);
-    }
-    .account-signedout-box p {
-      margin: 0 0 18px;
-      font-size: 13px;
-      line-height: 1.75;
-      color: var(--text-muted);
-    }
-    .account-last-sync {
-      font-size: 12px;
-      color: var(--text-muted);
-      text-align: center;
-      margin-bottom: 10px;
-    }
     .badge-public {
       background: #e3f0fa;
       color: #155c92;
@@ -2458,48 +2268,6 @@
       color: #7cc4fa;
       border-color: rgba(124, 196, 250, 0.25);
     }
-    .admin-role-badge {
-      display: inline-flex;
-      align-items: center;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--gold-soft, rgba(184, 134, 11, 0.14));
-      color: var(--gold);
-      border: 1px solid rgba(184, 134, 11, 0.28);
-      margin-right: 6px;
-      vertical-align: middle;
-    }
-    .admin-publish-box {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(21, 92, 146, 0.28);
-      background: rgba(21, 92, 146, 0.06);
-      cursor: pointer;
-    }
-    .admin-publish-box input[type="checkbox"] {
-      margin-top: 3px;
-      accent-color: var(--accent);
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
-    .admin-publish-box strong {
-      display: block;
-      font-size: 13px;
-      color: var(--text);
-    }
-    .admin-publish-box small {
-      display: block;
-      font-size: 11.5px;
-      color: var(--text-muted);
-      line-height: 1.5;
-      margin-top: 2px;
-    }
 
     @media (max-width: 820px) {
       .bookshelf-hero { padding: 18px; }
@@ -2508,8 +2276,6 @@
       .new-book-inline { grid-template-columns: 1fr; }
       .btn-library-nav .lib-nav-label { display: none; }
       .btn-library-nav { padding: 0 9px; }
-      .account-btn .account-label { display: none; }
-      .account-btn { padding: 0 8px; }
     }
   </style>
 </head>
@@ -2647,6 +2413,10 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
               بازیابی فایل پشتیبان (JSON)
             </button>
+            <button class="menu-item" id="btnExportGithubCatalog">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              خروجی کاتالوگ عمومی گیت‌هاب (catalog.json)
+            </button>
             <div class="menu-section">
               <div class="menu-label">خروجی یادداشت‌ها و هایلایت‌ها</div>
               <button class="menu-item" id="btnExportNotesHtml">
@@ -2660,14 +2430,6 @@
             </div>
           </div>
         </div>
-
-        <!-- Account & Cloud Sync -->
-        <button class="account-btn" id="btnAccountMenu" title="حساب کاربری و همگام‌سازی ابری" aria-label="حساب کاربری و همگام‌سازی ابری">
-          <span id="accountBtnIcon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          </span>
-          <span class="account-label" id="accountBtnLabel">ورود</span>
-        </button>
       </div>
     </header>
 
@@ -2890,15 +2652,6 @@
         <div class="form-field" style="margin-bottom:0">
           <label>رنگ جلد در کتابخانه:</label>
           <div class="color-palette-row" id="bookColorPalette"></div>
-        </div>
-        <div class="form-field hidden" id="bookIsPublicGroup" style="margin-top:14px;margin-bottom:0;">
-          <label class="admin-publish-box" for="bookIsPublicInput">
-            <input type="checkbox" id="bookIsPublicInput" />
-            <span>
-              <strong>انتشار عمومی برای همه کاربران (مدیریت)</strong>
-              <small>این کتاب و تمام فصل‌هایش برای همه بازدیدکنندگان و کاربران نمایش داده می‌شود؛ یادداشت‌ها و هایلایت‌های هر کاربر کاملاً خصوصی می‌ماند.</small>
-            </span>
-          </label>
         </div>
       </div>
       <div class="modal-footer">
@@ -3223,76 +2976,6 @@
       <div class="modal-footer">
         <button class="btn btn-secondary" data-close="confirmModal">انصراف</button>
         <button class="btn btn-danger" id="btnConfirmAction">تأیید</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL: ACCOUNT & CLOUD SYNC ==================== -->
-  <div class="modal-overlay hidden" id="accountModal">
-    <div class="modal modal-sm">
-      <div class="modal-header">
-        <h2 class="modal-title">حساب کاربری و همگام‌سازی</h2>
-        <button class="icon-btn" data-close="accountModal" aria-label="بستن">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <div class="modal-body">
-        <div id="accountSignedOutView" class="account-signedout-box">
-          <div class="account-signedout-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-          </div>
-          <h3>ذخیره و دسترسی روی همه دستگاه‌ها</h3>
-          <p>با ورود به حساب گوگل خود، تمام کتاب‌ها، فصل‌ها، هایلایت‌ها، یادداشت‌ها، نشانک‌ها، واژه‌نامه و محل آخرین مطالعه به‌صورت خصوصی ذخیره و روی موبایل و رایانه همگام‌سازی می‌شوند.</p>
-          <button class="google-signin-btn" id="btnGoogleSignIn" type="button">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
-              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
-              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
-              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
-            </svg>
-            <span>ورود با حساب گوگل</span>
-          </button>
-          <div class="sync-note">اطلاعات هر کاربر کاملاً خصوصی است و فقط خودتان با حساب گوگلتان به آن‌ها دسترسی دارید.</div>
-          <div id="accountSignedOutFeedback" style="margin-top:12px;"></div>
-        </div>
-
-        <div id="accountSignedInView" class="hidden">
-          <div class="account-profile-card">
-            <div id="accountProfileAvatarWrap"></div>
-            <div class="account-profile-info">
-              <div class="account-profile-name" id="accountProfileName">کاربر</div>
-              <div class="account-profile-email" id="accountProfileEmail"></div>
-            </div>
-          </div>
-
-          <div class="account-stats-grid">
-            <div class="account-stat">
-              <strong id="syncStatBooks">۰</strong>
-              <span>کتاب</span>
-            </div>
-            <div class="account-stat">
-              <strong id="syncStatChapters">۰</strong>
-              <span>فصل</span>
-            </div>
-            <div class="account-stat">
-              <strong id="syncStatHighlights">۰</strong>
-              <span>هایلایت</span>
-            </div>
-          </div>
-
-          <div class="account-last-sync" id="accountLastSyncText">آماده همگام‌سازی</div>
-
-          <div class="sync-actions">
-            <button class="btn btn-primary" id="btnCloudSyncNow" type="button">همگام‌سازی الان (ادغام هوشمند)</button>
-            <button class="btn btn-secondary" id="btnCloudPullReplace" type="button">بارگذاری از ابر (جایگزینی محلی)</button>
-            <button class="btn btn-secondary" id="btnCloudPushAll" type="button">ارسال تمام اطلاعات این دستگاه به ابر</button>
-          </div>
-          <div id="accountSyncFeedback" style="margin-top:10px;"></div>
-        </div>
-      </div>
-      <div class="modal-footer" id="accountModalFooter">
-        <button class="btn btn-danger hidden" id="btnGoogleSignOut" type="button">خروج از حساب</button>
-        <button class="btn btn-secondary" data-close="accountModal">بستن</button>
       </div>
     </div>
   </div>
@@ -3765,9 +3448,6 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         } catch (err) {
           console.warn("Unable to save prefs:", err);
         }
-        if (window.__cloudSync && !window.__cloudSync.isApplyingRemote()) {
-          window.__cloudSync.scheduleMetaSync();
-        }
       }
 
       function getBookById(id) {
@@ -3791,16 +3471,11 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       }
 
       function canEditBook(book) {
-        if (!book) return false;
-        return !book.isPublic || !!state.isAdmin;
+        return !!book;
       }
 
       function canEditChapter(ch) {
-        if (!ch) return false;
-        if (ch.isPublic) return !!state.isAdmin;
-        const parent = getBookById(ch.bookId);
-        if (parent && parent.isPublic) return !!state.isAdmin;
-        return true;
+        return !!ch;
       }
 
       function pNoteId(chapterId, paragraphId) {
@@ -3873,46 +3548,31 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         });
       }
 
-      function dbPut(storeName, item, skipCloud = false) {
+      function dbPut(storeName, item) {
         return new Promise((resolve, reject) => {
           const tx = state.db.transaction(storeName, "readwrite");
           tx.objectStore(storeName).put(item);
-          tx.oncomplete = () => {
-            if (!skipCloud && window.__cloudSync && !window.__cloudSync.isApplyingRemote()) {
-              window.__cloudSync.onLocalPut(storeName, item);
-            }
-            resolve(item);
-          };
+          tx.oncomplete = () => resolve(item);
           tx.onerror = () => reject(tx.error);
         });
       }
 
-      function dbPutMany(storeName, items, skipCloud = false) {
+      function dbPutMany(storeName, items) {
         return new Promise((resolve, reject) => {
           if (!items.length) return resolve();
           const tx = state.db.transaction(storeName, "readwrite");
           const store = tx.objectStore(storeName);
           items.forEach(item => store.put(item));
-          tx.oncomplete = () => {
-            if (!skipCloud && window.__cloudSync && !window.__cloudSync.isApplyingRemote()) {
-              window.__cloudSync.onLocalPutMany(storeName, items);
-            }
-            resolve();
-          };
+          tx.oncomplete = () => resolve();
           tx.onerror = () => reject(tx.error);
         });
       }
 
-      function dbDelete(storeName, key, skipCloud = false) {
+      function dbDelete(storeName, key) {
         return new Promise((resolve, reject) => {
           const tx = state.db.transaction(storeName, "readwrite");
           tx.objectStore(storeName).delete(key);
-          tx.oncomplete = () => {
-            if (!skipCloud && window.__cloudSync && !window.__cloudSync.isApplyingRemote()) {
-              window.__cloudSync.onLocalDelete(storeName, key);
-            }
-            resolve();
-          };
+          tx.oncomplete = () => resolve();
           tx.onerror = () => reject(tx.error);
         });
       }
@@ -3927,14 +3587,8 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       }
 
       async function dbDeleteChapterCascade(chapterId) {
-        const ch = getChapterById(chapterId);
-        const isPublicCh = !!(ch && ch.isPublic);
         const hlIds = state.highlights.filter(h => h.chapterId === chapterId).map(h => h.id);
         const pnIds = state.paragraphNotes.filter(n => n.chapterId === chapterId).map(n => n.id);
-        const skipCloudInTx = isPublicCh && window.__cloudSync && !window.__cloudSync.isApplyingRemote();
-        if (skipCloudInTx) {
-          await window.__cloudSync.onDeleteChapterCascade(chapterId, hlIds, pnIds, true);
-        }
         return new Promise((resolve, reject) => {
           const tx = state.db.transaction(["chapters", "highlights", "paragraphNotes"], "readwrite");
           tx.objectStore("chapters").delete(chapterId);
@@ -3942,27 +3596,16 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           hlIds.forEach(id => hlStore.delete(id));
           const pnStore = tx.objectStore("paragraphNotes");
           pnIds.forEach(id => pnStore.delete(id));
-          tx.oncomplete = () => {
-            if (!skipCloudInTx && window.__cloudSync && !window.__cloudSync.isApplyingRemote()) {
-              window.__cloudSync.onDeleteChapterCascade(chapterId, hlIds, pnIds, isPublicCh);
-            }
-            resolve();
-          };
+          tx.oncomplete = () => resolve();
           tx.onerror = () => reject(tx.error);
         });
       }
 
       async function dbDeleteBookCascade(bookId) {
-        const book = getBookById(bookId);
-        const isPublicBook = !!(book && book.isPublic);
         const chIds = state.chapters.filter(c => c.bookId === bookId).map(c => c.id);
         const chIdSet = new Set(chIds);
         const hlIds = state.highlights.filter(h => chIdSet.has(h.chapterId)).map(h => h.id);
         const pnIds = state.paragraphNotes.filter(n => chIdSet.has(n.chapterId)).map(n => n.id);
-        const skipCloudInTx = isPublicBook && window.__cloudSync && !window.__cloudSync.isApplyingRemote();
-        if (skipCloudInTx) {
-          await window.__cloudSync.onDeleteBookCascade(bookId, chIds, hlIds, pnIds, true);
-        }
         return new Promise((resolve, reject) => {
           const tx = state.db.transaction(["books", "chapters", "highlights", "paragraphNotes"], "readwrite");
           tx.objectStore("books").delete(bookId);
@@ -3972,12 +3615,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           hlIds.forEach(id => hlStore.delete(id));
           const pnStore = tx.objectStore("paragraphNotes");
           pnIds.forEach(id => pnStore.delete(id));
-          tx.oncomplete = () => {
-            if (!skipCloudInTx && window.__cloudSync && !window.__cloudSync.isApplyingRemote()) {
-              window.__cloudSync.onDeleteBookCascade(bookId, chIds, hlIds, pnIds, isPublicBook);
-            }
-            resolve();
-          };
+          tx.oncomplete = () => resolve();
           tx.onerror = () => reject(tx.error);
         });
       }
@@ -4040,10 +3678,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       async function persistChapterProgressMeta() {
         if (!state.db) return;
         try {
-          await dbPut("meta", { key: "chapterProgress", value: state.chapterProgress }, true);
-          if (window.__cloudSync && !window.__cloudSync.isApplyingRemote()) {
-            window.__cloudSync.scheduleMetaSync();
-          }
+          await dbPut("meta", { key: "chapterProgress", value: state.chapterProgress });
         } catch (err) {
           console.warn("Chapter progress save failed:", err);
         }
@@ -4052,10 +3687,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       async function persistBookmarksMeta() {
         if (!state.db) return;
         try {
-          await dbPut("meta", { key: "bookmarks", value: state.bookmarks }, true);
-          if (window.__cloudSync && !window.__cloudSync.isApplyingRemote()) {
-            window.__cloudSync.scheduleBookmarksSync();
-          }
+          await dbPut("meta", { key: "bookmarks", value: state.bookmarks });
         } catch (err) {
           console.warn("Bookmarks save failed:", err);
         }
@@ -4097,12 +3729,9 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         if (!state.db) return;
         try {
           await Promise.all([
-            dbPut("meta", { key: "readingProgress", value: state.readingProgress }, true),
-            dbPut("meta", { key: "chapterProgress", value: state.chapterProgress }, true)
+            dbPut("meta", { key: "readingProgress", value: state.readingProgress }),
+            dbPut("meta", { key: "chapterProgress", value: state.chapterProgress })
           ]);
-          if (window.__cloudSync && !window.__cloudSync.isApplyingRemote()) {
-            window.__cloudSync.scheduleMetaSync();
-          }
         } catch (err) {
           console.warn("Progress save failed:", err);
         }
@@ -4913,7 +4542,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
                     <button class="mini-btn" data-act="edit" title="ویرایش مشخصات کتاب">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
                     </button>
-                    <button class="mini-btn danger" data-act="delete" title="${book.isPublic ? "حذف کتاب عمومی برای همه کاربران" : "حذف این کتاب"}">
+                    <button class="mini-btn danger" data-act="delete" title="${book.isPublic ? "حذف از این مرورگر (برای حذف همیشگی از catalog.json بردارید)" : "حذف این کتاب"}">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/></svg>
                     </button>
                   ` : `<span style="font-size:11.5px;color:var(--text-muted);">کتابخانه عمومی</span>`}
@@ -4970,22 +4599,12 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
 
       function openBookFormModal(bookId = null) {
         const book = bookId ? getBookById(bookId) : null;
-        if (book && !canEditBook(book)) {
-          showToast("فقط مدیر می‌تواند کتاب‌های عمومی را ویرایش کند.", "error");
-          return;
-        }
         state.editingBookId = book ? book.id : null;
         $("bookFormModalTitle").textContent = book ? "ویرایش مشخصات کتاب" : "افزودن کتاب جدید";
         $("bookTitleInput").value = book ? (book.title || "") : "";
         $("bookAuthorInput").value = book ? (book.author || "") : "";
         $("bookCategoryInput").value = book ? (book.category || "") : "";
         $("bookDescInput").value = book ? (book.description || "") : "";
-        const pubGroup = $("bookIsPublicGroup");
-        const pubInput = $("bookIsPublicInput");
-        if (pubGroup && pubInput) {
-          pubGroup.classList.toggle("hidden", !state.isAdmin);
-          pubInput.checked = !!(book && book.isPublic);
-        }
         state.selectedBookColor = book ? (book.coverColor || "emerald") : BOOK_COLORS[state.books.length % BOOK_COLORS.length].id;
         renderBookColorPalette();
         openModal("bookFormModal");
@@ -5004,38 +4623,20 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         const category = $("bookCategoryInput").value.trim();
         const description = $("bookDescInput").value.trim();
         const coverColor = state.selectedBookColor || "emerald";
-        const wantsPublic = !!(state.isAdmin && $("bookIsPublicInput") && $("bookIsPublicInput").checked);
 
         if (state.editingBookId) {
           const book = getBookById(state.editingBookId);
           if (!book) return;
-          if (!canEditBook(book)) {
-            showToast("فقط مدیر می‌تواند کتاب‌های عمومی را ویرایش کند.", "error");
-            return;
-          }
-          const wasPublic = !!book.isPublic;
           book.title = title;
           book.author = author;
           book.category = category;
           book.description = description;
           book.coverColor = coverColor;
-          book.isPublic = wantsPublic;
           book.updatedAt = now;
-          const visibilityChanged = wasPublic !== wantsPublic;
-          if (visibilityChanged) {
-            const bookChs = getChaptersForBook(book.id);
-            bookChs.forEach(c => { c.isPublic = wantsPublic; c.updatedAt = now; });
-            await dbPut("books", book, true);
-            await dbPutMany("chapters", bookChs, true);
-            if (window.__cloudSync) {
-              await window.__cloudSync.onBookVisibilityChanged(book, wasPublic, bookChs);
-            }
-          } else {
-            await dbPut("books", book);
-          }
+          await dbPut("books", book);
           closeModal("bookFormModal");
           renderCurrentView();
-          showToast(wantsPublic ? "کتاب عمومی ذخیره و برای همه کاربران به‌روزرسانی شد." : "مشخصات کتاب به‌روزرسانی شد.", "success");
+          showToast("مشخصات کتاب به‌روزرسانی شد.", "success");
         } else {
           const nextOrder = state.books.length ? Math.max(...state.books.map(b => Number(b.order) || 0)) + 1 : 0;
           const newBook = {
@@ -5045,7 +4646,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
             category,
             description,
             coverColor,
-            isPublic: wantsPublic,
+            isPublic: false,
             isSample: false,
             order: nextOrder,
             createdAt: now,
@@ -5054,7 +4655,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           await dbPut("books", newBook);
           state.books.push(newBook);
           closeModal("bookFormModal");
-          showToast(wantsPublic ? `کتاب عمومی «${title}» برای همه کاربران منتشر شد.` : `کتاب «${title}» به کتابخانه اضافه شد.`, "success");
+          showToast(`کتاب «${title}» به کتابخانه اضافه شد.`, "success");
           await openBook(newBook.id);
         }
       }
@@ -5063,28 +4664,22 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         const idx = state.books.findIndex(b => b.id === bookId);
         const target = idx + delta;
         if (idx < 0 || target < 0 || target >= state.books.length) return;
-        const movingBook = state.books[idx];
-        if (!canEditBook(movingBook)) return;
         const [item] = state.books.splice(idx, 1);
         state.books.splice(target, 0, item);
         state.books.forEach((b, i) => { b.order = i; });
-        await dbPutMany("books", state.books.filter(canEditBook));
+        await dbPutMany("books", state.books);
         renderCurrentView();
       }
 
       function confirmDeleteBook(bookId) {
         const book = getBookById(bookId);
         if (!book) return;
-        if (!canEditBook(book)) {
-          showToast("فقط مدیر می‌تواند کتاب‌های عمومی را حذف کند.", "error");
-          return;
-        }
         const isPub = !!book.isPublic;
         const chCount = getChaptersForBook(bookId).length;
         openConfirm(
-          isPub ? "حذف کتاب عمومی برای همه کاربران" : "حذف کتاب از کتابخانه",
+          "حذف کتاب از کتابخانه",
           isPub
-            ? `آیا مطمئن هستید که می‌خواهید کتاب عمومی «${book.title}» (${toFaDigits(chCount)} بخش) را برای همه کاربران و مهمانان حذف کنید؟ این عمل قابل بازگشت نیست.`
+            ? `آیا می‌خواهید کتاب «${book.title}» (${toFaDigits(chCount)} بخش) را از این مرورگر حذف کنید؟ (اگر هنوز در فایل catalog.json گیت‌هاب باشد، با رفرش بعدی دوباره بارگذاری می‌شود.)`
             : `آیا مطمئن هستید که می‌خواهید کتاب «${book.title}» (${toFaDigits(chCount)} بخش) را همراه تمام هایلایت‌ها، نشانک‌ها و یادداشت‌های آن حذف کنید؟ این عمل قابل بازگشت نیست.`,
           async () => {
             cancelScheduledProgressSave();
@@ -5093,12 +4688,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
               await dbDeleteBookCascade(bookId);
             } catch (err) {
               console.error("Failed to delete book:", err);
-              showToast(
-                isPub
-                  ? "حذف کتاب عمومی روی سرور انجام نشد. لطفاً اتصال اینترنت و ورود با حساب مدیر را بررسی کنید."
-                  : "حذف کتاب ناموفق بود.",
-                "error"
-              );
+              showToast("حذف کتاب ناموفق بود.", "error");
               return;
             }
             state.books = state.books.filter(b => b.id !== bookId);
@@ -5121,7 +4711,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
               if (state.db) await dbPut("meta", { key: "readingProgress", value: state.readingProgress });
             }
             state.books.forEach((b, i) => { b.order = i; });
-            await dbPutMany("books", state.books.filter(canEditBook));
+            await dbPutMany("books", state.books);
 
             if (state.currentBookId === bookId) {
               state.currentBookId = state.books.length ? state.books[0].id : null;
@@ -5130,7 +4720,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
               state.viewMode = "bookshelf";
             }
             renderCurrentView();
-            showToast(isPub ? `کتاب عمومی «${book.title}» برای همه کاربران حذف شد.` : "کتاب با موفقیت حذف شد.", "success");
+            showToast("کتاب با موفقیت حذف شد.", "success");
           }
         );
       }
@@ -5892,16 +5482,11 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       function openEditChapterModal(chapterId) {
         const ch = getChapterById(chapterId);
         if (!ch) return;
-        if (!canEditChapter(ch)) {
-          showToast("فقط مدیر می‌تواند فصل‌های کتاب‌های عمومی را ویرایش کند.", "error");
-          return;
-        }
         state.editingChapterId = chapterId;
         $("editChTitle").value = ch.title || "";
         const bookSel = $("editChBook");
         if (bookSel) {
-          const sameVisibilityBooks = state.books.filter(b => canEditBook(b) && !!b.isPublic === !!ch.isPublic);
-          bookSel.innerHTML = sameVisibilityBooks.map(b =>
+          bookSel.innerHTML = state.books.map(b =>
             `<option value="${escapeHtml(b.id)}"${b.id === ch.bookId ? " selected" : ""}>${escapeHtml(b.title)}${b.isPublic ? " (عمومی)" : ""}</option>`
           ).join("");
         }
@@ -5913,7 +5498,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
 
       async function saveChapterEdit() {
         const ch = getChapterById(state.editingChapterId);
-        if (!ch || !canEditChapter(ch)) return;
+        if (!ch) return;
         const title = $("editChTitle").value.trim();
         if (!title) {
           showToast("عنوان بخش نمی‌تواند خالی باشد.", "error");
@@ -5921,7 +5506,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         }
         const newBookId = $("editChBook") ? $("editChBook").value : ch.bookId;
         const targetBook = getBookById(newBookId);
-        const movedBook = newBookId && newBookId !== ch.bookId && targetBook && canEditBook(targetBook);
+        const movedBook = newBookId && newBookId !== ch.bookId && targetBook;
         ch.title = title;
         ch.category = $("editChCategory").value.trim() || "سایر";
         ch.sourceNote = $("editChSource").value.trim();
@@ -5942,15 +5527,11 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       function confirmDeleteChapter(chapterId) {
         const ch = getChapterById(chapterId);
         if (!ch) return;
-        if (!canEditChapter(ch)) {
-          showToast("فقط مدیر می‌تواند فصل‌های کتاب‌های عمومی را حذف کند.", "error");
-          return;
-        }
         const isPub = !!ch.isPublic;
         openConfirm(
-          isPub ? "حذف بخش از کتاب عمومی برای همه" : "حذف بخش از کتاب",
+          "حذف بخش از کتاب",
           isPub
-            ? `آیا مطمئن هستید که می‌خواهید بخش «${ch.title}» را از کتاب عمومی برای همه کاربران حذف کنید؟ این عمل قابل بازگشت نیست.`
+            ? `آیا می‌خواهید بخش «${ch.title}» را از این مرورگر حذف کنید؟ (اگر هنوز در فایل catalog.json گیت‌هاب باشد، با رفرش بعدی دوباره بارگذاری می‌شود.)`
             : `آیا مطمئن هستید که می‌خواهید «${ch.title}» را همراه تمام هایلایت‌ها و یادداشت‌های آن حذف کنید؟ این عمل قابل بازگشت نیست.`,
           async () => {
             cancelScheduledProgressSave();
@@ -5959,12 +5540,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
               await dbDeleteChapterCascade(chapterId);
             } catch (err) {
               console.error("Failed to delete chapter:", err);
-              showToast(
-                isPub
-                  ? "حذف بخش از کتاب عمومی روی سرور انجام نشد. لطفاً اتصال اینترنت و حساب مدیر را بررسی کنید."
-                  : "حذف بخش ناموفق بود.",
-                "error"
-              );
+              showToast("حذف بخش ناموفق بود.", "error");
               return;
             }
             state.chapters = state.chapters.filter(c => c.id !== chapterId);
@@ -5981,7 +5557,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
             }
             const remBookChs = getChaptersForBook(chBookId);
             remBookChs.forEach((c, i) => { c.order = i; });
-            await dbPutMany("chapters", remBookChs.filter(canEditChapter));
+            await dbPutMany("chapters", remBookChs);
 
             if (state.currentChapterId === chapterId) {
               state.currentChapterId = remBookChs.length ? remBookChs[0].id : null;
@@ -5992,7 +5568,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
                 if (nextCh && nextProg) {
                   renderCurrentView();
                   applyRestoredScrollForChapter(nextCh, nextProg);
-                  showToast(isPub ? "بخش از کتاب عمومی برای همه کاربران حذف شد." : "بخش با موفقیت حذف شد.", "success");
+                  showToast("بخش با موفقیت حذف شد.", "success");
                   return;
                 }
               }
@@ -6000,7 +5576,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
               await saveReadingProgressNow({ force: true });
             }
             renderCurrentView();
-            showToast(isPub ? "بخش از کتاب عمومی برای همه کاربران حذف شد." : "بخش با موفقیت حذف شد.", "success");
+            showToast("بخش با موفقیت حذف شد.", "success");
           }
         );
       }
@@ -7172,6 +6748,48 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         showToast("فایل پشتیبان کامل دانلود شد.", "success");
       }
 
+      async function exportGithubCatalog() {
+        const now = new Date().toISOString();
+        const catalogBooks = state.books
+          .filter(b => !b.isSample)
+          .map((b, idx) => ({
+            id: b.id,
+            title: b.title || "بدون عنوان",
+            author: b.author || "",
+            category: b.category || "",
+            description: b.description || "",
+            coverColor: b.coverColor || "emerald",
+            isPublic: true,
+            isSample: false,
+            order: typeof b.order === "number" ? b.order : idx,
+            createdAt: b.createdAt || now,
+            updatedAt: b.updatedAt || now
+          }));
+        const includedBookIds = new Set(catalogBooks.map(b => b.id));
+        const catalogChapters = state.chapters
+          .filter(c => includedBookIds.has(c.bookId))
+          .map((c, idx) => ({
+            id: c.id,
+            bookId: c.bookId,
+            title: c.title || "بدون عنوان",
+            category: c.category || "فصل",
+            sourceNote: c.sourceNote || "",
+            isPublic: true,
+            order: typeof c.order === "number" ? c.order : idx,
+            paragraphs: Array.isArray(c.paragraphs) ? c.paragraphs : [],
+            createdAt: c.createdAt || now,
+            updatedAt: c.updatedAt || now
+          }));
+        const catalog = {
+          schemaVersion: 1,
+          updatedAt: now,
+          books: catalogBooks,
+          chapters: catalogChapters
+        };
+        downloadBlob(JSON.stringify(catalog, null, 2), "catalog.json", "application/json;charset=utf-8");
+        showToast(`فایل catalog.json (${toFaDigits(catalogBooks.length)} کتاب و ${toFaDigits(catalogChapters.length)} بخش) دانلود شد. آن را در مسیر public/catalog/catalog.json گیت‌هاب جایگزین کنید.`, "success");
+      }
+
       function openRestoreModal() {
         state.pendingRestoreData = null;
         $("backupFileInput").value = "";
@@ -7383,9 +7001,6 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         closeModal("restoreModal");
         applyPrefsUI();
         renderCurrentView();
-        if (window.__cloudSync && !window.__cloudSync.isApplyingRemote()) {
-          window.__cloudSync.onRestoreCompleted(mode);
-        }
         showToast(mode === "replace" ? "بازیابی کامل با موفقیت انجام شد." : "داده‌ها با موفقیت با کتابخانه فعلی ادغام شدند.", "success");
       }
 
@@ -7828,6 +7443,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         // Backup, Dictionary Manager & Export Actions
         $("btnOpenDictManager").addEventListener("click", () => { closeAllDropdowns(); openDictManagerModal(); });
         $("btnExportBackup").addEventListener("click", () => { closeAllDropdowns(); exportFullBackup(); });
+        $("btnExportGithubCatalog").addEventListener("click", () => { closeAllDropdowns(); exportGithubCatalog(); });
         $("btnOpenRestore").addEventListener("click", () => { closeAllDropdowns(); openRestoreModal(); });
         $("btnExportNotesHtml").addEventListener("click", () => { closeAllDropdowns(); exportNotesAsHtml(); });
         $("btnExportNotesTxt").addEventListener("click", () => { closeAllDropdowns(); exportNotesAsTxt(); });
@@ -8301,1493 +7917,112 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
   </script>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
-    import {
-      getAuth,
-      GoogleAuthProvider,
-      onAuthStateChanged,
-      signInWithPopup,
-      signInWithRedirect,
-      getRedirectResult,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      collection,
-      query,
-      where,
-      limit,
-      getDoc,
-      getDocFromServer,
-      getDocs,
-      setDoc,
-      updateDoc,
-      deleteDoc,
-      writeBatch,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
+    /* =========================================================================
+       STATIC GITHUB PAGES PUBLIC CATALOG LOADER
+       Reads ./catalog/catalog.json directly from GitHub Pages (no login, no
+       external server, no VPN required). Personal notes/highlights/bookmarks
+       and private books stay strictly inside each user's browser IndexedDB.
+    ========================================================================= */
+    const CATALOG_URL = "./catalog/catalog.json";
 
-    const OperationType = Object.freeze({
-      CREATE: "create",
-      UPDATE: "update",
-      DELETE: "delete",
-      LIST: "list",
-      GET: "get",
-      WRITE: "write"
-    });
-
-    let cloudConfigMissing = false;
-
-    const $ = (id) => document.getElementById(id);
-
-    function hashString(str) {
-      let h1 = 0xdeadbeef ^ str.length;
-      let h2 = 0x41c6ce57 ^ str.length;
-      for (let i = 0; i < str.length; i++) {
-        const ch = str.charCodeAt(i);
-        h1 = Math.imul(h1 ^ ch, 2654435761);
-        h2 = Math.imul(h2 ^ ch, 1597334677);
-      }
-      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-      return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
-    }
-
-    function toCloudId(rawId) {
-      const s = String(rawId || "").replace(/::/g, "__");
-      if (/^[a-zA-Z0-9_-]{1,120}$/.test(s)) return s;
-      return `cid_${hashString(String(rawId || ""))}`;
-    }
-
-    function toDictDocId(key) {
-      return `d_${hashString(String(key || ""))}`;
-    }
-
-    function strClip(v, maxLen) {
-      return String(v ?? "").slice(0, maxLen);
-    }
-
-    function safeNum(v, fallback = 0) {
-      const n = Number(v);
-      return Number.isFinite(n) ? n : fallback;
-    }
-
-    function parseIsoTime(v) {
-      if (!v) return 0;
-      const t = Date.parse(String(v));
-      return Number.isFinite(t) ? t : 0;
-    }
-
-    let firebaseApp = null;
-    let auth = null;
-    let db = null;
-    let googleProvider = null;
-    let currentUser = null;
-    let authReady = false;
-    let applyingRemote = false;
-    let isSyncing = false;
-    let lastSyncedMetaJson = "";
-    let lastSyncedBookmarkIds = new Set();
-    let knownCloudBooks = new Set();
-    let knownCloudChapters = new Set();
-    let knownCloudCreatedAt = new Map();
-    let metaSyncTimer = null;
-    let bookmarkSyncTimer = null;
-    let lastSyncTimestamp = null;
-
-    function handleFirestoreError(error, operationType, path) {
-      const errInfo = {
-        error: error instanceof Error ? error.message : String(error),
-        authInfo: {
-          userId: auth?.currentUser?.uid || null,
-          email: auth?.currentUser?.email || null,
-          emailVerified: auth?.currentUser?.emailVerified ?? null,
-          isAnonymous: auth?.currentUser?.isAnonymous ?? null,
-          tenantId: auth?.currentUser?.tenantId || null,
-          providerInfo: auth?.currentUser?.providerData?.map(p => ({
-            providerId: p.providerId || null,
-            email: p.email || null
-          })) || []
-        },
-        operationType,
-        path
-      };
-      console.error("Firestore Error: ", JSON.stringify(errInfo));
-      throw new Error(JSON.stringify(errInfo));
-    }
-
-    async function loadConfig() {
-      try {
-        const res = await fetch("./firebase-applet-config.json", { cache: "no-store" });
-        if (!res.ok) {
-          console.warn(`Firebase config not found (HTTP ${res.status}). Make sure firebase-applet-config.json is deployed next to index.html.`);
-          return null;
-        }
-        const json = await res.json();
-        if (json && json.projectId && json.firestoreDatabaseId && json.apiKey) {
-          return json;
-        }
-        console.warn("Firebase config is missing required fields (projectId, firestoreDatabaseId, apiKey).");
-      } catch (err) {
-        console.warn("Failed to load firebase-applet-config.json:", err);
-      }
-      return null;
-    }
-
-    async function testConnection() {
-      try {
-        await getDocFromServer(doc(db, "test", "connection"));
-      } catch (error) {
-        if (error instanceof Error && error.message.toLowerCase().includes("the client is offline")) {
-          console.error("Please check your Firebase configuration.");
-        }
-      }
-    }
-
-    function setFeedback(msg, kind = "info") {
-      const targets = [$("accountSyncFeedback"), $("accountSignedOutFeedback")].filter(Boolean);
-      if (!targets.length) return;
-      if (!msg) {
-        targets.forEach(el => { el.innerHTML = ""; });
-        return;
-      }
-      const cls = kind === "error" ? "alert alert-error" : kind === "success" ? "alert alert-success" : "sync-note";
-      const esc = window.__libraryApp?.escapeHtml || ((x) => String(x ?? "").replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s])));
-      const html = `<div class="${cls}" style="margin:0;text-align:right;line-height:1.8;">${esc(msg)}</div>`;
-      targets.forEach(el => { el.innerHTML = html; });
-    }
-
-    function setSignedOutFeedback(msg, kind = "error") {
-      const el = $("accountSignedOutFeedback");
-      if (!el) return;
-      if (!msg) {
-        el.innerHTML = "";
-        return;
-      }
-      const cls = kind === "error" ? "alert alert-error" : kind === "success" ? "alert alert-success" : "sync-note";
-      const esc = window.__libraryApp?.escapeHtml || ((x) => String(x ?? "").replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s])));
-      el.innerHTML = `<div class="${cls}" style="margin:0;text-align:right;line-height:1.8;">${esc(msg)}</div>`;
-    }
-
-    function isInIframe() {
-      try { return window.self !== window.top; } catch { return true; }
-    }
-
-    function describeAuthError(err) {
-      const code = String(err?.code || "");
-      const host = window.location.hostname || "این دامنه";
-      if (code === "auth/unauthorized-domain") {
-        return `دامنه «${host}» در فهرست دامنه‌های مجاز Firebase ثبت نشده است. لطفاً در پنل Firebase (بخش Authentication → Settings → Authorized domains) دامنه ${host} را اضافه کنید.`;
-      }
-      if (code === "auth/popup-blocked") {
-        return "مرورگر اجازه بازشدن پنجره ورود گوگل (Pop-up) را نداد. لطفاً مسدودکننده پاپ‌آپ را برای این سایت غیرفعال کنید.";
-      }
-      if (code === "auth/network-request-failed") {
-        return "خطای شبکه هنگام ارتباط با گوگل. لطفاً اتصال اینترنت یا فیلترشکن خود را بررسی کنید.";
-      }
-      if (code === "auth/operation-not-supported-in-this-environment") {
-        return "این مرورگر یا محیط از ورود با پنجره بازشو پشتیبانی نمی‌کند. صفحه را در مرورگر اصلی (Chrome یا Safari) باز کنید.";
-      }
-      if (code === "auth/web-storage-unsupported") {
-        return "ذخیره‌سازی مرورگر (کوکی/Storage) مسدود است. لطفاً در تنظیمات مرورگر آن را فعال کنید.";
-      }
-      return code
-        ? `ورود با گوگل ناموفق بود (کد خطا: ${code}).`
-        : "ورود با گوگل ناموفق بود. لطفاً اتصال اینترنت و تنظیمات مرورگر را بررسی کنید.";
-    }
-
-    const ADMIN_EMAIL = "mireslami800@gmail.com";
-    let isAdminUser = false;
-    let knownPublicBooks = new Set();
-    let knownPublicChapters = new Set();
-
-    async function checkAdminStatus(user) {
-      if (!user || !user.emailVerified) return false;
-      if (String(user.email || "").toLowerCase() === ADMIN_EMAIL) return true;
-      try {
-        const snap = await getDoc(doc(db, "admins", user.uid));
-        return snap.exists();
-      } catch {
-        return false;
-      }
-    }
-
-    function updateAccountUI() {
-      const lib = window.__libraryApp;
-      const toFa = lib?.toFaDigits || ((x) => String(x));
-      const esc = lib?.escapeHtml || ((x) => String(x));
-      const btn = $("btnAccountMenu");
-      const iconWrap = $("accountBtnIcon");
-      const label = $("accountBtnLabel");
-      const signedOutView = $("accountSignedOutView");
-      const signedInView = $("accountSignedInView");
-      const signOutBtn = $("btnGoogleSignOut");
-
-      if (currentUser) {
-        btn.classList.add("signed-in");
-        const initial = (currentUser.displayName || currentUser.email || "ک").trim().slice(0, 1).toUpperCase();
-        if (currentUser.photoURL) {
-          iconWrap.innerHTML = `<img class="account-avatar" src="${esc(currentUser.photoURL)}" alt="" referrerpolicy="no-referrer" />`;
-          $("accountProfileAvatarWrap").innerHTML = `<img class="account-avatar" src="${esc(currentUser.photoURL)}" alt="" referrerpolicy="no-referrer" />`;
-        } else {
-          iconWrap.innerHTML = `<span class="account-avatar">${esc(initial)}</span>`;
-          $("accountProfileAvatarWrap").innerHTML = `<span class="account-avatar">${esc(initial)}</span>`;
-        }
-        const shortName = (currentUser.displayName || "").split(" ")[0] || "حساب";
-        label.textContent = shortName;
-        $("accountProfileName").innerHTML = `${esc(currentUser.displayName || "کاربر")}${isAdminUser ? `<span class="admin-role-badge">مدیر</span>` : ""}`;
-        $("accountProfileEmail").textContent = currentUser.email || "";
-
-        if (lib) {
-          const st = lib.getState();
-          $("syncStatBooks").textContent = toFa(st.books.length);
-          $("syncStatChapters").textContent = toFa(st.chapters.length);
-          $("syncStatHighlights").textContent = toFa(st.highlights.length);
-        }
-
-        const lastTxt = lastSyncTimestamp
-          ? `آخرین همگام‌سازی: ${lib?.formatDateFa ? lib.formatDateFa(lastSyncTimestamp) : lastSyncTimestamp}`
-          : "آماده همگام‌سازی";
-        $("accountLastSyncText").textContent = isSyncing ? "در حال همگام‌سازی با ابر..." : lastTxt;
-
-        signedOutView.classList.add("hidden");
-        signedInView.classList.remove("hidden");
-        signOutBtn.classList.remove("hidden");
-
-        ["btnCloudSyncNow", "btnCloudPullReplace", "btnCloudPushAll"].forEach(id => {
-          if ($(id)) $(id).disabled = isSyncing;
-        });
-      } else {
-        btn.classList.remove("signed-in");
-        iconWrap.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
-        label.textContent = "ورود";
-        signedOutView.classList.remove("hidden");
-        signedInView.classList.add("hidden");
-        signOutBtn.classList.add("hidden");
-      }
-    }
-
-    function canSyncNow() {
-      return !!(authReady && currentUser && db && currentUser.emailVerified);
-    }
-
-    function sanitizeBookForCloud(book, uid, isCreate) {
-      const id = toCloudId(book.id);
-      const data = {
-        ownerId: uid,
-        id,
-        title: strClip(book.title || "کتاب بدون عنوان", 300),
-        author: strClip(book.author || "", 300),
-        category: strClip(book.category || "عمومی", 100),
-        description: strClip(book.description || "", 2000),
-        coverColor: strClip(book.coverColor || "emerald", 40),
-        isSample: !!book.isSample,
-        order: safeNum(book.order, 0),
-        clientUpdatedAt: strClip(book.updatedAt || new Date().toISOString(), 64),
-        updatedAt: serverTimestamp()
-      };
-      if (isCreate) {
-        data.createdAt = serverTimestamp();
-      }
-      return data;
-    }
-
-    function sanitizeChapterForCloud(ch, uid, isCreate) {
-      const id = toCloudId(ch.id);
-      const bookId = toCloudId(ch.bookId);
-      const rawParas = Array.isArray(ch.paragraphs) ? ch.paragraphs.slice(0, 500) : [];
-      const data = {
-        ownerId: uid,
-        id,
-        bookId,
-        title: strClip(ch.title || "بخش بدون عنوان", 400),
-        category: strClip(ch.category || "فصل", 100),
-        sourceNote: strClip(ch.sourceNote || "", 2000),
-        isSample: !!ch.isSample,
-        order: safeNum(ch.order, 0),
-        paragraphs: rawParas,
-        clientUpdatedAt: strClip(ch.updatedAt || new Date().toISOString(), 64),
-        updatedAt: serverTimestamp()
-      };
-      if (isCreate) {
-        data.createdAt = serverTimestamp();
-      }
-      return data;
-    }
-
-    function sanitizeHighlightForCloud(hl, uid, isCreate) {
-      const id = toCloudId(hl.id);
-      const chapterId = toCloudId(hl.chapterId);
-      const validColors = new Set(["yellow", "green", "blue", "pink"]);
-      const color = validColors.has(hl.color) ? hl.color : "yellow";
-      const lang = hl.lang === "ar" ? "ar" : "fa";
-      const startOffset = Math.max(0, safeNum(hl.startOffset, 0));
-      const endOffset = Math.max(startOffset, safeNum(hl.endOffset, startOffset));
-      const data = {
-        ownerId: uid,
-        id,
-        chapterId,
-        paragraphId: strClip(hl.paragraphId || "p1", 128),
-        lang,
-        quote: strClip(hl.quote || "", 5000),
-        color,
-        note: strClip(hl.note || "", 5000),
-        startOffset,
-        endOffset,
-        clientUpdatedAt: strClip(hl.updatedAt || hl.createdAt || new Date().toISOString(), 64),
-        updatedAt: serverTimestamp()
-      };
-      if (isCreate) {
-        data.createdAt = serverTimestamp();
-      }
-      return data;
-    }
-
-    function sanitizePNoteForCloud(n, uid, isCreate) {
-      const data = {
-        ownerId: uid,
-        id: strClip(n.id, 260),
-        chapterId: toCloudId(n.chapterId),
-        paragraphId: strClip(n.paragraphId || "p1", 128),
-        text: strClip(n.text || "", 10000),
-        clientUpdatedAt: strClip(n.updatedAt || n.createdAt || new Date().toISOString(), 64),
-        updatedAt: serverTimestamp()
-      };
-      if (isCreate) {
-        data.createdAt = serverTimestamp();
-      }
-      return data;
-    }
-
-    function sanitizeBookmarkForCloud(b, uid, isCreate) {
-      const data = {
-        ownerId: uid,
-        id: strClip(b.id, 260),
-        chapterId: toCloudId(b.chapterId),
-        paragraphId: strClip(b.paragraphId || "p1", 128),
-        clientUpdatedAt: strClip(b.createdAt || new Date().toISOString(), 64),
-        updatedAt: serverTimestamp()
-      };
-      if (isCreate) {
-        data.createdAt = serverTimestamp();
-      }
-      return data;
-    }
-
-    function buildSyncMetaPayload(uid) {
-      const st = window.__libraryApp.getState();
-      const prefs = {};
-      const srcPrefs = st.prefs || {};
-      const allowedPrefKeys = ["theme", "layoutMode", "langMode", "pageSize", "arSize", "faSize", "arFont", "faFont", "sidebarOpen", "lastHighlightColor"];
-      allowedPrefKeys.forEach(k => {
-        if (k in srcPrefs) prefs[k] = srcPrefs[k];
-      });
-      const readingProgress = st.readingProgress && typeof st.readingProgress === "object"
-        ? {
-            bookId: st.readingProgress.bookId || null,
-            chapterId: st.readingProgress.chapterId || null,
-            page: safeNum(st.readingProgress.page, 1),
-            scrollTop: safeNum(st.readingProgress.scrollTop, 0),
-            paragraphId: st.readingProgress.paragraphId || null,
-            updatedAt: st.readingProgress.updatedAt || ""
-          }
-        : {};
-      const chProg = {};
-      const rawChProg = st.chapterProgress && typeof st.chapterProgress === "object" ? st.chapterProgress : {};
-      Object.entries(rawChProg).slice(0, 900).forEach(([cid, val]) => {
-        if (val && typeof val === "object") {
-          chProg[cid] = {
-            bookId: val.bookId || null,
-            page: safeNum(val.page, 1),
-            scrollTop: safeNum(val.scrollTop, 0),
-            paragraphId: val.paragraphId || null,
-            pageSize: safeNum(val.pageSize, 0),
-            updatedAt: val.updatedAt || ""
-          };
-        }
-      });
+    function normalizeCatalogBook(b, idx) {
+      if (!b || typeof b !== "object" || typeof b.id !== "string" || !b.id.trim()) return null;
+      const now = new Date().toISOString();
       return {
-        ownerId: uid,
-        prefs,
-        readingProgress,
-        chapterProgress: chProg,
-        updatedAt: serverTimestamp()
+        id: b.id.trim(),
+        title: String(b.title || "بدون عنوان").slice(0, 300),
+        author: String(b.author || "").slice(0, 300),
+        category: String(b.category || "").slice(0, 120),
+        description: String(b.description || "").slice(0, 2000),
+        coverColor: typeof b.coverColor === "string" ? b.coverColor : "emerald",
+        isPublic: true,
+        isSample: false,
+        order: Number.isFinite(Number(b.order)) ? Number(b.order) : idx,
+        createdAt: typeof b.createdAt === "string" ? b.createdAt : now,
+        updatedAt: typeof b.updatedAt === "string" ? b.updatedAt : now
       };
     }
 
-    function serializeMetaForDiff() {
-      const st = window.__libraryApp.getState();
-      return JSON.stringify({
-        prefs: st.prefs,
-        readingProgress: st.readingProgress,
-        chapterProgress: st.chapterProgress
-      });
+    function normalizeCatalogChapter(c, idx, validBookIds) {
+      if (!c || typeof c !== "object" || typeof c.id !== "string" || !c.id.trim()) return null;
+      if (typeof c.bookId !== "string" || !validBookIds.has(c.bookId.trim())) return null;
+      const now = new Date().toISOString();
+      return {
+        id: c.id.trim(),
+        bookId: c.bookId.trim(),
+        title: String(c.title || "بدون عنوان").slice(0, 400),
+        category: String(c.category || "فصل").slice(0, 120),
+        sourceNote: String(c.sourceNote || "").slice(0, 2000),
+        isPublic: true,
+        order: Number.isFinite(Number(c.order)) ? Number(c.order) : idx,
+        paragraphs: Array.isArray(c.paragraphs) ? c.paragraphs : [],
+        createdAt: typeof c.createdAt === "string" ? c.createdAt : now,
+        updatedAt: typeof c.updatedAt === "string" ? c.updatedAt : now
+      };
     }
 
-    async function upsertUserProfile(uid) {
-      const infoPath = `users/${uid}/private/info`;
-      const ref = doc(db, "users", uid, "private", "info");
-      try {
-        const snap = await getDoc(ref);
-        if (snap.exists()) {
-          await updateDoc(ref, {
-            email: strClip(currentUser.email || "", 254),
-            displayName: strClip(currentUser.displayName || "", 120),
-            photoURL: strClip(currentUser.photoURL || "", 1000),
-            updatedAt: serverTimestamp()
-          });
-        } else {
-          await setDoc(ref, {
-            ownerId: uid,
-            email: strClip(currentUser.email || "", 254),
-            displayName: strClip(currentUser.displayName || "", 120),
-            photoURL: strClip(currentUser.photoURL || "", 1000),
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp()
-          });
-        }
-      } catch (err) {
-        handleFirestoreError(err, OperationType.WRITE, infoPath);
+    function sameRecord(a, b, fields) {
+      if (!a || !b) return false;
+      for (const f of fields) {
+        if (JSON.stringify(a[f] ?? null) !== JSON.stringify(b[f] ?? null)) return false;
       }
-    }
-
-    async function commitOpsInChunks(ops, chunkSize = 350) {
-      for (let i = 0; i < ops.length; i += chunkSize) {
-        const batch = writeBatch(db);
-        const slice = ops.slice(i, i + chunkSize);
-        slice.forEach(fn => fn(batch));
-        await batch.commit();
-      }
-    }
-
-    async function fetchUserCollection(uid, subName) {
-      const path = `users/${uid}/${subName}`;
-      try {
-        const q = query(collection(db, "users", uid, subName), where("ownerId", "==", uid), limit(500));
-        const snap = await getDocs(q);
-        return snap.docs.map(d => ({ docId: d.id, data: d.data() }));
-      } catch (err) {
-        handleFirestoreError(err, OperationType.LIST, path);
-      }
-    }
-
-    function isUntouchedSampleOnly(books, chapters, highlights, notes, bookmarks) {
-      if (highlights.length || notes.length || bookmarks.length) return false;
-      const privateBooks = books.filter(b => !b.isPublic);
-      const privateChs = chapters.filter(c => !c.isPublic);
-      if (privateBooks.length !== 1 || !privateBooks[0].isSample) return false;
-      if (privateChs.length !== 1 || !privateChs[0].isSample) return false;
       return true;
     }
 
-    async function loadPublicCatalog() {
-      if (!db) return;
+    async function loadStaticCatalog() {
       const lib = window.__libraryApp;
-      await lib.ready;
-      try {
-        const [pbSnap, pcSnap] = await Promise.all([
-          getDocs(query(collection(db, "publicBooks"), where("isPublic", "==", true), limit(500))),
-          getDocs(query(collection(db, "publicChapters"), where("isPublic", "==", true), limit(500)))
-        ]);
-        const pubBooks = pbSnap.docs.map(d => ({ ...cloudDocToLocalBook(d.data()), isPublic: true }));
-        const pubChs = pcSnap.docs.map(d => ({ ...cloudDocToLocalChapter(d.data()), isPublic: true }));
-        knownPublicBooks = new Set(pubBooks.map(b => toCloudId(b.id)));
-        knownPublicChapters = new Set(pubChs.map(c => toCloudId(c.id)));
-
-        const st = lib.getState();
-        applyingRemote = true;
-        try {
-          // Remove stale local copies of public books/chapters that were unpublished/deleted
-          const stalePublicBookIds = st.books.filter(b => b.isPublic && !knownPublicBooks.has(toCloudId(b.id))).map(b => b.id);
-          const stalePublicChIds = st.chapters.filter(c => c.isPublic && !knownPublicChapters.has(toCloudId(c.id))).map(c => c.id);
-          for (const id of stalePublicBookIds) await lib.dbDelete("books", id, true);
-          for (const id of stalePublicChIds) await lib.dbDelete("chapters", id, true);
-          if (pubBooks.length) await lib.dbPutMany("books", pubBooks, true);
-          if (pubChs.length) await lib.dbPutMany("chapters", pubChs, true);
-          await lib.loadAllFromDB();
-          lib.renderCurrentView();
-        } finally {
-          applyingRemote = false;
-        }
-      } catch (err) {
-        console.warn("Public catalog load failed:", err);
-      }
-    }
-
-    async function saveMetaToCloud(uid) {
-      const metaPath = `users/${uid}/meta/sync`;
-      const ref = doc(db, "users", uid, "meta", "sync");
-      const payload = buildSyncMetaPayload(uid);
-      try {
-        const snap = await getDoc(ref);
-        if (snap.exists()) {
-          await updateDoc(ref, {
-            prefs: payload.prefs,
-            readingProgress: payload.readingProgress,
-            chapterProgress: payload.chapterProgress,
-            updatedAt: serverTimestamp()
-          });
-        } else {
-          await setDoc(ref, payload);
-        }
-        lastSyncedMetaJson = serializeMetaForDiff();
-      } catch (err) {
-        handleFirestoreError(err, OperationType.WRITE, metaPath);
-      }
-    }
-
-    async function pushFullStateToCloud(uid, cloudIndex = null) {
-      const lib = window.__libraryApp;
-      const st = lib.getState();
-
-      if (!cloudIndex) {
-        const [cBooks, cChs, cHls, cPns, cBms, cDict] = await Promise.all([
-          fetchUserCollection(uid, "books"),
-          fetchUserCollection(uid, "chapters"),
-          fetchUserCollection(uid, "highlights"),
-          fetchUserCollection(uid, "paragraphNotes"),
-          fetchUserCollection(uid, "bookmarks"),
-          fetchUserCollection(uid, "dictionary")
-        ]);
-        cloudIndex = {
-          books: new Set(cBooks.map(x => x.docId)),
-          chapters: new Set(cChs.map(x => x.docId)),
-          highlights: new Set(cHls.map(x => x.docId)),
-          paragraphNotes: new Set(cPns.map(x => x.docId)),
-          bookmarks: new Set(cBms.map(x => x.docId)),
-          dictionary: new Set(cDict.map(x => x.docId))
-        };
-      }
-
-      const privBooks = st.books.filter(b => !b.isPublic);
-      const privChs = st.chapters.filter(c => !c.isPublic);
-
-      const bookOps = privBooks.map(b => {
-        const id = toCloudId(b.id);
-        const ref = doc(db, "users", uid, "books", id);
-        const isCreate = !cloudIndex.books.has(id);
-        const data = sanitizeBookForCloud(b, uid, isCreate);
-        return (batch) => isCreate ? batch.set(ref, data) : batch.update(ref, data);
-      });
-      await commitOpsInChunks(bookOps);
-      privBooks.forEach(b => knownCloudBooks.add(toCloudId(b.id)));
-
-      const validBookIds = new Set(privBooks.map(b => toCloudId(b.id)));
-      const chOps = privChs.filter(c => validBookIds.has(toCloudId(c.bookId))).map(c => {
-        const id = toCloudId(c.id);
-        const ref = doc(db, "users", uid, "chapters", id);
-        const isCreate = !cloudIndex.chapters.has(id);
-        const data = sanitizeChapterForCloud(c, uid, isCreate);
-        return (batch) => isCreate ? batch.set(ref, data) : batch.update(ref, data);
-      });
-      await commitOpsInChunks(chOps);
-      privChs.forEach(c => knownCloudChapters.add(toCloudId(c.id)));
-
-      const validChIds = new Set([
-        ...privChs.map(c => toCloudId(c.id)),
-        ...st.chapters.filter(c => c.isPublic).map(c => toCloudId(c.id))
-      ]);
-      const childOps = [];
-      st.highlights.filter(h => validChIds.has(toCloudId(h.chapterId))).forEach(h => {
-        const id = toCloudId(h.id);
-        const ref = doc(db, "users", uid, "highlights", id);
-        const isCreate = !cloudIndex.highlights.has(id);
-        const data = sanitizeHighlightForCloud(h, uid, isCreate);
-        childOps.push((batch) => isCreate ? batch.set(ref, data) : batch.update(ref, data));
-      });
-      st.paragraphNotes.filter(n => validChIds.has(toCloudId(n.chapterId))).forEach(n => {
-        const id = toCloudId(n.id);
-        const ref = doc(db, "users", uid, "paragraphNotes", id);
-        const isCreate = !cloudIndex.paragraphNotes.has(id);
-        const data = sanitizePNoteForCloud(n, uid, isCreate);
-        childOps.push((batch) => isCreate ? batch.set(ref, data) : batch.update(ref, data));
-      });
-      st.bookmarks.filter(b => validChIds.has(toCloudId(b.chapterId))).forEach(b => {
-        const id = toCloudId(b.id);
-        const ref = doc(db, "users", uid, "bookmarks", id);
-        const isCreate = !cloudIndex.bookmarks.has(id);
-        const data = sanitizeBookmarkForCloud(b, uid, isCreate);
-        childOps.push((batch) => isCreate ? batch.set(ref, data) : batch.update(ref, data));
-      });
-      // Only sync non-starter dictionary entries to stay quota-friendly
-      Array.from(st.dictionaryMap.values())
-        .filter(e => e && e.key && e.word && e.meaning && e.source !== "starter")
-        .forEach(e => {
-          const id = toDictDocId(e.key);
-          const ref = doc(db, "users", uid, "dictionary", id);
-          const payload = {
-            ownerId: uid,
-            key: strClip(e.key, 200),
-            word: strClip(e.word, 200),
-            meaning: strClip(e.meaning, 2000),
-            source: strClip(e.source || "user", 40),
-            updatedAt: serverTimestamp()
-          };
-          const isCreate = !cloudIndex.dictionary.has(id);
-          childOps.push((batch) => isCreate ? batch.set(ref, payload) : batch.update(ref, {
-            word: payload.word,
-            meaning: payload.meaning,
-            source: payload.source,
-            updatedAt: payload.updatedAt
-          }));
-        });
-
-      await commitOpsInChunks(childOps);
-      lastSyncedBookmarkIds = new Set(st.bookmarks.map(b => b.id));
-      await saveMetaToCloud(uid);
-    }
-
-    async function applyCloudSnapshotToLocal(payload, replaceLocal) {
-      const lib = window.__libraryApp;
-      const st = lib.getState();
-      applyingRemote = true;
-      try {
-        if (replaceLocal) {
-          // Preserve public catalog books/chapters when replacing local private data
-          const pubBooks = st.books.filter(b => b.isPublic);
-          const pubChs = st.chapters.filter(c => c.isPublic);
-          await lib.dbClear("books");
-          await lib.dbClear("chapters");
-          await lib.dbClear("highlights");
-          await lib.dbClear("paragraphNotes");
-          if (pubBooks.length) await lib.dbPutMany("books", pubBooks, true);
-          if (pubChs.length) await lib.dbPutMany("chapters", pubChs, true);
-        }
-        if (payload.books.length) await lib.dbPutMany("books", payload.books, true);
-        if (payload.chapters.length) await lib.dbPutMany("chapters", payload.chapters, true);
-        if (payload.highlights.length) await lib.dbPutMany("highlights", payload.highlights, true);
-        if (payload.paragraphNotes.length) await lib.dbPutMany("paragraphNotes", payload.paragraphNotes, true);
-        if (payload.dictionaryEntries.length) await lib.dbPutMany("dictionary", payload.dictionaryEntries, true);
-
-        await lib.dbPut("meta", { key: "bookmarks", value: payload.bookmarks }, true);
-        await lib.dbPut("meta", { key: "chapterProgress", value: payload.chapterProgress }, true);
-        await lib.dbPut("meta", { key: "readingProgress", value: payload.readingProgress }, true);
-
-        if (payload.prefs) {
-          st.prefs = { ...lib.DEFAULT_PREFS, ...payload.prefs };
-          lib.savePrefs();
-          lib.applyPrefsUI();
-        }
-        await lib.loadAllFromDB();
-        lastSyncedBookmarkIds = new Set(st.bookmarks.map(b => b.id));
-        lastSyncedMetaJson = serializeMetaForDiff();
-        lib.renderCurrentView();
-      } finally {
-        applyingRemote = false;
-      }
-    }
-
-    function cloudDocToLocalBook(d) {
-      return {
-        id: d.id,
-        title: d.title || "کتاب",
-        author: d.author || "",
-        category: d.category || "عمومی",
-        description: d.description || "",
-        coverColor: d.coverColor || "emerald",
-        isPublic: !!d.isPublic,
-        isSample: !!d.isSample,
-        order: safeNum(d.order, 0),
-        createdAt: d.clientUpdatedAt || new Date().toISOString(),
-        updatedAt: d.clientUpdatedAt || new Date().toISOString()
-      };
-    }
-
-    function cloudDocToLocalChapter(d) {
-      return {
-        id: d.id,
-        bookId: d.bookId,
-        title: d.title || "فصل",
-        category: d.category || "فصل",
-        sourceNote: d.sourceNote || "",
-        isPublic: !!d.isPublic,
-        isSample: !!d.isSample,
-        order: safeNum(d.order, 0),
-        paragraphs: Array.isArray(d.paragraphs) ? d.paragraphs : [],
-        createdAt: d.clientUpdatedAt || new Date().toISOString(),
-        updatedAt: d.clientUpdatedAt || new Date().toISOString()
-      };
-    }
-
-    function cloudDocToLocalHighlight(d) {
-      return {
-        id: d.id,
-        chapterId: d.chapterId,
-        paragraphId: d.paragraphId,
-        lang: d.lang === "ar" ? "ar" : "fa",
-        quote: d.quote || "",
-        color: d.color || "yellow",
-        note: d.note || "",
-        startOffset: safeNum(d.startOffset, 0),
-        endOffset: safeNum(d.endOffset, 0),
-        createdAt: d.clientUpdatedAt || new Date().toISOString(),
-        updatedAt: d.clientUpdatedAt || new Date().toISOString()
-      };
-    }
-
-    function cloudDocToLocalPNote(d) {
-      return {
-        id: d.id,
-        chapterId: d.chapterId,
-        paragraphId: d.paragraphId,
-        text: d.text || "",
-        createdAt: d.clientUpdatedAt || new Date().toISOString(),
-        updatedAt: d.clientUpdatedAt || new Date().toISOString()
-      };
-    }
-
-    function cloudDocToLocalBookmark(d) {
-      return {
-        id: d.id,
-        chapterId: d.chapterId,
-        paragraphId: d.paragraphId,
-        createdAt: d.clientUpdatedAt || new Date().toISOString()
-      };
-    }
-
-    async function syncWithCloud(mode = "auto") {
-      if (!canSyncNow() || isSyncing) return;
-      const lib = window.__libraryApp;
+      if (!lib) return;
       await lib.ready;
       const st = lib.getState();
-      const uid = currentUser.uid;
-      isSyncing = true;
-      updateAccountUI();
-      setFeedback("");
+      if (!st || !st.db) return;
 
+      let data;
       try {
-        if (mode !== "auto") {
-          await loadPublicCatalog();
-        }
-        await upsertUserProfile(uid);
-
-        const [cBooks, cChs, cHls, cPns, cBms, cDict, metaSnap] = await Promise.all([
-          fetchUserCollection(uid, "books"),
-          fetchUserCollection(uid, "chapters"),
-          fetchUserCollection(uid, "highlights"),
-          fetchUserCollection(uid, "paragraphNotes"),
-          fetchUserCollection(uid, "bookmarks"),
-          fetchUserCollection(uid, "dictionary"),
-          getDoc(doc(db, "users", uid, "meta", "sync")).catch(err => {
-            handleFirestoreError(err, OperationType.GET, `users/${uid}/meta/sync`);
-          })
-        ]);
-
-        const cloudIndex = {
-          books: new Set(cBooks.map(x => x.docId)),
-          chapters: new Set(cChs.map(x => x.docId)),
-          highlights: new Set(cHls.map(x => x.docId)),
-          paragraphNotes: new Set(cPns.map(x => x.docId)),
-          bookmarks: new Set(cBms.map(x => x.docId)),
-          dictionary: new Set(cDict.map(x => x.docId))
-        };
-        knownCloudBooks = new Set(cloudIndex.books);
-        knownCloudChapters = new Set(cloudIndex.chapters);
-
-        const cloudMeta = metaSnap && metaSnap.exists() ? metaSnap.data() : null;
-        const localSampleOnly = isUntouchedSampleOnly(st.books, st.chapters, st.highlights, st.paragraphNotes, st.bookmarks);
-
-        if (mode === "push") {
-          await pushFullStateToCloud(uid, cloudIndex);
-          lastSyncTimestamp = new Date().toISOString();
-          setFeedback("تمام اطلاعات این دستگاه با موفقیت در حساب کاربری ذخیره شد.", "success");
-          lib.showToast("اطلاعات به ابر ارسال شد.", "success");
-          return;
-        }
-
-        if (mode === "pull" || (mode === "auto" && localSampleOnly && cBooks.length > 0)) {
-          const payload = {
-            books: cBooks.map(x => cloudDocToLocalBook(x.data)),
-            chapters: cChs.map(x => cloudDocToLocalChapter(x.data)),
-            highlights: cHls.map(x => cloudDocToLocalHighlight(x.data)),
-            paragraphNotes: cPns.map(x => cloudDocToLocalPNote(x.data)),
-            bookmarks: cBms.map(x => cloudDocToLocalBookmark(x.data)),
-            dictionaryEntries: cDict.map(x => ({
-              key: x.data.key,
-              word: x.data.word,
-              meaning: x.data.meaning,
-              source: x.data.source || "user"
-            })),
-            prefs: cloudMeta?.prefs || null,
-            readingProgress: cloudMeta?.readingProgress || st.readingProgress,
-            chapterProgress: cloudMeta?.chapterProgress || {}
-          };
-          if (payload.books.length > 0) {
-            await applyCloudSnapshotToLocal(payload, true);
-            lastSyncTimestamp = new Date().toISOString();
-            if (mode === "pull") {
-              setFeedback("اطلاعات حساب کاربری با موفقیت روی این دستگاه بارگذاری شد.", "success");
-              lib.showToast("کتابخانه از ابر بازیابی شد.", "success");
-            }
-          } else if (mode === "pull") {
-            setFeedback("هنوز کتابی در حساب ابری شما ذخیره نشده است.", "info");
-          }
-          return;
-        }
-
-        if (mode === "auto" && cBooks.length === 0) {
-          await pushFullStateToCloud(uid, cloudIndex);
-          lastSyncTimestamp = new Date().toISOString();
-          return;
-        }
-
-        // Smart two-way merge
-        const mergeById = (localArr, cloudArr, toLocalFn, getTimeLocal, getTimeCloud) => {
-          const map = new Map();
-          const toPushLocal = [];
-          const fromCloud = [];
-          localArr.forEach(item => map.set(toCloudId(item.id), { local: item, cloud: null }));
-          cloudArr.forEach(c => {
-            const key = c.docId;
-            if (map.has(key)) map.get(key).cloud = c.data;
-            else map.set(key, { local: null, cloud: c.data });
-          });
-          const merged = [];
-          map.forEach(({ local, cloud }) => {
-            if (local && !cloud) {
-              merged.push(local);
-              toPushLocal.push(local);
-            } else if (!local && cloud) {
-              const loc = toLocalFn(cloud);
-              merged.push(loc);
-              fromCloud.push(loc);
-            } else {
-              const lt = getTimeLocal(local);
-              const ct = getTimeCloud(cloud);
-              if (lt >= ct) {
-                merged.push(local);
-                if (lt > ct) toPushLocal.push(local);
-              } else {
-                const loc = toLocalFn(cloud);
-                merged.push(loc);
-                fromCloud.push(loc);
-              }
-            }
-          });
-          return { merged, toPushLocal, fromCloud };
-        };
-
-        const bookMerge = mergeById(
-          st.books.filter(b => !b.isPublic), cBooks, cloudDocToLocalBook,
-          b => parseIsoTime(b.updatedAt || b.createdAt),
-          d => parseIsoTime(d.clientUpdatedAt)
-        );
-        const chMerge = mergeById(
-          st.chapters.filter(c => !c.isPublic), cChs, cloudDocToLocalChapter,
-          c => parseIsoTime(c.updatedAt || c.createdAt),
-          d => parseIsoTime(d.clientUpdatedAt)
-        );
-        const hlMerge = mergeById(
-          st.highlights, cHls, cloudDocToLocalHighlight,
-          h => parseIsoTime(h.updatedAt || h.createdAt),
-          d => parseIsoTime(d.clientUpdatedAt)
-        );
-        const pnMerge = mergeById(
-          st.paragraphNotes, cPns, cloudDocToLocalPNote,
-          n => parseIsoTime(n.updatedAt || n.createdAt),
-          d => parseIsoTime(d.clientUpdatedAt)
-        );
-
-        // Merge bookmarks union
-        const bmMap = new Map();
-        const bmToPush = [];
-        st.bookmarks.forEach(b => bmMap.set(toCloudId(b.id), { local: b, cloud: null }));
-        cBms.forEach(c => {
-          if (bmMap.has(c.docId)) bmMap.get(c.docId).cloud = c.data;
-          else bmMap.set(c.docId, { local: null, cloud: c.data });
-        });
-        const mergedBookmarks = [];
-        bmMap.forEach(({ local, cloud }) => {
-          if (local && !cloud) { mergedBookmarks.push(local); bmToPush.push(local); }
-          else if (!local && cloud) { mergedBookmarks.push(cloudDocToLocalBookmark(cloud)); }
-          else { mergedBookmarks.push(local); }
-        });
-
-        // Merge dictionary (non-starter only pushed)
-        const dictFromCloud = [];
-        const dictToPush = [];
-        const cDictMap = new Map(cDict.map(x => [x.data.key, x]));
-        cDict.forEach(x => {
-          if (x.data.key && !st.dictionaryMap.has(x.data.key)) {
-            dictFromCloud.push({
-              key: x.data.key,
-              word: x.data.word,
-              meaning: x.data.meaning,
-              source: x.data.source || "user"
-            });
-          }
-        });
-        st.dictionaryMap.forEach(entry => {
-          if (entry && entry.source !== "starter" && !cDictMap.has(entry.key)) {
-            dictToPush.push(entry);
-          }
-        });
-
-        // Merge chapterProgress by newer updatedAt
-        const mergedChProg = { ...(st.chapterProgress || {}) };
-        const cloudChProg = cloudMeta?.chapterProgress || {};
-        Object.entries(cloudChProg).forEach(([cid, cp]) => {
-          const lp = mergedChProg[cid];
-          if (!lp || parseIsoTime(cp.updatedAt) > parseIsoTime(lp.updatedAt)) {
-            mergedChProg[cid] = cp;
-          }
-        });
-        const cloudRp = cloudMeta?.readingProgress || null;
-        const mergedRp = (!st.readingProgress?.chapterId || (cloudRp && parseIsoTime(cloudRp.updatedAt) > parseIsoTime(st.readingProgress.updatedAt)))
-          ? (cloudRp || st.readingProgress)
-          : st.readingProgress;
-
-        // Apply incoming cloud data locally
-        if (bookMerge.fromCloud.length || chMerge.fromCloud.length || hlMerge.fromCloud.length || pnMerge.fromCloud.length || dictFromCloud.length || cBms.length || cloudMeta) {
-          await applyCloudSnapshotToLocal({
-            books: bookMerge.fromCloud,
-            chapters: chMerge.fromCloud,
-            highlights: hlMerge.fromCloud,
-            paragraphNotes: pnMerge.fromCloud,
-            bookmarks: mergedBookmarks,
-            dictionaryEntries: dictFromCloud,
-            prefs: cloudMeta?.prefs || null,
-            readingProgress: mergedRp,
-            chapterProgress: mergedChProg
-          }, false);
-        }
-
-        // Push local-only/newer items to cloud (books -> chapters -> children)
-        if (bookMerge.toPushLocal.length) {
-          const ops = bookMerge.toPushLocal.map(b => {
-            const id = toCloudId(b.id);
-            const ref = doc(db, "users", uid, "books", id);
-            const isCreate = !cloudIndex.books.has(id);
-            const data = sanitizeBookForCloud(b, uid, isCreate);
-            return (batch) => isCreate ? batch.set(ref, data) : batch.update(ref, data);
-          });
-          await commitOpsInChunks(ops);
-          bookMerge.toPushLocal.forEach(b => knownCloudBooks.add(toCloudId(b.id)));
-        }
-
-        if (chMerge.toPushLocal.length) {
-          const ops = chMerge.toPushLocal.map(c => {
-            const id = toCloudId(c.id);
-            const ref = doc(db, "users", uid, "chapters", id);
-            const isCreate = !cloudIndex.chapters.has(id);
-            const data = sanitizeChapterForCloud(c, uid, isCreate);
-            return (batch) => isCreate ? batch.set(ref, data) : batch.update(ref, data);
-          });
-          await commitOpsInChunks(ops);
-          chMerge.toPushLocal.forEach(c => knownCloudChapters.add(toCloudId(c.id)));
-        }
-
-        const childOps = [];
-        hlMerge.toPushLocal.forEach(h => {
-          const id = toCloudId(h.id);
-          const ref = doc(db, "users", uid, "highlights", id);
-          const isCreate = !cloudIndex.highlights.has(id);
-          const data = sanitizeHighlightForCloud(h, uid, isCreate);
-          childOps.push((batch) => isCreate ? batch.set(ref, data) : batch.update(ref, data));
-        });
-        pnMerge.toPushLocal.forEach(n => {
-          const id = toCloudId(n.id);
-          const ref = doc(db, "users", uid, "paragraphNotes", id);
-          const isCreate = !cloudIndex.paragraphNotes.has(id);
-          const data = sanitizePNoteForCloud(n, uid, isCreate);
-          childOps.push((batch) => isCreate ? batch.set(ref, data) : batch.update(ref, data));
-        });
-        bmToPush.forEach(b => {
-          const id = toCloudId(b.id);
-          const ref = doc(db, "users", uid, "bookmarks", id);
-          const isCreate = !cloudIndex.bookmarks.has(id);
-          const data = sanitizeBookmarkForCloud(b, uid, isCreate);
-          childOps.push((batch) => isCreate ? batch.set(ref, data) : batch.update(ref, data));
-        });
-        dictToPush.forEach(e => {
-          const id = toDictDocId(e.key);
-          const ref = doc(db, "users", uid, "dictionary", id);
-          const isCreate = !cloudIndex.dictionary.has(id);
-          childOps.push((batch) => isCreate ? batch.set(ref, {
-            ownerId: uid,
-            key: strClip(e.key, 200),
-            word: strClip(e.word, 200),
-            meaning: strClip(e.meaning, 2000),
-            source: strClip(e.source || "user", 40),
-            updatedAt: serverTimestamp()
-          }) : batch.update(ref, {
-            word: strClip(e.word, 200),
-            meaning: strClip(e.meaning, 2000),
-            source: strClip(e.source || "user", 40),
-            updatedAt: serverTimestamp()
-          }));
-        });
-        await commitOpsInChunks(childOps);
-
-        lastSyncedBookmarkIds = new Set(st.bookmarks.map(b => b.id));
-        if (!cloudMeta || serializeMetaForDiff() !== lastSyncedMetaJson) {
-          await saveMetaToCloud(uid);
-        }
-
-        lastSyncTimestamp = new Date().toISOString();
-        if (mode === "merge") {
-          setFeedback("همگام‌سازی و ادغام دوطرفه با موفقیت انجام شد.", "success");
-          lib.showToast("کتابخانه با ابر همگام‌سازی شد.", "success");
-        }
-      } catch (err) {
-        console.error("Cloud sync failed:", err);
-        const msg = err?.message?.includes("Quota exceeded")
-          ? "سهمیه روزانه فضای ابری به پایان رسیده است؛ فردا دوباره تلاش کنید."
-          : "خطا در همگام‌سازی با ابر. لطفاً اتصال اینترنت را بررسی کنید.";
-        setFeedback(msg, "error");
-        if (mode !== "auto") lib.showToast(msg, "error");
-      } finally {
-        isSyncing = false;
-        updateAccountUI();
-      }
-    }
-
-    async function ensureParentsExist(uid, chapterId, bookId) {
-      const lib = window.__libraryApp;
-      const st = lib.getState();
-      const ch = chapterId ? st.chapters.find(c => c.id === chapterId) : null;
-      const targetBookId = bookId || (ch ? ch.bookId : null);
-      const book = targetBookId ? st.books.find(b => b.id === targetBookId) : null;
-      // Public catalog items live in /publicBooks and /publicChapters, never inside /users/{uid}
-      if (book && book.isPublic) {
-        if (isAdminUser && !knownPublicBooks.has(toCloudId(book.id))) {
-          const ref = doc(db, "publicBooks", toCloudId(book.id));
-          await setDoc(ref, { ...sanitizeBookForCloud(book, uid, true), isPublic: true });
-          knownPublicBooks.add(toCloudId(book.id));
-        }
-        if (ch && ch.isPublic && isAdminUser && !knownPublicChapters.has(toCloudId(ch.id))) {
-          const ref = doc(db, "publicChapters", toCloudId(ch.id));
-          await setDoc(ref, { ...sanitizeChapterForCloud(ch, uid, true), isPublic: true });
-          knownPublicChapters.add(toCloudId(ch.id));
-        }
+        const res = await fetch(CATALOG_URL, { cache: "no-cache" });
+        if (!res.ok) return;
+        data = await res.json();
+      } catch {
+        // Offline or unavailable: keep cached IndexedDB library intact.
         return;
       }
-      if (book && !knownCloudBooks.has(toCloudId(book.id))) {
-        const ref = doc(db, "users", uid, "books", toCloudId(book.id));
-        await setDoc(ref, sanitizeBookForCloud(book, uid, true));
-        knownCloudBooks.add(toCloudId(book.id));
-      }
-      if (ch && !ch.isPublic && !knownCloudChapters.has(toCloudId(ch.id))) {
-        const ref = doc(db, "users", uid, "chapters", toCloudId(ch.id));
-        await setDoc(ref, sanitizeChapterForCloud(ch, uid, true));
-        knownCloudChapters.add(toCloudId(ch.id));
-      }
-    }
 
-    async function syncSingleItemPut(storeName, item) {
-      if (!canSyncNow() || applyingRemote || !item) return;
-      if (storeName === "meta") return;
-      const uid = currentUser.uid;
-      try {
-        if (storeName === "books") {
-          const id = toCloudId(item.id);
-          if (item.isPublic) {
-            if (!isAdminUser) return;
-            const ref = doc(db, "publicBooks", id);
-            const data = { ...sanitizeBookForCloud(item, uid, !knownPublicBooks.has(id)), isPublic: true };
-            if (knownPublicBooks.has(id)) await updateDoc(ref, data);
-            else {
-              await setDoc(ref, data);
-              knownPublicBooks.add(id);
-            }
-          } else {
-            const ref = doc(db, "users", uid, "books", id);
-            const exists = knownCloudBooks.has(id);
-            if (exists) await updateDoc(ref, sanitizeBookForCloud(item, uid, false));
-            else {
-              await setDoc(ref, sanitizeBookForCloud(item, uid, true));
-              knownCloudBooks.add(id);
-            }
-          }
-        } else if (storeName === "chapters") {
-          const st = window.__libraryApp.getState();
-          const parentBook = st.books.find(b => b.id === item.bookId);
-          const isPub = !!(item.isPublic || (parentBook && parentBook.isPublic));
-          await ensureParentsExist(uid, null, item.bookId);
-          const id = toCloudId(item.id);
-          if (isPub) {
-            if (!isAdminUser) return;
-            const ref = doc(db, "publicChapters", id);
-            const data = { ...sanitizeChapterForCloud(item, uid, !knownPublicChapters.has(id)), isPublic: true };
-            if (knownPublicChapters.has(id)) await updateDoc(ref, data);
-            else {
-              await setDoc(ref, data);
-              knownPublicChapters.add(id);
-            }
-          } else {
-            const ref = doc(db, "users", uid, "chapters", id);
-            const exists = knownCloudChapters.has(id);
-            if (exists) await updateDoc(ref, sanitizeChapterForCloud(item, uid, false));
-            else {
-              await setDoc(ref, sanitizeChapterForCloud(item, uid, true));
-              knownCloudChapters.add(id);
-            }
-          }
-        } else if (storeName === "highlights") {
-          await ensureParentsExist(uid, item.chapterId, null);
-          const id = toCloudId(item.id);
-          const ref = doc(db, "users", uid, "highlights", id);
-          const snap = await getDoc(ref);
-          if (snap.exists()) await updateDoc(ref, sanitizeHighlightForCloud(item, uid, false));
-          else await setDoc(ref, sanitizeHighlightForCloud(item, uid, true));
-        } else if (storeName === "paragraphNotes") {
-          await ensureParentsExist(uid, item.chapterId, null);
-          const id = toCloudId(item.id);
-          const ref = doc(db, "users", uid, "paragraphNotes", id);
-          const snap = await getDoc(ref);
-          if (snap.exists()) await updateDoc(ref, sanitizePNoteForCloud(item, uid, false));
-          else await setDoc(ref, sanitizePNoteForCloud(item, uid, true));
-        } else if (storeName === "dictionary") {
-          if (item.source === "starter" || !item.key || !item.word || !item.meaning) return;
-          const id = toDictDocId(item.key);
-          const ref = doc(db, "users", uid, "dictionary", id);
-          const snap = await getDoc(ref);
-          if (snap.exists()) {
-            await updateDoc(ref, {
-              word: strClip(item.word, 200),
-              meaning: strClip(item.meaning, 2000),
-              source: strClip(item.source || "user", 40),
-              updatedAt: serverTimestamp()
-            });
-          } else {
-            await setDoc(ref, {
-              ownerId: uid,
-              key: strClip(item.key, 200),
-              word: strClip(item.word, 200),
-              meaning: strClip(item.meaning, 2000),
-              source: strClip(item.source || "user", 40),
-              updatedAt: serverTimestamp()
-            });
-          }
-        }
-        lastSyncTimestamp = new Date().toISOString();
-      } catch (err) {
-        console.warn(`Background sync failed (${storeName}):`, err);
-      }
-    }
+      if (!data || !Array.isArray(data.books) || !Array.isArray(data.chapters)) return;
 
-    async function syncSingleDelete(storeName, key) {
-      if (!canSyncNow() || applyingRemote || !key) return;
-      if (storeName === "meta") return;
-      const uid = currentUser.uid;
-      try {
-        const docId = storeName === "dictionary" ? toDictDocId(key) : toCloudId(key);
-        await deleteDoc(doc(db, "users", uid, storeName, docId));
-        if (storeName === "books") knownCloudBooks.delete(docId);
-        if (storeName === "chapters") knownCloudChapters.delete(docId);
-      } catch (err) {
-        console.warn(`Background delete failed (${storeName}):`, err);
-      }
-    }
+      const books = data.books.map(normalizeCatalogBook).filter(Boolean);
+      const bookIds = new Set(books.map(b => b.id));
+      const chapters = data.chapters.map((c, i) => normalizeCatalogChapter(c, i, bookIds)).filter(Boolean);
+      const chIds = new Set(chapters.map(c => c.id));
 
-    window.__cloudSync = {
-      isApplyingRemote: () => applyingRemote,
-      onLocalPut(storeName, item) {
-        if (!canSyncNow() || applyingRemote) return;
-        syncSingleItemPut(storeName, item);
-      },
-      onLocalPutMany(storeName, items) {
-        if (!canSyncNow() || applyingRemote || !items.length) return;
-        if (storeName === "dictionary" && items.every(i => i.source === "starter")) return;
-        (async () => {
-          for (const item of items) {
-            await syncSingleItemPut(storeName, item);
-          }
-        })();
-      },
-      onLocalDelete(storeName, key) {
-        if (!canSyncNow() || applyingRemote) return;
-        syncSingleDelete(storeName, key);
-      },
-      async onBookVisibilityChanged(book, wasPublic, chapters) {
-        if (!canSyncNow() || !isAdminUser || !book) return;
-        const uid = currentUser.uid;
-        const bid = toCloudId(book.id);
-        try {
-          if (book.isPublic && !wasPublic) {
-            // Promote private -> public
-            const pubOps = [
-              (b) => b.set(doc(db, "publicBooks", bid), { ...sanitizeBookForCloud(book, uid, true), isPublic: true }),
-              ...chapters.map(c => (b) => b.set(doc(db, "publicChapters", toCloudId(c.id)), { ...sanitizeChapterForCloud(c, uid, true), isPublic: true }))
-            ];
-            await commitOpsInChunks(pubOps);
-            knownPublicBooks.add(bid);
-            chapters.forEach(c => knownPublicChapters.add(toCloudId(c.id)));
-            const delPrivOps = [
-              (b) => b.delete(doc(db, "users", uid, "books", bid)),
-              ...chapters.map(c => (b) => b.delete(doc(db, "users", uid, "chapters", toCloudId(c.id))))
-            ];
-            await commitOpsInChunks(delPrivOps);
-            knownCloudBooks.delete(bid);
-            chapters.forEach(c => knownCloudChapters.delete(toCloudId(c.id)));
-          } else if (!book.isPublic && wasPublic) {
-            // Demote public -> private
-            const privOps = [
-              (b) => b.set(doc(db, "users", uid, "books", bid), sanitizeBookForCloud(book, uid, true)),
-              ...chapters.map(c => (b) => b.set(doc(db, "users", uid, "chapters", toCloudId(c.id)), sanitizeChapterForCloud(c, uid, true)))
-            ];
-            await commitOpsInChunks(privOps);
-            knownCloudBooks.add(bid);
-            chapters.forEach(c => knownCloudChapters.add(toCloudId(c.id)));
-            const delPubOps = [
-              (b) => b.delete(doc(db, "publicBooks", bid)),
-              ...chapters.map(c => (b) => b.delete(doc(db, "publicChapters", toCloudId(c.id))))
-            ];
-            await commitOpsInChunks(delPubOps);
-            knownPublicBooks.delete(bid);
-            chapters.forEach(c => knownPublicChapters.delete(toCloudId(c.id)));
-          }
-          lastSyncTimestamp = new Date().toISOString();
-        } catch (err) {
-          console.error("Visibility change sync failed:", err);
-          window.__libraryApp.showToast("تغییر وضعیت عمومی کتاب در ابر ناموفق بود.", "error");
-        }
-      },
-      async onDeleteChapterCascade(chapterId, hlIds, pnIds, isPublicCh = false) {
-        if (applyingRemote) return;
-        if (isPublicCh && (!canSyncNow() || !isAdminUser)) {
-          throw new Error("Admin sign-in required to delete public chapter.");
-        }
-        if (!canSyncNow()) return;
-        const uid = currentUser.uid;
-        const cid = toCloudId(chapterId);
-        const ops = [
-          ...hlIds.map(id => (b) => b.delete(doc(db, "users", uid, "highlights", toCloudId(id)))),
-          ...pnIds.map(id => (b) => b.delete(doc(db, "users", uid, "paragraphNotes", toCloudId(id))))
-        ];
-        if (isPublicCh) {
-          ops.push((b) => b.delete(doc(db, "publicChapters", cid)));
-          if (knownCloudChapters.has(cid)) {
-            ops.push((b) => b.delete(doc(db, "users", uid, "chapters", cid)));
-          }
-          await commitOpsInChunks(ops);
-          knownPublicChapters.delete(cid);
-          knownCloudChapters.delete(cid);
-        } else {
-          ops.push((b) => b.delete(doc(db, "users", uid, "chapters", cid)));
-          knownCloudChapters.delete(cid);
-          commitOpsInChunks(ops).catch(err => console.warn("Cascade delete sync failed:", err));
-        }
-      },
-      async onDeleteBookCascade(bookId, chIds, hlIds, pnIds, isPublicBook = false) {
-        if (applyingRemote) return;
-        if (isPublicBook && (!canSyncNow() || !isAdminUser)) {
-          throw new Error("Admin sign-in required to delete public book.");
-        }
-        if (!canSyncNow()) return;
-        const uid = currentUser.uid;
-        const bid = toCloudId(bookId);
-        const ops = [
-          ...hlIds.map(id => (b) => b.delete(doc(db, "users", uid, "highlights", toCloudId(id)))),
-          ...pnIds.map(id => (b) => b.delete(doc(db, "users", uid, "paragraphNotes", toCloudId(id))))
-        ];
-        if (isPublicBook) {
-          // Also find any remote public chapters belonging to this book that may not be cached locally
-          const remoteChIds = new Set(chIds.map(id => toCloudId(id)));
-          try {
-            const pcSnap = await getDocs(query(collection(db, "publicChapters"), where("isPublic", "==", true), limit(500)));
-            pcSnap.docs.forEach(d => {
-              if (d.data()?.bookId === bid) remoteChIds.add(d.id);
-            });
-          } catch (err) {
-            console.warn("Could not scan remote public chapters for orphan cleanup:", err);
-          }
-          ops.push((b) => b.delete(doc(db, "publicBooks", bid)));
-          remoteChIds.forEach(cid => {
-            ops.push((b) => b.delete(doc(db, "publicChapters", cid)));
-            if (knownCloudChapters.has(cid)) {
-              ops.push((b) => b.delete(doc(db, "users", uid, "chapters", cid)));
-            }
-          });
-          if (knownCloudBooks.has(bid)) {
-            ops.push((b) => b.delete(doc(db, "users", uid, "books", bid)));
-          }
-          await commitOpsInChunks(ops);
-          knownPublicBooks.delete(bid);
-          knownCloudBooks.delete(bid);
-          remoteChIds.forEach(cid => {
-            knownPublicChapters.delete(cid);
-            knownCloudChapters.delete(cid);
-          });
-        } else {
-          ops.push((b) => b.delete(doc(db, "users", uid, "books", bid)));
-          chIds.forEach(id => {
-            ops.push((b) => b.delete(doc(db, "users", uid, "chapters", toCloudId(id))));
-            knownCloudChapters.delete(toCloudId(id));
-          });
-          knownCloudBooks.delete(bid);
-          commitOpsInChunks(ops).catch(err => console.warn("Book cascade delete sync failed:", err));
-        }
-      },
-      scheduleMetaSync() {
-        if (!canSyncNow() || applyingRemote) return;
-        clearTimeout(metaSyncTimer);
-        metaSyncTimer = setTimeout(() => {
-          if (!canSyncNow() || applyingRemote) return;
-          const nowJson = serializeMetaForDiff();
-          if (nowJson === lastSyncedMetaJson) return;
-          saveMetaToCloud(currentUser.uid).catch(err => console.warn("Meta sync failed:", err));
-        }, 2500);
-      },
-      scheduleBookmarksSync() {
-        if (!canSyncNow() || applyingRemote) return;
-        clearTimeout(bookmarkSyncTimer);
-        bookmarkSyncTimer = setTimeout(async () => {
-          if (!canSyncNow() || applyingRemote) return;
-          const uid = currentUser.uid;
-          const st = window.__libraryApp.getState();
-          const curMap = new Map(st.bookmarks.map(b => [b.id, b]));
-          const toAdd = [];
-          const toDel = [];
-          curMap.forEach((b, id) => {
-            if (!lastSyncedBookmarkIds.has(id)) toAdd.push(b);
-          });
-          lastSyncedBookmarkIds.forEach(id => {
-            if (!curMap.has(id)) toDel.push(id);
-          });
-          if (!toAdd.length && !toDel.length) return;
-          try {
-            const ops = [];
-            for (const b of toAdd) {
-              await ensureParentsExist(uid, b.chapterId, null);
-              ops.push((batch) => batch.set(doc(db, "users", uid, "bookmarks", toCloudId(b.id)), sanitizeBookmarkForCloud(b, uid, true)));
-            }
-            for (const id of toDel) {
-              ops.push((batch) => batch.delete(doc(db, "users", uid, "bookmarks", toCloudId(id))));
-            }
-            await commitOpsInChunks(ops);
-            lastSyncedBookmarkIds = new Set(curMap.keys());
-          } catch (err) {
-            console.warn("Bookmarks sync failed:", err);
-          }
-        }, 600);
-      },
-      onRestoreCompleted() {
-        if (!canSyncNow() || applyingRemote) return;
-        syncWithCloud("push");
-      }
-    };
+      const existingBookMap = new Map(st.books.map(b => [b.id, b]));
+      const existingChMap = new Map(st.chapters.map(c => [c.id, c]));
 
-    // Wire UI Events
-    $("btnAccountMenu").addEventListener("click", () => {
-      updateAccountUI();
-      setFeedback("");
-      window.__libraryApp.openModal("accountModal");
-    });
+      const bookFields = ["title", "author", "category", "description", "coverColor", "isPublic", "order", "updatedAt"];
+      const chFields = ["bookId", "title", "category", "sourceNote", "isPublic", "order", "updatedAt", "paragraphs"];
 
-    $("btnGoogleSignIn").addEventListener("click", async () => {
-      if (!auth || !googleProvider) {
-        const msg = cloudConfigMissing
-          ? "فایل تنظیمات Firebase روی این میزبان قرار داده نشده است؛ کتابخانه محلی به‌صورت کامل در دسترس است."
-          : "سرویس حساب کاربری هنوز آماده نشده است.";
-        setSignedOutFeedback(msg, "error");
-        window.__libraryApp.showToast(msg, "error");
+      const booksToPut = books.filter(b => !sameRecord(existingBookMap.get(b.id), b, bookFields));
+      const chsToPut = chapters.filter(c => !sameRecord(existingChMap.get(c.id), c, chFields));
+
+      const staleBookIds = st.books
+        .filter(b => b.isPublic && !b.isSample && !bookIds.has(b.id))
+        .map(b => b.id);
+      const staleChIds = st.chapters
+        .filter(c => c.isPublic && !chIds.has(c.id))
+        .map(c => c.id);
+
+      if (!booksToPut.length && !chsToPut.length && !staleBookIds.length && !staleChIds.length) {
         return;
       }
-      setSignedOutFeedback("");
-      const btn = $("btnGoogleSignIn");
-      btn.disabled = true;
-      try {
-        await signInWithPopup(auth, googleProvider);
-        setSignedOutFeedback("");
-        window.__libraryApp.showToast("با موفقیت وارد حساب کاربری شدید.", "success");
-      } catch (err) {
-        console.error("Google sign-in error:", err);
-        const code = String(err?.code || "");
-        if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
-          return;
-        }
-        // Fallback to redirect when popups are blocked outside an iframe (e.g., GitHub Pages / mobile)
-        if ((code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") && !isInIframe()) {
-          try {
-            setSignedOutFeedback("در حال انتقال به صفحه ورود گوگل...", "info");
-            await signInWithRedirect(auth, googleProvider);
-            return;
-          } catch (redirectErr) {
-            console.error("Google redirect sign-in error:", redirectErr);
-            const rMsg = describeAuthError(redirectErr);
-            setSignedOutFeedback(rMsg, "error");
-            window.__libraryApp.showToast(rMsg, "error");
-            return;
-          }
-        }
-        const msg = describeAuthError(err);
-        setSignedOutFeedback(msg, "error");
-        window.__libraryApp.showToast(msg, "error");
-      } finally {
-        btn.disabled = false;
-      }
-    });
 
-    $("btnGoogleSignOut").addEventListener("click", async () => {
-      if (!auth) return;
-      try {
-        await signOut(auth);
-        knownCloudBooks.clear();
-        knownCloudChapters.clear();
-        lastSyncedMetaJson = "";
-        lastSyncTimestamp = null;
-        window.__libraryApp.closeModal("accountModal");
-        window.__libraryApp.showToast("از حساب کاربری خارج شدید. نسخه محلی کتابخانه حفظ شده است.", "info");
-      } catch (err) {
-        console.error("Sign out error:", err);
-      }
-    });
+      for (const id of staleBookIds) await lib.dbDelete("books", id);
+      for (const id of staleChIds) await lib.dbDelete("chapters", id);
+      if (booksToPut.length) await lib.dbPutMany("books", booksToPut);
+      if (chsToPut.length) await lib.dbPutMany("chapters", chsToPut);
 
-    $("btnCloudSyncNow").addEventListener("click", () => syncWithCloud("merge"));
-    $("btnCloudPullReplace").addEventListener("click", () => syncWithCloud("pull"));
-    $("btnCloudPushAll").addEventListener("click", () => syncWithCloud("push"));
+      await lib.loadAllFromDB();
+      lib.renderCurrentView();
+    }
 
-    // Boot Firebase
-    (async () => {
-      try {
-        const cfg = await loadConfig();
-        if (!cfg) {
-          cloudConfigMissing = true;
-          return;
-        }
-        firebaseApp = initializeApp(cfg);
-        auth = getAuth(firebaseApp);
-        db = getFirestore(firebaseApp, cfg.firestoreDatabaseId);
-        googleProvider = new GoogleAuthProvider();
-        googleProvider.setCustomParameters({ prompt: "select_account" });
-        testConnection();
-
-        // Complete redirect sign-in if returning from Google on standalone hosting (e.g. GitHub Pages)
-        if (!isInIframe()) {
-          getRedirectResult(auth)
-            .then((res) => {
-              if (res?.user) {
-                window.__libraryApp.showToast("با موفقیت وارد حساب کاربری شدید.", "success");
-              }
-            })
-            .catch((err) => {
-              console.error("Redirect sign-in result error:", err);
-              const msg = describeAuthError(err);
-              setSignedOutFeedback(msg, "error");
-              window.__libraryApp.showToast(msg, "error");
-            });
-        }
-
-        // Load public catalog immediately for everyone (guests & signed-in users)
-        loadPublicCatalog();
-
-        onAuthStateChanged(auth, async (user) => {
-          currentUser = user || null;
-          authReady = true;
-          isAdminUser = currentUser ? await checkAdminStatus(currentUser) : false;
-          if (window.__libraryApp?.setAdmin) window.__libraryApp.setAdmin(isAdminUser);
-          updateAccountUI();
-          await loadPublicCatalog();
-          if (currentUser) {
-            await syncWithCloud("auto");
-          }
-        });
-      } catch (err) {
-        console.error("Firebase initialization failed:", err);
-      }
-    })();
+    loadStaticCatalog();
   </script>
 </body>
 </html>
