@@ -6748,6 +6748,83 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         return text;
       }
 
+      function repairJsonText(input) {
+        let out = "";
+        let inString = false;
+        let escaped = false;
+        for (let i = 0; i < input.length; i++) {
+          const ch = input[i];
+          const code = input.charCodeAt(i);
+          if (inString) {
+            if (escaped) {
+              out += ch;
+              escaped = false;
+              continue;
+            }
+            if (ch === "\\") {
+              out += ch;
+              escaped = true;
+              continue;
+            }
+            if (ch === '"') {
+              out += ch;
+              inString = false;
+              continue;
+            }
+            if (ch === "\r") {
+              if (input[i + 1] === "\n") i++;
+              if (!out.endsWith(" ")) out += " ";
+              continue;
+            }
+            if (ch === "\n" || ch === "\t") {
+              if (!out.endsWith(" ")) out += " ";
+              continue;
+            }
+            if (code < 0x20) {
+              continue;
+            }
+            out += ch;
+          } else {
+            if (ch === '"') {
+              inString = true;
+            }
+            out += ch;
+          }
+        }
+        // Strip trailing commas before } or ] outside strings
+        let finalOut = "";
+        inString = false;
+        escaped = false;
+        for (let i = 0; i < out.length; i++) {
+          const ch = out[i];
+          if (inString) {
+            if (escaped) {
+              finalOut += ch;
+              escaped = false;
+            } else if (ch === "\\") {
+              finalOut += ch;
+              escaped = true;
+            } else {
+              if (ch === '"') inString = false;
+              finalOut += ch;
+            }
+          } else if (ch === '"') {
+            inString = true;
+            finalOut += ch;
+          } else if (ch === ",") {
+            let j = i + 1;
+            while (j < out.length && /\s/.test(out[j])) j++;
+            if (out[j] === "}" || out[j] === "]") {
+              continue;
+            }
+            finalOut += ch;
+          } else {
+            finalOut += ch;
+          }
+        }
+        return finalOut;
+      }
+
       function parseAndValidateImportJson(rawText) {
         const cleaned = stripMarkdownFences(rawText);
         if (!cleaned) {
@@ -6756,17 +6833,33 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
 
         let parsed = null;
         let usedFallbackSlice = false;
+        let usedAutoRepair = false;
+        const firstBrace = cleaned.indexOf("{");
+        const lastBrace = cleaned.lastIndexOf("}");
+        const sliced = (firstBrace >= 0 && lastBrace > firstBrace)
+          ? cleaned.slice(firstBrace, lastBrace + 1)
+          : null;
+
         try {
           parsed = JSON.parse(cleaned);
         } catch (err1) {
-          const firstBrace = cleaned.indexOf("{");
-          const lastBrace = cleaned.lastIndexOf("}");
-          if (firstBrace >= 0 && lastBrace > firstBrace) {
+          if (sliced) {
             try {
-              parsed = JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+              parsed = JSON.parse(sliced);
               usedFallbackSlice = true;
             } catch {
-              return { ok: false, error: `خطا در ساختار JSON: متن واردشده یک JSON معتبر نیست. (${err1.message})` };
+              try {
+                parsed = JSON.parse(repairJsonText(cleaned));
+                usedAutoRepair = true;
+              } catch {
+                try {
+                  parsed = JSON.parse(repairJsonText(sliced));
+                  usedFallbackSlice = true;
+                  usedAutoRepair = true;
+                } catch (err2) {
+                  return { ok: false, error: `خطا در ساختار JSON: متن واردشده یک JSON معتبر نیست. (${err2.message || err1.message})` };
+                }
+              }
             }
           } else {
             return { ok: false, error: `خطا در ساختار JSON: نشانه‌های { و } یافت نشد. لطفاً خروجی کامل هوش مصنوعی را کپی کنید. (${err1.message})` };
@@ -6856,7 +6949,8 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           sections: normalizedSections,
           glossaryPairs: collectedGlossaryPairs,
           totalParagraphs,
-          usedFallbackSlice
+          usedFallbackSlice,
+          usedAutoRepair
         };
       }
 
@@ -6884,8 +6978,11 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           }
         }
 
-        const warnHtml = result.usedFallbackSlice
-          ? `<div style="margin-bottom:6px;color:var(--gold);">توجه: متن اضافی اطراف JSON به صورت خودکار نادیده گرفته شد.</div>`
+        const warnParts = [];
+        if (result.usedFallbackSlice) warnParts.push("متن اضافی اطراف JSON به صورت خودکار نادیده گرفته شد.");
+        if (result.usedAutoRepair) warnParts.push("خط‌شکنی‌ها و کاراکترهای مخفی داخل رشته‌های متن به صورت خودکار اصلاح شدند.");
+        const warnHtml = warnParts.length
+          ? `<div style="margin-bottom:6px;color:var(--gold);">توجه: ${escapeHtml(warnParts.join(" "))}</div>`
           : "";
         const bookHintHtml = result.book && result.book.title
           ? `<div style="margin-bottom:4px;">کتاب پیشنهادی در فایل: <strong>${escapeHtml(result.book.title)}</strong>${result.book.author ? ` (${escapeHtml(result.book.author)})` : ""}</div>`
