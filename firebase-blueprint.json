@@ -379,6 +379,154 @@
         }
       },
       "required": ["ownerId", "key", "word", "meaning", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Marker document designating an admin user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "PublicBook": {
+      "title": "PublicBook",
+      "description": "A book published by an admin visible to all users.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "author": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "coverColor": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "isSample": {
+          "type": "boolean"
+        },
+        "order": {
+          "type": "number"
+        },
+        "clientUpdatedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "id", "isPublic", "title", "order", "createdAt", "updatedAt"]
+    },
+    "PublicChapter": {
+      "title": "PublicChapter",
+      "description": "A chapter belonging to an admin-published public book.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bookId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "sourceNote": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "isSample": {
+          "type": "boolean"
+        },
+        "order": {
+          "type": "number"
+        },
+        "paragraphs": {
+          "type": "array",
+          "description": "Bounded list of bilingual paragraph objects (max 500)."
+        },
+        "clientUpdatedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "id", "bookId", "isPublic", "title", "order", "paragraphs", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -413,6 +561,18 @@
     "/users/{userId}/dictionary/{entryId}": {
       "schema": { "$ref": "#/entities/DictionaryEntry" },
       "description": "Custom and imported dictionary entries."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Admin user designation documents."
+    },
+    "/publicBooks/{bookId}": {
+      "schema": { "$ref": "#/entities/PublicBook" },
+      "description": "Admin-published books visible to all users."
+    },
+    "/publicChapters/{chapterId}": {
+      "schema": { "$ref": "#/entities/PublicChapter" },
+      "description": "Admin-published chapters visible to all users."
     }
   }
 }

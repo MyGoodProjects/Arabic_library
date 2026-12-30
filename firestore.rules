@@ -25,6 +25,13 @@ service cloud.firestore {
     function isVerifiedOwner(userId) {
       return isVerified() && request.auth.uid == userId;
     }
+    function isBootstrappedAdmin() {
+      return isVerified() && request.auth.token.email == 'mireslami800@gmail.com';
+    }
+    function isAdmin() {
+      return isBootstrappedAdmin()
+        || (isVerified() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
     function isValidId(id) {
       return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
     }
@@ -37,8 +44,12 @@ service cloud.firestore {
     function hasBookAfter(userId, bookId) {
       return existsAfter(/databases/$(database)/documents/users/$(userId)/books/$(bookId));
     }
+    function hasPublicBookAfter(bookId) {
+      return existsAfter(/databases/$(database)/documents/publicBooks/$(bookId));
+    }
     function hasChapterAfter(userId, chapterId) {
-      return existsAfter(/databases/$(database)/documents/users/$(userId)/chapters/$(chapterId));
+      return existsAfter(/databases/$(database)/documents/users/$(userId)/chapters/$(chapterId))
+        || exists(/databases/$(database)/documents/publicChapters/$(chapterId));
     }
 
     // ─── Entity Validation Blueprints (called on BOTH create & update; no existing()/diff()) ───
@@ -186,6 +197,60 @@ service cloud.firestore {
         && data.meaning.size() >= 1
         && data.meaning.size() <= 2000
         && isOptString(data, 'source', 40)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminMarker(data) {
+      return data.uid is string
+        && isValidId(data.uid)
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 254
+        && data.createdAt is timestamp;
+    }
+
+    function isValidPublicBook(data) {
+      return data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.id is string
+        && isValidId(data.id)
+        && data.isPublic is bool
+        && data.isPublic == true
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 300
+        && isOptString(data, 'author', 300)
+        && isOptString(data, 'category', 100)
+        && isOptString(data, 'description', 2000)
+        && isOptString(data, 'coverColor', 40)
+        && isOptBool(data, 'isSample')
+        && (data.order is int || data.order is float)
+        && isOptString(data, 'clientUpdatedAt', 64)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPublicChapter(data) {
+      return data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.id is string
+        && isValidId(data.id)
+        && data.bookId is string
+        && isValidId(data.bookId)
+        && data.isPublic is bool
+        && data.isPublic == true
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 400
+        && isOptString(data, 'category', 100)
+        && isOptString(data, 'sourceNote', 2000)
+        && isOptBool(data, 'isSample')
+        && (data.order is int || data.order is float)
+        && data.paragraphs is list
+        && data.paragraphs.size() <= 500
+        && (data.paragraphs.size() == 0 || data.paragraphs[0] is map)
+        && isOptString(data, 'clientUpdatedAt', 64)
+        && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
 
@@ -395,6 +460,77 @@ service cloud.firestore {
         && incoming().updatedAt == request.time
         && incoming().diff(existing()).affectedKeys().hasOnly(['word', 'meaning', 'source', 'updatedAt']);
       allow delete: if isVerifiedOwner(userId) && isValidId(userId) && isValidId(entryId);
+    }
+
+    // ─── /admins/{uid} (Admin designation docs; strictly bootstrapped admin write) ───
+    match /admins/{uid} {
+      allow get: if isOwner(uid) && isValidId(uid);
+      allow list: if isAdmin() && existing().uid is string;
+      allow create: if isBootstrappedAdmin()
+        && isValidId(uid)
+        && isValidAdminMarker(incoming())
+        && incoming().uid == uid
+        && incoming().keys().hasAll(['uid', 'email', 'createdAt'])
+        && incoming().keys().hasOnly(['uid', 'email', 'createdAt'])
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isBootstrappedAdmin() && isValidId(uid);
+    }
+
+    // ─── /publicBooks/{bookId} (Readable by everyone, writable strictly by Admin) ───
+    match /publicBooks/{bookId} {
+      allow get: if isValidId(bookId) && existing().isPublic == true;
+      allow list: if existing().isPublic == true;
+      allow create: if isAdmin()
+        && isValidId(bookId)
+        && isValidPublicBook(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().id == bookId
+        && incoming().keys().hasAll(['ownerId', 'id', 'isPublic', 'title', 'order', 'createdAt', 'updatedAt'])
+        && incoming().keys().hasOnly(['ownerId', 'id', 'isPublic', 'title', 'author', 'category', 'description', 'coverColor', 'isSample', 'order', 'clientUpdatedAt', 'createdAt', 'updatedAt'])
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(bookId)
+        && isValidPublicBook(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'author', 'category', 'description', 'coverColor', 'isSample', 'order', 'clientUpdatedAt', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['order', 'clientUpdatedAt', 'updatedAt'])
+        );
+      allow delete: if isAdmin() && isValidId(bookId);
+    }
+
+    // ─── /publicChapters/{chapterId} (Readable by everyone, writable strictly by Admin) ───
+    match /publicChapters/{chapterId} {
+      allow get: if isValidId(chapterId) && existing().isPublic == true;
+      allow list: if existing().isPublic == true;
+      allow create: if isAdmin()
+        && isValidId(chapterId)
+        && isValidPublicChapter(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().id == chapterId
+        && incoming().keys().hasAll(['ownerId', 'id', 'bookId', 'isPublic', 'title', 'order', 'paragraphs', 'createdAt', 'updatedAt'])
+        && incoming().keys().hasOnly(['ownerId', 'id', 'bookId', 'isPublic', 'title', 'category', 'sourceNote', 'isSample', 'order', 'paragraphs', 'clientUpdatedAt', 'createdAt', 'updatedAt'])
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && hasPublicBookAfter(incoming().bookId);
+      allow update: if isAdmin()
+        && isValidId(chapterId)
+        && isValidPublicChapter(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['bookId', 'title', 'category', 'sourceNote', 'isSample', 'order', 'paragraphs', 'clientUpdatedAt', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['order', 'clientUpdatedAt', 'updatedAt'])
+        )
+        && hasPublicBookAfter(incoming().bookId);
+      allow delete: if isAdmin() && isValidId(chapterId);
     }
   }
 }

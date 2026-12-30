@@ -2408,6 +2408,58 @@
       text-align: center;
       margin-bottom: 10px;
     }
+    .badge-public {
+      background: #e3f0fa;
+      color: #155c92;
+      border: 1px solid rgba(21, 92, 146, 0.22);
+    }
+    [data-theme="dark"] .badge-public {
+      background: rgba(56, 152, 236, 0.16);
+      color: #7cc4fa;
+      border-color: rgba(124, 196, 250, 0.25);
+    }
+    .admin-role-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--gold-soft, rgba(184, 134, 11, 0.14));
+      color: var(--gold);
+      border: 1px solid rgba(184, 134, 11, 0.28);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .admin-publish-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(21, 92, 146, 0.28);
+      background: rgba(21, 92, 146, 0.06);
+      cursor: pointer;
+    }
+    .admin-publish-box input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .admin-publish-box strong {
+      display: block;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .admin-publish-box small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-top: 2px;
+    }
 
     @media (max-width: 820px) {
       .bookshelf-hero { padding: 18px; }
@@ -2789,6 +2841,15 @@
         <div class="form-field" style="margin-bottom:0">
           <label>رنگ جلد در کتابخانه:</label>
           <div class="color-palette-row" id="bookColorPalette"></div>
+        </div>
+        <div class="form-field hidden" id="bookIsPublicGroup" style="margin-top:14px;margin-bottom:0;">
+          <label class="admin-publish-box" for="bookIsPublicInput">
+            <input type="checkbox" id="bookIsPublicInput" />
+            <span>
+              <strong>انتشار عمومی برای همه کاربران (مدیریت)</strong>
+              <small>این کتاب و تمام فصل‌هایش برای همه بازدیدکنندگان و کاربران نمایش داده می‌شود؛ یادداشت‌ها و هایلایت‌های هر کاربر کاملاً خصوصی می‌ماند.</small>
+            </span>
+          </label>
         </div>
       </div>
       <div class="modal-footer">
@@ -3448,6 +3509,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         selectedBookColor: "emerald",
         editingChapterId: null,
         editingPNoteKey: null,
+        isAdmin: false,
         confirmCallback: null
       };
 
@@ -3676,6 +3738,19 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         return ch ? getBookById(ch.bookId) : null;
       }
 
+      function canEditBook(book) {
+        if (!book) return false;
+        return !book.isPublic || !!state.isAdmin;
+      }
+
+      function canEditChapter(ch) {
+        if (!ch) return false;
+        if (ch.isPublic) return !!state.isAdmin;
+        const parent = getBookById(ch.bookId);
+        if (parent && parent.isPublic) return !!state.isAdmin;
+        return true;
+      }
+
       function pNoteId(chapterId, paragraphId) {
         return `${chapterId}::${paragraphId}`;
       }
@@ -3800,6 +3875,8 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       }
 
       async function dbDeleteChapterCascade(chapterId) {
+        const ch = getChapterById(chapterId);
+        const isPublicCh = !!(ch && ch.isPublic);
         const hlIds = state.highlights.filter(h => h.chapterId === chapterId).map(h => h.id);
         const pnIds = state.paragraphNotes.filter(n => n.chapterId === chapterId).map(n => n.id);
         return new Promise((resolve, reject) => {
@@ -3811,7 +3888,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           pnIds.forEach(id => pnStore.delete(id));
           tx.oncomplete = () => {
             if (window.__cloudSync && !window.__cloudSync.isApplyingRemote()) {
-              window.__cloudSync.onDeleteChapterCascade(chapterId, hlIds, pnIds);
+              window.__cloudSync.onDeleteChapterCascade(chapterId, hlIds, pnIds, isPublicCh);
             }
             resolve();
           };
@@ -3820,6 +3897,8 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       }
 
       async function dbDeleteBookCascade(bookId) {
+        const book = getBookById(bookId);
+        const isPublicBook = !!(book && book.isPublic);
         const chIds = state.chapters.filter(c => c.bookId === bookId).map(c => c.id);
         const chIdSet = new Set(chIds);
         const hlIds = state.highlights.filter(h => chIdSet.has(h.chapterId)).map(h => h.id);
@@ -3835,7 +3914,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           pnIds.forEach(id => pnStore.delete(id));
           tx.oncomplete = () => {
             if (window.__cloudSync && !window.__cloudSync.isApplyingRemote()) {
-              window.__cloudSync.onDeleteBookCascade(bookId, chIds, hlIds, pnIds);
+              window.__cloudSync.onDeleteBookCascade(bookId, chIds, hlIds, pnIds, isPublicBook);
             }
             resolve();
           };
@@ -4265,9 +4344,16 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         // Update sidebar footer button label based on view
         const addBtn = $("btnSidebarAddAI");
         if (addBtn) {
-          addBtn.innerHTML = state.viewMode === "bookshelf"
-            ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>افزودن کتاب جدید`
-            : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>افزودن بخش جدید`;
+          const activeBookObj = activeBookId ? getBookById(activeBookId) : null;
+          if (state.viewMode === "bookshelf") {
+            addBtn.classList.remove("hidden");
+            addBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>افزودن کتاب جدید`;
+          } else if (activeBookObj && !canEditBook(activeBookObj)) {
+            addBtn.classList.add("hidden");
+          } else {
+            addBtn.classList.remove("hidden");
+            addBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>افزودن بخش جدید`;
+          }
         }
 
         if (isLib) {
@@ -4728,6 +4814,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
                   </div>
                   <div class="book-card-badges">
+                    ${book.isPublic ? `<span class="badge badge-public">عمومی</span>` : ""}
                     ${book.category ? `<span class="badge">${escapeHtml(book.category)}</span>` : ""}
                     ${book.isSample ? `<span class="badge badge-sample">نمونه</span>` : ""}
                     ${isReading ? `<span class="badge badge-reading">در حال مطالعه</span>` : ""}
@@ -4745,23 +4832,25 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
               </div>
               <div class="book-card-footer">
                 <div class="book-card-actions">
-                  <button class="mini-btn" data-act="up" title="انتقال به قبل" ${globalIdx <= 0 ? "disabled" : ""}>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-                  </button>
-                  <button class="mini-btn" data-act="down" title="انتقال به بعد" ${globalIdx >= state.books.length - 1 ? "disabled" : ""}>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
-                  </button>
-                  <button class="mini-btn" data-act="import" title="افزودن متن / فصل به این کتاب">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-                  </button>
-                  <button class="mini-btn" data-act="edit" title="ویرایش مشخصات کتاب">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                  </button>
-                  <button class="mini-btn danger" data-act="delete" title="حذف این کتاب">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/></svg>
-                  </button>
+                  ${canEditBook(book) ? `
+                    <button class="mini-btn" data-act="up" title="انتقال به قبل" ${globalIdx <= 0 ? "disabled" : ""}>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                    <button class="mini-btn" data-act="down" title="انتقال به بعد" ${globalIdx >= state.books.length - 1 ? "disabled" : ""}>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                    </button>
+                    <button class="mini-btn" data-act="import" title="افزودن متن / فصل به این کتاب">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                    </button>
+                    <button class="mini-btn" data-act="edit" title="ویرایش مشخصات کتاب">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                    </button>
+                    <button class="mini-btn danger" data-act="delete" title="حذف این کتاب">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/></svg>
+                    </button>
+                  ` : `<span style="font-size:11.5px;color:var(--text-muted);">کتابخانه عمومی</span>`}
                 </div>
-                <button class="btn btn-primary btn-sm" data-act="open">${chs.length ? "باز کردن" : "افزودن متن"}</button>
+                <button class="btn btn-primary btn-sm" data-act="open">${chs.length ? "باز کردن" : (canEditBook(book) ? "افزودن متن" : "مشاهده")}</button>
               </div>
             `;
 
@@ -4813,12 +4902,22 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
 
       function openBookFormModal(bookId = null) {
         const book = bookId ? getBookById(bookId) : null;
+        if (book && !canEditBook(book)) {
+          showToast("فقط مدیر می‌تواند کتاب‌های عمومی را ویرایش کند.", "error");
+          return;
+        }
         state.editingBookId = book ? book.id : null;
         $("bookFormModalTitle").textContent = book ? "ویرایش مشخصات کتاب" : "افزودن کتاب جدید";
         $("bookTitleInput").value = book ? (book.title || "") : "";
         $("bookAuthorInput").value = book ? (book.author || "") : "";
         $("bookCategoryInput").value = book ? (book.category || "") : "";
         $("bookDescInput").value = book ? (book.description || "") : "";
+        const pubGroup = $("bookIsPublicGroup");
+        const pubInput = $("bookIsPublicInput");
+        if (pubGroup && pubInput) {
+          pubGroup.classList.toggle("hidden", !state.isAdmin);
+          pubInput.checked = !!(book && book.isPublic);
+        }
         state.selectedBookColor = book ? (book.coverColor || "emerald") : BOOK_COLORS[state.books.length % BOOK_COLORS.length].id;
         renderBookColorPalette();
         openModal("bookFormModal");
@@ -4837,20 +4936,38 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         const category = $("bookCategoryInput").value.trim();
         const description = $("bookDescInput").value.trim();
         const coverColor = state.selectedBookColor || "emerald";
+        const wantsPublic = !!(state.isAdmin && $("bookIsPublicInput") && $("bookIsPublicInput").checked);
 
         if (state.editingBookId) {
           const book = getBookById(state.editingBookId);
           if (!book) return;
+          if (!canEditBook(book)) {
+            showToast("فقط مدیر می‌تواند کتاب‌های عمومی را ویرایش کند.", "error");
+            return;
+          }
+          const wasPublic = !!book.isPublic;
           book.title = title;
           book.author = author;
           book.category = category;
           book.description = description;
           book.coverColor = coverColor;
+          book.isPublic = wantsPublic;
           book.updatedAt = now;
-          await dbPut("books", book);
+          const visibilityChanged = wasPublic !== wantsPublic;
+          if (visibilityChanged) {
+            const bookChs = getChaptersForBook(book.id);
+            bookChs.forEach(c => { c.isPublic = wantsPublic; c.updatedAt = now; });
+            await dbPut("books", book, true);
+            await dbPutMany("chapters", bookChs, true);
+            if (window.__cloudSync) {
+              await window.__cloudSync.onBookVisibilityChanged(book, wasPublic, bookChs);
+            }
+          } else {
+            await dbPut("books", book);
+          }
           closeModal("bookFormModal");
           renderCurrentView();
-          showToast("مشخصات کتاب به‌روزرسانی شد.", "success");
+          showToast(wantsPublic ? "کتاب عمومی ذخیره و برای همه کاربران به‌روزرسانی شد." : "مشخصات کتاب به‌روزرسانی شد.", "success");
         } else {
           const nextOrder = state.books.length ? Math.max(...state.books.map(b => Number(b.order) || 0)) + 1 : 0;
           const newBook = {
@@ -4860,6 +4977,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
             category,
             description,
             coverColor,
+            isPublic: wantsPublic,
             isSample: false,
             order: nextOrder,
             createdAt: now,
@@ -4868,7 +4986,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           await dbPut("books", newBook);
           state.books.push(newBook);
           closeModal("bookFormModal");
-          showToast(`کتاب «${title}» به کتابخانه اضافه شد.`, "success");
+          showToast(wantsPublic ? `کتاب عمومی «${title}» برای همه کاربران منتشر شد.` : `کتاب «${title}» به کتابخانه اضافه شد.`, "success");
           await openBook(newBook.id);
         }
       }
@@ -4877,16 +4995,22 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         const idx = state.books.findIndex(b => b.id === bookId);
         const target = idx + delta;
         if (idx < 0 || target < 0 || target >= state.books.length) return;
+        const movingBook = state.books[idx];
+        if (!canEditBook(movingBook)) return;
         const [item] = state.books.splice(idx, 1);
         state.books.splice(target, 0, item);
         state.books.forEach((b, i) => { b.order = i; });
-        await dbPutMany("books", state.books);
+        await dbPutMany("books", state.books.filter(canEditBook));
         renderCurrentView();
       }
 
       function confirmDeleteBook(bookId) {
         const book = getBookById(bookId);
         if (!book) return;
+        if (!canEditBook(book)) {
+          showToast("فقط مدیر می‌تواند کتاب‌های عمومی را حذف کند.", "error");
+          return;
+        }
         const chCount = getChaptersForBook(bookId).length;
         openConfirm(
           "حذف کتاب از کتابخانه",
@@ -4955,6 +5079,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
                 <div class="chapter-item-title">${escapeHtml(book.title)}</div>
               </div>
               <div class="chapter-item-meta">
+                ${book.isPublic ? `<span class="badge badge-public">عمومی</span>` : ""}
                 ${book.category ? `<span class="badge">${escapeHtml(book.category)}</span>` : ""}
                 <span>${toFaDigits(chs.length)} بخش</span>
                 ${book.isSample ? `<span class="badge badge-sample">نمونه</span>` : ""}
@@ -5017,6 +5142,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
               ${progressBadgeHtml}
               ${bookmarkBadgeHtml}
             </div>
+            ${canEditChapter(ch) ? `
             <div class="chapter-item-actions">
               <button class="mini-btn" data-act="up" title="انتقال به بالا" ${localIdx <= 0 ? "disabled" : ""}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
@@ -5031,6 +5157,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/></svg>
               </button>
             </div>
+            ` : ""}
           `;
 
           card.addEventListener("click", (e) => {
@@ -5222,19 +5349,20 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         const ch = getChapterById(state.currentChapterId);
         const activeBook = state.currentBookId ? getBookById(state.currentBookId) : null;
         if (!ch) {
-          $("headerChapterIndicator").textContent = activeBook ? activeBook.title : "کتابخانه دوزبانه";
+          const canAddToActive = activeBook ? canEditBook(activeBook) : true;
+          $("headerChapterIndicator").textContent = activeBook ? activeBook.title : "کتابخانه";
           container.innerHTML = `
             <div class="paragraph-card empty-state" style="padding:56px 28px;">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
               <h3>${activeBook ? `کتاب «${escapeHtml(activeBook.title)}» هنوز بخشی ندارد` : "هنوز بخشی انتخاب نشده است"}</h3>
-              <p>با استفاده از دکمه «افزودن متن با AI / JSON»، فصل‌ها و بخش‌های این کتاب را اضافه کنید و مطالعه تعاملی دوزبانه را آغاز نمایید.</p>
+              <p>${canAddToActive ? "با استفاده از دکمه «افزودن بخش جدید»، فصل‌ها و بخش‌های این کتاب را اضافه کنید و مطالعه تعاملی دوزبانه را آغاز نمایید." : "هنوز فصلی برای این کتاب عمومی منتشر نشده است."}</p>
               <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-                <button class="btn btn-primary" id="btnEmptyAddAI">افزودن بخش جدید (AI / JSON)</button>
+                ${canAddToActive ? `<button class="btn btn-primary" id="btnEmptyAddAI">افزودن بخش جدید (AI / JSON)</button>` : ""}
                 <button class="btn btn-secondary" id="btnEmptyBackLib">بازگشت به کتابخانه</button>
               </div>
             </div>
           `;
-          $("btnEmptyAddAI").addEventListener("click", () => openAddAIModal("prompt", state.currentBookId || "__new__"));
+          if ($("btnEmptyAddAI")) $("btnEmptyAddAI").addEventListener("click", () => openAddAIModal("prompt", state.currentBookId || "__new__"));
           $("btnEmptyBackLib").addEventListener("click", goToBookshelf);
           return;
         }
@@ -5691,7 +5819,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
 
       async function moveChapter(chapterId, delta) {
         const ch = getChapterById(chapterId);
-        if (!ch) return;
+        if (!ch || !canEditChapter(ch)) return;
         const bookChapters = getChaptersForBook(ch.bookId);
         const idx = bookChapters.findIndex(c => c.id === chapterId);
         const target = idx + delta;
@@ -5707,12 +5835,17 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       function openEditChapterModal(chapterId) {
         const ch = getChapterById(chapterId);
         if (!ch) return;
+        if (!canEditChapter(ch)) {
+          showToast("فقط مدیر می‌تواند فصل‌های کتاب‌های عمومی را ویرایش کند.", "error");
+          return;
+        }
         state.editingChapterId = chapterId;
         $("editChTitle").value = ch.title || "";
         const bookSel = $("editChBook");
         if (bookSel) {
-          bookSel.innerHTML = state.books.map(b =>
-            `<option value="${escapeHtml(b.id)}"${b.id === ch.bookId ? " selected" : ""}>${escapeHtml(b.title)}</option>`
+          const sameVisibilityBooks = state.books.filter(b => canEditBook(b) && !!b.isPublic === !!ch.isPublic);
+          bookSel.innerHTML = sameVisibilityBooks.map(b =>
+            `<option value="${escapeHtml(b.id)}"${b.id === ch.bookId ? " selected" : ""}>${escapeHtml(b.title)}${b.isPublic ? " (عمومی)" : ""}</option>`
           ).join("");
         }
         $("editChCategory").value = ch.category || "فصل";
@@ -5723,20 +5856,22 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
 
       async function saveChapterEdit() {
         const ch = getChapterById(state.editingChapterId);
-        if (!ch) return;
+        if (!ch || !canEditChapter(ch)) return;
         const title = $("editChTitle").value.trim();
         if (!title) {
           showToast("عنوان بخش نمی‌تواند خالی باشد.", "error");
           return;
         }
         const newBookId = $("editChBook") ? $("editChBook").value : ch.bookId;
-        const movedBook = newBookId && newBookId !== ch.bookId && getBookById(newBookId);
+        const targetBook = getBookById(newBookId);
+        const movedBook = newBookId && newBookId !== ch.bookId && targetBook && canEditBook(targetBook);
         ch.title = title;
         ch.category = $("editChCategory").value.trim() || "سایر";
         ch.sourceNote = $("editChSource").value.trim();
         if (movedBook) {
           const targetChs = getChaptersForBook(newBookId);
           ch.bookId = newBookId;
+          ch.isPublic = !!targetBook.isPublic;
           ch.order = targetChs.length ? Math.max(...targetChs.map(x => Number(x.order) || 0)) + 1 : 0;
           state.currentBookId = newBookId;
         }
@@ -5750,6 +5885,10 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       function confirmDeleteChapter(chapterId) {
         const ch = getChapterById(chapterId);
         if (!ch) return;
+        if (!canEditChapter(ch)) {
+          showToast("فقط مدیر می‌تواند فصل‌های کتاب‌های عمومی را حذف کند.", "error");
+          return;
+        }
         openConfirm(
           "حذف بخش از کتاب",
           `آیا مطمئن هستید که می‌خواهید «${ch.title}» را همراه تمام هایلایت‌ها و یادداشت‌های آن حذف کنید؟ این عمل قابل بازگشت نیست.`,
@@ -6557,8 +6696,13 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
          AI PROMPT & JSON IMPORTER
       ===================================================================== */
       function openAddAIModal(tab = "prompt", targetBookId = null) {
-        const chosenBookId = targetBookId || (state.viewMode === "reader" && state.currentBookId ? state.currentBookId : (state.books.length ? state.books[0].id : "__new__"));
-        const chosenBook = chosenBookId && chosenBookId !== "__new__" ? getBookById(chosenBookId) : null;
+        const editableBooks = state.books.filter(canEditBook);
+        const requestedBook = targetBookId && targetBookId !== "__new__" ? getBookById(targetBookId) : null;
+        const chosenBook = (requestedBook && canEditBook(requestedBook))
+          ? requestedBook
+          : (state.viewMode === "reader" && state.currentBookId && canEditBook(getBookById(state.currentBookId))
+            ? getBookById(state.currentBookId)
+            : (editableBooks.length ? editableBooks[0] : null));
 
         const promptBookInput = $("promptBookNameInput");
         if (promptBookInput) {
@@ -6568,9 +6712,9 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
 
         const sel = $("importTargetBookSelect");
         if (sel) {
-          sel.innerHTML = `<option value="__new__">+ ساخت کتاب جدید</option>` +
-            state.books.map(b => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.title)}</option>`).join("");
-          sel.value = (chosenBook && chosenBook.id) ? chosenBook.id : "__new__";
+          sel.innerHTML = `<option value="__new__">+ ساخت کتاب جدید (شخصی)</option>` +
+            editableBooks.map(b => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.title)}${b.isPublic ? " (عمومی)" : ""}</option>`).join("");
+          sel.value = chosenBook ? chosenBook.id : "__new__";
         }
         if ($("importNewBookFields")) {
           $("importNewBookFields").classList.toggle("hidden", !sel || sel.value !== "__new__");
@@ -6769,7 +6913,8 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         let targetBookId = sel ? sel.value : "__new__";
         const metaBook = state.pendingImportSections.book;
 
-        if (!targetBookId || targetBookId === "__new__" || !getBookById(targetBookId)) {
+        const targetBookObj = targetBookId && targetBookId !== "__new__" ? getBookById(targetBookId) : null;
+        if (!targetBookId || targetBookId === "__new__" || !targetBookObj || !canEditBook(targetBookObj)) {
           const typedTitle = $("importNewBookTitle") ? $("importNewBookTitle").value.trim() : "";
           const typedAuthor = $("importNewBookAuthor") ? $("importNewBookAuthor").value.trim() : "";
           const finalTitle = typedTitle || (metaBook && metaBook.title) || state.pendingImportSections.sections[0].title || "کتاب جدید";
@@ -6785,6 +6930,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
             category: finalCategory,
             description: finalDesc,
             coverColor: colorPool[state.books.length % colorPool.length],
+            isPublic: false,
             isSample: false,
             order: nextBookOrder,
             createdAt: now,
@@ -6795,6 +6941,8 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           targetBookId = newBook.id;
         }
 
+        const resolvedBook = getBookById(targetBookId);
+        const inheritPublic = !!(resolvedBook && resolvedBook.isPublic);
         const existingBookChs = getChaptersForBook(targetBookId);
         let nextOrder = existingBookChs.length ? Math.max(...existingBookChs.map(c => Number(c.order) || 0)) + 1 : 0;
         const added = [];
@@ -6805,6 +6953,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
             title: sec.title,
             category: sec.category,
             sourceNote: sec.sourceNote || "",
+            isPublic: inheritPublic,
             isSample: false,
             order: nextOrder++,
             paragraphs: sec.paragraphs,
@@ -7935,6 +8084,12 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
 
       window.__libraryApp = {
         getState: () => state,
+        setAdmin(flag) {
+          state.isAdmin = !!flag;
+          renderCurrentView();
+        },
+        canEditBook,
+        canEditChapter,
         DEFAULT_PREFS,
         SAMPLE_BOOK,
         SAMPLE_CHAPTER,
@@ -8117,6 +8272,22 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       el.innerHTML = `<div class="${cls}" style="margin:0;">${esc(msg)}</div>`;
     }
 
+    const ADMIN_EMAIL = "mireslami800@gmail.com";
+    let isAdminUser = false;
+    let knownPublicBooks = new Set();
+    let knownPublicChapters = new Set();
+
+    async function checkAdminStatus(user) {
+      if (!user || !user.emailVerified) return false;
+      if (String(user.email || "").toLowerCase() === ADMIN_EMAIL) return true;
+      try {
+        const snap = await getDoc(doc(db, "admins", user.uid));
+        return snap.exists();
+      } catch {
+        return false;
+      }
+    }
+
     function updateAccountUI() {
       const lib = window.__libraryApp;
       const toFa = lib?.toFaDigits || ((x) => String(x));
@@ -8140,7 +8311,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         }
         const shortName = (currentUser.displayName || "").split(" ")[0] || "حساب";
         label.textContent = shortName;
-        $("accountProfileName").textContent = currentUser.displayName || "کاربر";
+        $("accountProfileName").innerHTML = `${esc(currentUser.displayName || "کاربر")}${isAdminUser ? `<span class="admin-role-badge">مدیر</span>` : ""}`;
         $("accountProfileEmail").textContent = currentUser.email || "";
 
         if (lib) {
@@ -8378,9 +8549,45 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
 
     function isUntouchedSampleOnly(books, chapters, highlights, notes, bookmarks) {
       if (highlights.length || notes.length || bookmarks.length) return false;
-      if (books.length !== 1 || !books[0].isSample) return false;
-      if (chapters.length !== 1 || !chapters[0].isSample) return false;
+      const privateBooks = books.filter(b => !b.isPublic);
+      const privateChs = chapters.filter(c => !c.isPublic);
+      if (privateBooks.length !== 1 || !privateBooks[0].isSample) return false;
+      if (privateChs.length !== 1 || !privateChs[0].isSample) return false;
       return true;
+    }
+
+    async function loadPublicCatalog() {
+      if (!db) return;
+      const lib = window.__libraryApp;
+      await lib.ready;
+      try {
+        const [pbSnap, pcSnap] = await Promise.all([
+          getDocs(query(collection(db, "publicBooks"), where("isPublic", "==", true), limit(500))),
+          getDocs(query(collection(db, "publicChapters"), where("isPublic", "==", true), limit(500)))
+        ]);
+        const pubBooks = pbSnap.docs.map(d => ({ ...cloudDocToLocalBook(d.data()), isPublic: true }));
+        const pubChs = pcSnap.docs.map(d => ({ ...cloudDocToLocalChapter(d.data()), isPublic: true }));
+        knownPublicBooks = new Set(pubBooks.map(b => toCloudId(b.id)));
+        knownPublicChapters = new Set(pubChs.map(c => toCloudId(c.id)));
+
+        const st = lib.getState();
+        applyingRemote = true;
+        try {
+          // Remove stale local copies of public books/chapters that were unpublished/deleted
+          const stalePublicBookIds = st.books.filter(b => b.isPublic && !knownPublicBooks.has(toCloudId(b.id))).map(b => b.id);
+          const stalePublicChIds = st.chapters.filter(c => c.isPublic && !knownPublicChapters.has(toCloudId(c.id))).map(c => c.id);
+          for (const id of stalePublicBookIds) await lib.dbDelete("books", id, true);
+          for (const id of stalePublicChIds) await lib.dbDelete("chapters", id, true);
+          if (pubBooks.length) await lib.dbPutMany("books", pubBooks, true);
+          if (pubChs.length) await lib.dbPutMany("chapters", pubChs, true);
+          await lib.loadAllFromDB();
+          lib.renderCurrentView();
+        } finally {
+          applyingRemote = false;
+        }
+      } catch (err) {
+        console.warn("Public catalog load failed:", err);
+      }
     }
 
     async function saveMetaToCloud(uid) {
@@ -8428,7 +8635,10 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         };
       }
 
-      const bookOps = st.books.map(b => {
+      const privBooks = st.books.filter(b => !b.isPublic);
+      const privChs = st.chapters.filter(c => !c.isPublic);
+
+      const bookOps = privBooks.map(b => {
         const id = toCloudId(b.id);
         const ref = doc(db, "users", uid, "books", id);
         const isCreate = !cloudIndex.books.has(id);
@@ -8436,10 +8646,10 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         return (batch) => isCreate ? batch.set(ref, data) : batch.update(ref, data);
       });
       await commitOpsInChunks(bookOps);
-      st.books.forEach(b => knownCloudBooks.add(toCloudId(b.id)));
+      privBooks.forEach(b => knownCloudBooks.add(toCloudId(b.id)));
 
-      const validBookIds = new Set(st.books.map(b => toCloudId(b.id)));
-      const chOps = st.chapters.filter(c => validBookIds.has(toCloudId(c.bookId))).map(c => {
+      const validBookIds = new Set(privBooks.map(b => toCloudId(b.id)));
+      const chOps = privChs.filter(c => validBookIds.has(toCloudId(c.bookId))).map(c => {
         const id = toCloudId(c.id);
         const ref = doc(db, "users", uid, "chapters", id);
         const isCreate = !cloudIndex.chapters.has(id);
@@ -8447,9 +8657,12 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         return (batch) => isCreate ? batch.set(ref, data) : batch.update(ref, data);
       });
       await commitOpsInChunks(chOps);
-      st.chapters.forEach(c => knownCloudChapters.add(toCloudId(c.id)));
+      privChs.forEach(c => knownCloudChapters.add(toCloudId(c.id)));
 
-      const validChIds = new Set(st.chapters.map(c => toCloudId(c.id)));
+      const validChIds = new Set([
+        ...privChs.map(c => toCloudId(c.id)),
+        ...st.chapters.filter(c => c.isPublic).map(c => toCloudId(c.id))
+      ]);
       const childOps = [];
       st.highlights.filter(h => validChIds.has(toCloudId(h.chapterId))).forEach(h => {
         const id = toCloudId(h.id);
@@ -8506,10 +8719,15 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       applyingRemote = true;
       try {
         if (replaceLocal) {
+          // Preserve public catalog books/chapters when replacing local private data
+          const pubBooks = st.books.filter(b => b.isPublic);
+          const pubChs = st.chapters.filter(c => c.isPublic);
           await lib.dbClear("books");
           await lib.dbClear("chapters");
           await lib.dbClear("highlights");
           await lib.dbClear("paragraphNotes");
+          if (pubBooks.length) await lib.dbPutMany("books", pubBooks, true);
+          if (pubChs.length) await lib.dbPutMany("chapters", pubChs, true);
         }
         if (payload.books.length) await lib.dbPutMany("books", payload.books, true);
         if (payload.chapters.length) await lib.dbPutMany("chapters", payload.chapters, true);
@@ -8543,6 +8761,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         category: d.category || "عمومی",
         description: d.description || "",
         coverColor: d.coverColor || "emerald",
+        isPublic: !!d.isPublic,
         isSample: !!d.isSample,
         order: safeNum(d.order, 0),
         createdAt: d.clientUpdatedAt || new Date().toISOString(),
@@ -8557,6 +8776,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         title: d.title || "فصل",
         category: d.category || "فصل",
         sourceNote: d.sourceNote || "",
+        isPublic: !!d.isPublic,
         isSample: !!d.isSample,
         order: safeNum(d.order, 0),
         paragraphs: Array.isArray(d.paragraphs) ? d.paragraphs : [],
@@ -8721,12 +8941,12 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         };
 
         const bookMerge = mergeById(
-          st.books, cBooks, cloudDocToLocalBook,
+          st.books.filter(b => !b.isPublic), cBooks, cloudDocToLocalBook,
           b => parseIsoTime(b.updatedAt || b.createdAt),
           d => parseIsoTime(d.clientUpdatedAt)
         );
         const chMerge = mergeById(
-          st.chapters, cChs, cloudDocToLocalChapter,
+          st.chapters.filter(c => !c.isPublic), cChs, cloudDocToLocalChapter,
           c => parseIsoTime(c.updatedAt || c.createdAt),
           d => parseIsoTime(d.clientUpdatedAt)
         );
@@ -8901,12 +9121,26 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       const ch = chapterId ? st.chapters.find(c => c.id === chapterId) : null;
       const targetBookId = bookId || (ch ? ch.bookId : null);
       const book = targetBookId ? st.books.find(b => b.id === targetBookId) : null;
+      // Public catalog items live in /publicBooks and /publicChapters, never inside /users/{uid}
+      if (book && book.isPublic) {
+        if (isAdminUser && !knownPublicBooks.has(toCloudId(book.id))) {
+          const ref = doc(db, "publicBooks", toCloudId(book.id));
+          await setDoc(ref, { ...sanitizeBookForCloud(book, uid, true), isPublic: true });
+          knownPublicBooks.add(toCloudId(book.id));
+        }
+        if (ch && ch.isPublic && isAdminUser && !knownPublicChapters.has(toCloudId(ch.id))) {
+          const ref = doc(db, "publicChapters", toCloudId(ch.id));
+          await setDoc(ref, { ...sanitizeChapterForCloud(ch, uid, true), isPublic: true });
+          knownPublicChapters.add(toCloudId(ch.id));
+        }
+        return;
+      }
       if (book && !knownCloudBooks.has(toCloudId(book.id))) {
         const ref = doc(db, "users", uid, "books", toCloudId(book.id));
         await setDoc(ref, sanitizeBookForCloud(book, uid, true));
         knownCloudBooks.add(toCloudId(book.id));
       }
-      if (ch && !knownCloudChapters.has(toCloudId(ch.id))) {
+      if (ch && !ch.isPublic && !knownCloudChapters.has(toCloudId(ch.id))) {
         const ref = doc(db, "users", uid, "chapters", toCloudId(ch.id));
         await setDoc(ref, sanitizeChapterForCloud(ch, uid, true));
         knownCloudChapters.add(toCloudId(ch.id));
@@ -8920,22 +9154,47 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       try {
         if (storeName === "books") {
           const id = toCloudId(item.id);
-          const ref = doc(db, "users", uid, "books", id);
-          const exists = knownCloudBooks.has(id);
-          if (exists) await updateDoc(ref, sanitizeBookForCloud(item, uid, false));
-          else {
-            await setDoc(ref, sanitizeBookForCloud(item, uid, true));
-            knownCloudBooks.add(id);
+          if (item.isPublic) {
+            if (!isAdminUser) return;
+            const ref = doc(db, "publicBooks", id);
+            const data = { ...sanitizeBookForCloud(item, uid, !knownPublicBooks.has(id)), isPublic: true };
+            if (knownPublicBooks.has(id)) await updateDoc(ref, data);
+            else {
+              await setDoc(ref, data);
+              knownPublicBooks.add(id);
+            }
+          } else {
+            const ref = doc(db, "users", uid, "books", id);
+            const exists = knownCloudBooks.has(id);
+            if (exists) await updateDoc(ref, sanitizeBookForCloud(item, uid, false));
+            else {
+              await setDoc(ref, sanitizeBookForCloud(item, uid, true));
+              knownCloudBooks.add(id);
+            }
           }
         } else if (storeName === "chapters") {
+          const st = window.__libraryApp.getState();
+          const parentBook = st.books.find(b => b.id === item.bookId);
+          const isPub = !!(item.isPublic || (parentBook && parentBook.isPublic));
           await ensureParentsExist(uid, null, item.bookId);
           const id = toCloudId(item.id);
-          const ref = doc(db, "users", uid, "chapters", id);
-          const exists = knownCloudChapters.has(id);
-          if (exists) await updateDoc(ref, sanitizeChapterForCloud(item, uid, false));
-          else {
-            await setDoc(ref, sanitizeChapterForCloud(item, uid, true));
-            knownCloudChapters.add(id);
+          if (isPub) {
+            if (!isAdminUser) return;
+            const ref = doc(db, "publicChapters", id);
+            const data = { ...sanitizeChapterForCloud(item, uid, !knownPublicChapters.has(id)), isPublic: true };
+            if (knownPublicChapters.has(id)) await updateDoc(ref, data);
+            else {
+              await setDoc(ref, data);
+              knownPublicChapters.add(id);
+            }
+          } else {
+            const ref = doc(db, "users", uid, "chapters", id);
+            const exists = knownCloudChapters.has(id);
+            if (exists) await updateDoc(ref, sanitizeChapterForCloud(item, uid, false));
+            else {
+              await setDoc(ref, sanitizeChapterForCloud(item, uid, true));
+              knownCloudChapters.add(id);
+            }
           }
         } else if (storeName === "highlights") {
           await ensureParentsExist(uid, item.chapterId, null);
@@ -9003,7 +9262,6 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       onLocalPutMany(storeName, items) {
         if (!canSyncNow() || applyingRemote || !items.length) return;
         if (storeName === "dictionary" && items.every(i => i.source === "starter")) return;
-        // For bulk writes (import/reorder), do sequentially for small batches or chunked
         (async () => {
           for (const item of items) {
             await syncSingleItemPut(storeName, item);
@@ -9014,28 +9272,94 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         if (!canSyncNow() || applyingRemote) return;
         syncSingleDelete(storeName, key);
       },
-      onDeleteChapterCascade(chapterId, hlIds, pnIds) {
+      async onBookVisibilityChanged(book, wasPublic, chapters) {
+        if (!canSyncNow() || !isAdminUser || !book) return;
+        const uid = currentUser.uid;
+        const bid = toCloudId(book.id);
+        try {
+          if (book.isPublic && !wasPublic) {
+            // Promote private -> public
+            const pubOps = [
+              (b) => b.set(doc(db, "publicBooks", bid), { ...sanitizeBookForCloud(book, uid, true), isPublic: true }),
+              ...chapters.map(c => (b) => b.set(doc(db, "publicChapters", toCloudId(c.id)), { ...sanitizeChapterForCloud(c, uid, true), isPublic: true }))
+            ];
+            await commitOpsInChunks(pubOps);
+            knownPublicBooks.add(bid);
+            chapters.forEach(c => knownPublicChapters.add(toCloudId(c.id)));
+            const delPrivOps = [
+              (b) => b.delete(doc(db, "users", uid, "books", bid)),
+              ...chapters.map(c => (b) => b.delete(doc(db, "users", uid, "chapters", toCloudId(c.id))))
+            ];
+            await commitOpsInChunks(delPrivOps);
+            knownCloudBooks.delete(bid);
+            chapters.forEach(c => knownCloudChapters.delete(toCloudId(c.id)));
+          } else if (!book.isPublic && wasPublic) {
+            // Demote public -> private
+            const privOps = [
+              (b) => b.set(doc(db, "users", uid, "books", bid), sanitizeBookForCloud(book, uid, true)),
+              ...chapters.map(c => (b) => b.set(doc(db, "users", uid, "chapters", toCloudId(c.id)), sanitizeChapterForCloud(c, uid, true)))
+            ];
+            await commitOpsInChunks(privOps);
+            knownCloudBooks.add(bid);
+            chapters.forEach(c => knownCloudChapters.add(toCloudId(c.id)));
+            const delPubOps = [
+              (b) => b.delete(doc(db, "publicBooks", bid)),
+              ...chapters.map(c => (b) => b.delete(doc(db, "publicChapters", toCloudId(c.id))))
+            ];
+            await commitOpsInChunks(delPubOps);
+            knownPublicBooks.delete(bid);
+            chapters.forEach(c => knownPublicChapters.delete(toCloudId(c.id)));
+          }
+          lastSyncTimestamp = new Date().toISOString();
+        } catch (err) {
+          console.error("Visibility change sync failed:", err);
+          window.__libraryApp.showToast("تغییر وضعیت عمومی کتاب در ابر ناموفق بود.", "error");
+        }
+      },
+      onDeleteChapterCascade(chapterId, hlIds, pnIds, isPublicCh = false) {
         if (!canSyncNow() || applyingRemote) return;
         const uid = currentUser.uid;
+        const cid = toCloudId(chapterId);
         const ops = [
-          (b) => b.delete(doc(db, "users", uid, "chapters", toCloudId(chapterId))),
           ...hlIds.map(id => (b) => b.delete(doc(db, "users", uid, "highlights", toCloudId(id)))),
           ...pnIds.map(id => (b) => b.delete(doc(db, "users", uid, "paragraphNotes", toCloudId(id))))
         ];
-        knownCloudChapters.delete(toCloudId(chapterId));
+        if (isPublicCh) {
+          if (isAdminUser) {
+            ops.push((b) => b.delete(doc(db, "publicChapters", cid)));
+            knownPublicChapters.delete(cid);
+          }
+        } else {
+          ops.push((b) => b.delete(doc(db, "users", uid, "chapters", cid)));
+          knownCloudChapters.delete(cid);
+        }
         commitOpsInChunks(ops).catch(err => console.warn("Cascade delete sync failed:", err));
       },
-      onDeleteBookCascade(bookId, chIds, hlIds, pnIds) {
+      onDeleteBookCascade(bookId, chIds, hlIds, pnIds, isPublicBook = false) {
         if (!canSyncNow() || applyingRemote) return;
         const uid = currentUser.uid;
+        const bid = toCloudId(bookId);
         const ops = [
-          (b) => b.delete(doc(db, "users", uid, "books", toCloudId(bookId))),
-          ...chIds.map(id => (b) => b.delete(doc(db, "users", uid, "chapters", toCloudId(id)))),
           ...hlIds.map(id => (b) => b.delete(doc(db, "users", uid, "highlights", toCloudId(id)))),
           ...pnIds.map(id => (b) => b.delete(doc(db, "users", uid, "paragraphNotes", toCloudId(id))))
         ];
-        knownCloudBooks.delete(toCloudId(bookId));
-        chIds.forEach(id => knownCloudChapters.delete(toCloudId(id)));
+        if (isPublicBook) {
+          if (isAdminUser) {
+            ops.push((b) => b.delete(doc(db, "publicBooks", bid)));
+            chIds.forEach(id => {
+              ops.push((b) => b.delete(doc(db, "publicChapters", toCloudId(id))));
+              knownPublicChapters.delete(toCloudId(id));
+            });
+            knownPublicBooks.delete(bid);
+          }
+        } else {
+          ops.push((b) => b.delete(doc(db, "users", uid, "books", bid)));
+          chIds.forEach(id => {
+            ops.push((b) => b.delete(doc(db, "users", uid, "chapters", toCloudId(id))));
+            knownCloudChapters.delete(toCloudId(id));
+          });
+          knownCloudBooks.delete(bid);
+        }
         commitOpsInChunks(ops).catch(err => console.warn("Book cascade delete sync failed:", err));
       },
       scheduleMetaSync() {
@@ -9144,10 +9468,16 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         googleProvider.setCustomParameters({ prompt: "select_account" });
         testConnection();
 
+        // Load public catalog immediately for everyone (guests & signed-in users)
+        loadPublicCatalog();
+
         onAuthStateChanged(auth, async (user) => {
           currentUser = user || null;
           authReady = true;
+          isAdminUser = currentUser ? await checkAdminStatus(currentUser) : false;
+          if (window.__libraryApp?.setAdmin) window.__libraryApp.setAdmin(isAdminUser);
           updateAccountUI();
+          await loadPublicCatalog();
           if (currentUser) {
             await syncWithCloud("auto");
           }
