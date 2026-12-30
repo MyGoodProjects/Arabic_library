@@ -2217,6 +2217,198 @@
     }
 
     .btn-library-nav.is-hidden-desktop-text .lib-nav-label { display: inline; }
+
+    /* Account & Cloud Sync UI */
+    .account-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .account-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .account-btn.signed-in {
+      padding: 0 9px 0 6px;
+    }
+    .account-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+    .account-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--accent);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .account-profile-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .account-profile-card .account-avatar {
+      width: 46px;
+      height: 46px;
+      font-size: 18px;
+    }
+    .account-profile-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .account-profile-name {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .account-profile-email {
+      font-size: 12px;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .account-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .account-stat {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .account-stat strong {
+      display: block;
+      font-size: 16px;
+      color: var(--accent);
+    }
+    .account-stat span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .sync-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .sync-actions .btn {
+      width: 100%;
+      justify-content: center;
+    }
+    .sync-note {
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 12px;
+    }
+    .google-signin-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 11px 16px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .google-signin-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .google-signin-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+    .google-signin-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .account-signedout-box {
+      text-align: center;
+      padding: 8px 2px 4px;
+    }
+    .account-signedout-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .account-signedout-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+    .account-signedout-box h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: var(--text);
+    }
+    .account-signedout-box p {
+      margin: 0 0 18px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--text-muted);
+    }
+    .account-last-sync {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
     @media (max-width: 820px) {
       .bookshelf-hero { padding: 18px; }
       .bookshelf-hero-text h1 { font-size: 19px; }
@@ -2224,6 +2416,8 @@
       .new-book-inline { grid-template-columns: 1fr; }
       .btn-library-nav .lib-nav-label { display: none; }
       .btn-library-nav { padding: 0 9px; }
+      .account-btn .account-label { display: none; }
+      .account-btn { padding: 0 8px; }
     }
   </style>
 </head>
@@ -2365,6 +2559,14 @@
             </div>
           </div>
         </div>
+
+        <!-- Account & Cloud Sync -->
+        <button class="account-btn" id="btnAccountMenu" title="حساب کاربری و همگام‌سازی ابری" aria-label="حساب کاربری و همگام‌سازی ابری">
+          <span id="accountBtnIcon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </span>
+          <span class="account-label" id="accountBtnLabel">ورود</span>
+        </button>
       </div>
     </header>
 
@@ -2915,6 +3117,75 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: ACCOUNT & CLOUD SYNC ==================== -->
+  <div class="modal-overlay hidden" id="accountModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title">حساب کاربری و همگام‌سازی</h2>
+        <button class="icon-btn" data-close="accountModal" aria-label="بستن">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="accountSignedOutView" class="account-signedout-box">
+          <div class="account-signedout-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          </div>
+          <h3>ذخیره و دسترسی روی همه دستگاه‌ها</h3>
+          <p>با ورود به حساب گوگل خود، تمام کتاب‌ها، فصل‌ها، هایلایت‌ها، یادداشت‌ها، نشانک‌ها، واژه‌نامه و محل آخرین مطالعه به‌صورت خصوصی ذخیره و روی موبایل و رایانه همگام‌سازی می‌شوند.</p>
+          <button class="google-signin-btn" id="btnGoogleSignIn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+            </svg>
+            <span>ورود با حساب گوگل</span>
+          </button>
+          <div class="sync-note">اطلاعات هر کاربر کاملاً خصوصی است و فقط خودتان با حساب گوگلتان به آن‌ها دسترسی دارید.</div>
+        </div>
+
+        <div id="accountSignedInView" class="hidden">
+          <div class="account-profile-card">
+            <div id="accountProfileAvatarWrap"></div>
+            <div class="account-profile-info">
+              <div class="account-profile-name" id="accountProfileName">کاربر</div>
+              <div class="account-profile-email" id="accountProfileEmail"></div>
+            </div>
+          </div>
+
+          <div class="account-stats-grid">
+            <div class="account-stat">
+              <strong id="syncStatBooks">۰</strong>
+              <span>کتاب</span>
+            </div>
+            <div class="account-stat">
+              <strong id="syncStatChapters">۰</strong>
+              <span>فصل</span>
+            </div>
+            <div class="account-stat">
+              <strong id="syncStatHighlights">۰</strong>
+              <span>هایلایت</span>
+            </div>
+          </div>
+
+          <div class="account-last-sync" id="accountLastSyncText">آماده همگام‌سازی</div>
+
+          <div class="sync-actions">
+            <button class="btn btn-primary" id="btnCloudSyncNow" type="button">همگام‌سازی الان (ادغام هوشمند)</button>
+            <button class="btn btn-secondary" id="btnCloudPullReplace" type="button">بارگذاری از ابر (جایگزینی محلی)</button>
+            <button class="btn btn-secondary" id="btnCloudPushAll" type="button">ارسال تمام اطلاعات این دستگاه به ابر</button>
+          </div>
+          <div id="accountSyncFeedback" style="margin-top:10px;"></div>
+        </div>
+      </div>
+      <div class="modal-footer" id="accountModalFooter">
+        <button class="btn btn-danger hidden" id="btnGoogleSignOut" type="button">خروج از حساب</button>
+        <button class="btn btn-secondary" data-close="accountModal">بستن</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== TOASTS ==================== -->
   <div class="toast-container" id="toastContainer"></div>
 
@@ -3380,6 +3651,9 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         } catch (err) {
           console.warn("Unable to save prefs:", err);
         }
+        if (window.__cloudSync && !window.__cloudSync.isApplyingRemote()) {
+          window.__cloudSync.scheduleMetaSync();
+        }
       }
 
       function getBookById(id) {
@@ -3472,31 +3746,46 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         });
       }
 
-      function dbPut(storeName, item) {
+      function dbPut(storeName, item, skipCloud = false) {
         return new Promise((resolve, reject) => {
           const tx = state.db.transaction(storeName, "readwrite");
           tx.objectStore(storeName).put(item);
-          tx.oncomplete = () => resolve(item);
+          tx.oncomplete = () => {
+            if (!skipCloud && window.__cloudSync && !window.__cloudSync.isApplyingRemote()) {
+              window.__cloudSync.onLocalPut(storeName, item);
+            }
+            resolve(item);
+          };
           tx.onerror = () => reject(tx.error);
         });
       }
 
-      function dbPutMany(storeName, items) {
+      function dbPutMany(storeName, items, skipCloud = false) {
         return new Promise((resolve, reject) => {
           if (!items.length) return resolve();
           const tx = state.db.transaction(storeName, "readwrite");
           const store = tx.objectStore(storeName);
           items.forEach(item => store.put(item));
-          tx.oncomplete = () => resolve();
+          tx.oncomplete = () => {
+            if (!skipCloud && window.__cloudSync && !window.__cloudSync.isApplyingRemote()) {
+              window.__cloudSync.onLocalPutMany(storeName, items);
+            }
+            resolve();
+          };
           tx.onerror = () => reject(tx.error);
         });
       }
 
-      function dbDelete(storeName, key) {
+      function dbDelete(storeName, key, skipCloud = false) {
         return new Promise((resolve, reject) => {
           const tx = state.db.transaction(storeName, "readwrite");
           tx.objectStore(storeName).delete(key);
-          tx.oncomplete = () => resolve();
+          tx.oncomplete = () => {
+            if (!skipCloud && window.__cloudSync && !window.__cloudSync.isApplyingRemote()) {
+              window.__cloudSync.onLocalDelete(storeName, key);
+            }
+            resolve();
+          };
           tx.onerror = () => reject(tx.error);
         });
       }
@@ -3520,7 +3809,12 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           hlIds.forEach(id => hlStore.delete(id));
           const pnStore = tx.objectStore("paragraphNotes");
           pnIds.forEach(id => pnStore.delete(id));
-          tx.oncomplete = () => resolve();
+          tx.oncomplete = () => {
+            if (window.__cloudSync && !window.__cloudSync.isApplyingRemote()) {
+              window.__cloudSync.onDeleteChapterCascade(chapterId, hlIds, pnIds);
+            }
+            resolve();
+          };
           tx.onerror = () => reject(tx.error);
         });
       }
@@ -3539,7 +3833,12 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           hlIds.forEach(id => hlStore.delete(id));
           const pnStore = tx.objectStore("paragraphNotes");
           pnIds.forEach(id => pnStore.delete(id));
-          tx.oncomplete = () => resolve();
+          tx.oncomplete = () => {
+            if (window.__cloudSync && !window.__cloudSync.isApplyingRemote()) {
+              window.__cloudSync.onDeleteBookCascade(bookId, chIds, hlIds, pnIds);
+            }
+            resolve();
+          };
           tx.onerror = () => reject(tx.error);
         });
       }
@@ -3602,7 +3901,10 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       async function persistChapterProgressMeta() {
         if (!state.db) return;
         try {
-          await dbPut("meta", { key: "chapterProgress", value: state.chapterProgress });
+          await dbPut("meta", { key: "chapterProgress", value: state.chapterProgress }, true);
+          if (window.__cloudSync && !window.__cloudSync.isApplyingRemote()) {
+            window.__cloudSync.scheduleMetaSync();
+          }
         } catch (err) {
           console.warn("Chapter progress save failed:", err);
         }
@@ -3611,7 +3913,10 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       async function persistBookmarksMeta() {
         if (!state.db) return;
         try {
-          await dbPut("meta", { key: "bookmarks", value: state.bookmarks });
+          await dbPut("meta", { key: "bookmarks", value: state.bookmarks }, true);
+          if (window.__cloudSync && !window.__cloudSync.isApplyingRemote()) {
+            window.__cloudSync.scheduleBookmarksSync();
+          }
         } catch (err) {
           console.warn("Bookmarks save failed:", err);
         }
@@ -3653,9 +3958,12 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         if (!state.db) return;
         try {
           await Promise.all([
-            dbPut("meta", { key: "readingProgress", value: state.readingProgress }),
-            dbPut("meta", { key: "chapterProgress", value: state.chapterProgress })
+            dbPut("meta", { key: "readingProgress", value: state.readingProgress }, true),
+            dbPut("meta", { key: "chapterProgress", value: state.chapterProgress }, true)
           ]);
+          if (window.__cloudSync && !window.__cloudSync.isApplyingRemote()) {
+            window.__cloudSync.scheduleMetaSync();
+          }
         } catch (err) {
           console.warn("Progress save failed:", err);
         }
@@ -6758,6 +7066,9 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         closeModal("restoreModal");
         applyPrefsUI();
         renderCurrentView();
+        if (window.__cloudSync && !window.__cloudSync.isApplyingRemote()) {
+          window.__cloudSync.onRestoreCompleted(mode);
+        }
         showToast(mode === "replace" ? "بازیابی کامل با موفقیت انجام شد." : "داده‌ها با موفقیت با کتابخانه فعلی ادغام شدند.", "success");
       }
 
@@ -7622,7 +7933,1228 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         }
       }
 
-      init();
+      window.__libraryApp = {
+        getState: () => state,
+        DEFAULT_PREFS,
+        SAMPLE_BOOK,
+        SAMPLE_CHAPTER,
+        dbPut,
+        dbPutMany,
+        dbDelete,
+        dbClear,
+        savePrefs,
+        loadAllFromDB,
+        applyPrefsUI,
+        renderCurrentView,
+        showToast,
+        openModal,
+        closeModal,
+        toFaDigits,
+        escapeHtml,
+        normalizeDictKey,
+        formatDateFa,
+        pNoteId
+      };
+
+      const appReadyPromise = init();
+      window.__libraryApp.ready = appReadyPromise;
+    })();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      onAuthStateChanged,
+      signInWithPopup,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      collection,
+      query,
+      where,
+      limit,
+      getDoc,
+      getDocFromServer,
+      getDocs,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      writeBatch,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
+
+    const OperationType = Object.freeze({
+      CREATE: "create",
+      UPDATE: "update",
+      DELETE: "delete",
+      LIST: "list",
+      GET: "get",
+      WRITE: "write"
+    });
+
+    const INLINE_FALLBACK_CONFIG = {
+      projectId: "silken-crossbar-hz37z",
+      appId: "1:492626896102:web:75ad3444af6edeac188727",
+      apiKey: "AIzaSyDEpU2kT423e3LFmxp0Gri1ox9tnqRKJGo",
+      authDomain: "silken-crossbar-hz37z.firebaseapp.com",
+      firestoreDatabaseId: "ai-studio-545f335a-c02e-4d52-89e3-02a5b775b1cf",
+      storageBucket: "silken-crossbar-hz37z.firebasestorage.app",
+      messagingSenderId: "492626896102"
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function hashString(str) {
+      let h1 = 0xdeadbeef ^ str.length;
+      let h2 = 0x41c6ce57 ^ str.length;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+    }
+
+    function toCloudId(rawId) {
+      const s = String(rawId || "").replace(/::/g, "__");
+      if (/^[a-zA-Z0-9_-]{1,120}$/.test(s)) return s;
+      return `cid_${hashString(String(rawId || ""))}`;
+    }
+
+    function toDictDocId(key) {
+      return `d_${hashString(String(key || ""))}`;
+    }
+
+    function strClip(v, maxLen) {
+      return String(v ?? "").slice(0, maxLen);
+    }
+
+    function safeNum(v, fallback = 0) {
+      const n = Number(v);
+      return Number.isFinite(n) ? n : fallback;
+    }
+
+    function parseIsoTime(v) {
+      if (!v) return 0;
+      const t = Date.parse(String(v));
+      return Number.isFinite(t) ? t : 0;
+    }
+
+    let firebaseApp = null;
+    let auth = null;
+    let db = null;
+    let googleProvider = null;
+    let currentUser = null;
+    let authReady = false;
+    let applyingRemote = false;
+    let isSyncing = false;
+    let lastSyncedMetaJson = "";
+    let lastSyncedBookmarkIds = new Set();
+    let knownCloudBooks = new Set();
+    let knownCloudChapters = new Set();
+    let knownCloudCreatedAt = new Map();
+    let metaSyncTimer = null;
+    let bookmarkSyncTimer = null;
+    let lastSyncTimestamp = null;
+
+    function handleFirestoreError(error, operationType, path) {
+      const errInfo = {
+        error: error instanceof Error ? error.message : String(error),
+        authInfo: {
+          userId: auth?.currentUser?.uid || null,
+          email: auth?.currentUser?.email || null,
+          emailVerified: auth?.currentUser?.emailVerified ?? null,
+          isAnonymous: auth?.currentUser?.isAnonymous ?? null,
+          tenantId: auth?.currentUser?.tenantId || null,
+          providerInfo: auth?.currentUser?.providerData?.map(p => ({
+            providerId: p.providerId || null,
+            email: p.email || null
+          })) || []
+        },
+        operationType,
+        path
+      };
+      console.error("Firestore Error: ", JSON.stringify(errInfo));
+      throw new Error(JSON.stringify(errInfo));
+    }
+
+    async function loadConfig() {
+      try {
+        const res = await fetch("/firebase-applet-config.json", { cache: "no-store" });
+        if (res.ok) {
+          const json = await res.json();
+          if (json && json.projectId && json.firestoreDatabaseId) return json;
+        }
+      } catch {}
+      return INLINE_FALLBACK_CONFIG;
+    }
+
+    async function testConnection() {
+      try {
+        await getDocFromServer(doc(db, "test", "connection"));
+      } catch (error) {
+        if (error instanceof Error && error.message.toLowerCase().includes("the client is offline")) {
+          console.error("Please check your Firebase configuration.");
+        }
+      }
+    }
+
+    function setFeedback(msg, kind = "info") {
+      const el = $("accountSyncFeedback");
+      if (!el) return;
+      if (!msg) {
+        el.innerHTML = "";
+        return;
+      }
+      const cls = kind === "error" ? "alert alert-error" : kind === "success" ? "alert alert-success" : "sync-note";
+      const esc = window.__libraryApp?.escapeHtml || ((x) => x);
+      el.innerHTML = `<div class="${cls}" style="margin:0;">${esc(msg)}</div>`;
+    }
+
+    function updateAccountUI() {
+      const lib = window.__libraryApp;
+      const toFa = lib?.toFaDigits || ((x) => String(x));
+      const esc = lib?.escapeHtml || ((x) => String(x));
+      const btn = $("btnAccountMenu");
+      const iconWrap = $("accountBtnIcon");
+      const label = $("accountBtnLabel");
+      const signedOutView = $("accountSignedOutView");
+      const signedInView = $("accountSignedInView");
+      const signOutBtn = $("btnGoogleSignOut");
+
+      if (currentUser) {
+        btn.classList.add("signed-in");
+        const initial = (currentUser.displayName || currentUser.email || "ک").trim().slice(0, 1).toUpperCase();
+        if (currentUser.photoURL) {
+          iconWrap.innerHTML = `<img class="account-avatar" src="${esc(currentUser.photoURL)}" alt="" referrerpolicy="no-referrer" />`;
+          $("accountProfileAvatarWrap").innerHTML = `<img class="account-avatar" src="${esc(currentUser.photoURL)}" alt="" referrerpolicy="no-referrer" />`;
+        } else {
+          iconWrap.innerHTML = `<span class="account-avatar">${esc(initial)}</span>`;
+          $("accountProfileAvatarWrap").innerHTML = `<span class="account-avatar">${esc(initial)}</span>`;
+        }
+        const shortName = (currentUser.displayName || "").split(" ")[0] || "حساب";
+        label.textContent = shortName;
+        $("accountProfileName").textContent = currentUser.displayName || "کاربر";
+        $("accountProfileEmail").textContent = currentUser.email || "";
+
+        if (lib) {
+          const st = lib.getState();
+          $("syncStatBooks").textContent = toFa(st.books.length);
+          $("syncStatChapters").textContent = toFa(st.chapters.length);
+          $("syncStatHighlights").textContent = toFa(st.highlights.length);
+        }
+
+        const lastTxt = lastSyncTimestamp
+          ? `آخرین همگام‌سازی: ${lib?.formatDateFa ? lib.formatDateFa(lastSyncTimestamp) : lastSyncTimestamp}`
+          : "آماده همگام‌سازی";
+        $("accountLastSyncText").textContent = isSyncing ? "در حال همگام‌سازی با ابر..." : lastTxt;
+
+        signedOutView.classList.add("hidden");
+        signedInView.classList.remove("hidden");
+        signOutBtn.classList.remove("hidden");
+
+        ["btnCloudSyncNow", "btnCloudPullReplace", "btnCloudPushAll"].forEach(id => {
+          if ($(id)) $(id).disabled = isSyncing;
+        });
+      } else {
+        btn.classList.remove("signed-in");
+        iconWrap.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
+        label.textContent = "ورود";
+        signedOutView.classList.remove("hidden");
+        signedInView.classList.add("hidden");
+        signOutBtn.classList.add("hidden");
+      }
+    }
+
+    function canSyncNow() {
+      return !!(authReady && currentUser && db && currentUser.emailVerified);
+    }
+
+    function sanitizeBookForCloud(book, uid, isCreate) {
+      const id = toCloudId(book.id);
+      const data = {
+        ownerId: uid,
+        id,
+        title: strClip(book.title || "کتاب بدون عنوان", 300),
+        author: strClip(book.author || "", 300),
+        category: strClip(book.category || "عمومی", 100),
+        description: strClip(book.description || "", 2000),
+        coverColor: strClip(book.coverColor || "emerald", 40),
+        isSample: !!book.isSample,
+        order: safeNum(book.order, 0),
+        clientUpdatedAt: strClip(book.updatedAt || new Date().toISOString(), 64),
+        updatedAt: serverTimestamp()
+      };
+      if (isCreate) {
+        data.createdAt = serverTimestamp();
+      }
+      return data;
+    }
+
+    function sanitizeChapterForCloud(ch, uid, isCreate) {
+      const id = toCloudId(ch.id);
+      const bookId = toCloudId(ch.bookId);
+      const rawParas = Array.isArray(ch.paragraphs) ? ch.paragraphs.slice(0, 500) : [];
+      const data = {
+        ownerId: uid,
+        id,
+        bookId,
+        title: strClip(ch.title || "بخش بدون عنوان", 400),
+        category: strClip(ch.category || "فصل", 100),
+        sourceNote: strClip(ch.sourceNote || "", 2000),
+        isSample: !!ch.isSample,
+        order: safeNum(ch.order, 0),
+        paragraphs: rawParas,
+        clientUpdatedAt: strClip(ch.updatedAt || new Date().toISOString(), 64),
+        updatedAt: serverTimestamp()
+      };
+      if (isCreate) {
+        data.createdAt = serverTimestamp();
+      }
+      return data;
+    }
+
+    function sanitizeHighlightForCloud(hl, uid, isCreate) {
+      const id = toCloudId(hl.id);
+      const chapterId = toCloudId(hl.chapterId);
+      const validColors = new Set(["yellow", "green", "blue", "pink"]);
+      const color = validColors.has(hl.color) ? hl.color : "yellow";
+      const lang = hl.lang === "ar" ? "ar" : "fa";
+      const startOffset = Math.max(0, safeNum(hl.startOffset, 0));
+      const endOffset = Math.max(startOffset, safeNum(hl.endOffset, startOffset));
+      const data = {
+        ownerId: uid,
+        id,
+        chapterId,
+        paragraphId: strClip(hl.paragraphId || "p1", 128),
+        lang,
+        quote: strClip(hl.quote || "", 5000),
+        color,
+        note: strClip(hl.note || "", 5000),
+        startOffset,
+        endOffset,
+        clientUpdatedAt: strClip(hl.updatedAt || hl.createdAt || new Date().toISOString(), 64),
+        updatedAt: serverTimestamp()
+      };
+      if (isCreate) {
+        data.createdAt = serverTimestamp();
+      }
+      return data;
+    }
+
+    function sanitizePNoteForCloud(n, uid, isCreate) {
+      const data = {
+        ownerId: uid,
+        id: strClip(n.id, 260),
+        chapterId: toCloudId(n.chapterId),
+        paragraphId: strClip(n.paragraphId || "p1", 128),
+        text: strClip(n.text || "", 10000),
+        clientUpdatedAt: strClip(n.updatedAt || n.createdAt || new Date().toISOString(), 64),
+        updatedAt: serverTimestamp()
+      };
+      if (isCreate) {
+        data.createdAt = serverTimestamp();
+      }
+      return data;
+    }
+
+    function sanitizeBookmarkForCloud(b, uid, isCreate) {
+      const data = {
+        ownerId: uid,
+        id: strClip(b.id, 260),
+        chapterId: toCloudId(b.chapterId),
+        paragraphId: strClip(b.paragraphId || "p1", 128),
+        clientUpdatedAt: strClip(b.createdAt || new Date().toISOString(), 64),
+        updatedAt: serverTimestamp()
+      };
+      if (isCreate) {
+        data.createdAt = serverTimestamp();
+      }
+      return data;
+    }
+
+    function buildSyncMetaPayload(uid) {
+      const st = window.__libraryApp.getState();
+      const prefs = {};
+      const srcPrefs = st.prefs || {};
+      const allowedPrefKeys = ["theme", "layoutMode", "pageSize", "arSize", "faSize", "arFont", "faFont", "sidebarOpen", "lastHighlightColor"];
+      allowedPrefKeys.forEach(k => {
+        if (k in srcPrefs) prefs[k] = srcPrefs[k];
+      });
+      const readingProgress = st.readingProgress && typeof st.readingProgress === "object"
+        ? {
+            bookId: st.readingProgress.bookId || null,
+            chapterId: st.readingProgress.chapterId || null,
+            page: safeNum(st.readingProgress.page, 1),
+            scrollTop: safeNum(st.readingProgress.scrollTop, 0),
+            paragraphId: st.readingProgress.paragraphId || null,
+            updatedAt: st.readingProgress.updatedAt || ""
+          }
+        : {};
+      const chProg = {};
+      const rawChProg = st.chapterProgress && typeof st.chapterProgress === "object" ? st.chapterProgress : {};
+      Object.entries(rawChProg).slice(0, 900).forEach(([cid, val]) => {
+        if (val && typeof val === "object") {
+          chProg[cid] = {
+            bookId: val.bookId || null,
+            page: safeNum(val.page, 1),
+            scrollTop: safeNum(val.scrollTop, 0),
+            paragraphId: val.paragraphId || null,
+            pageSize: safeNum(val.pageSize, 0),
+            updatedAt: val.updatedAt || ""
+          };
+        }
+      });
+      return {
+        ownerId: uid,
+        prefs,
+        readingProgress,
+        chapterProgress: chProg,
+        updatedAt: serverTimestamp()
+      };
+    }
+
+    function serializeMetaForDiff() {
+      const st = window.__libraryApp.getState();
+      return JSON.stringify({
+        prefs: st.prefs,
+        readingProgress: st.readingProgress,
+        chapterProgress: st.chapterProgress
+      });
+    }
+
+    async function upsertUserProfile(uid) {
+      const infoPath = `users/${uid}/private/info`;
+      const ref = doc(db, "users", uid, "private", "info");
+      try {
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          await updateDoc(ref, {
+            email: strClip(currentUser.email || "", 254),
+            displayName: strClip(currentUser.displayName || "", 120),
+            photoURL: strClip(currentUser.photoURL || "", 1000),
+            updatedAt: serverTimestamp()
+          });
+        } else {
+          await setDoc(ref, {
+            ownerId: uid,
+            email: strClip(currentUser.email || "", 254),
+            displayName: strClip(currentUser.displayName || "", 120),
+            photoURL: strClip(currentUser.photoURL || "", 1000),
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+        }
+      } catch (err) {
+        handleFirestoreError(err, OperationType.WRITE, infoPath);
+      }
+    }
+
+    async function commitOpsInChunks(ops, chunkSize = 350) {
+      for (let i = 0; i < ops.length; i += chunkSize) {
+        const batch = writeBatch(db);
+        const slice = ops.slice(i, i + chunkSize);
+        slice.forEach(fn => fn(batch));
+        await batch.commit();
+      }
+    }
+
+    async function fetchUserCollection(uid, subName) {
+      const path = `users/${uid}/${subName}`;
+      try {
+        const q = query(collection(db, "users", uid, subName), where("ownerId", "==", uid), limit(500));
+        const snap = await getDocs(q);
+        return snap.docs.map(d => ({ docId: d.id, data: d.data() }));
+      } catch (err) {
+        handleFirestoreError(err, OperationType.LIST, path);
+      }
+    }
+
+    function isUntouchedSampleOnly(books, chapters, highlights, notes, bookmarks) {
+      if (highlights.length || notes.length || bookmarks.length) return false;
+      if (books.length !== 1 || !books[0].isSample) return false;
+      if (chapters.length !== 1 || !chapters[0].isSample) return false;
+      return true;
+    }
+
+    async function saveMetaToCloud(uid) {
+      const metaPath = `users/${uid}/meta/sync`;
+      const ref = doc(db, "users", uid, "meta", "sync");
+      const payload = buildSyncMetaPayload(uid);
+      try {
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          await updateDoc(ref, {
+            prefs: payload.prefs,
+            readingProgress: payload.readingProgress,
+            chapterProgress: payload.chapterProgress,
+            updatedAt: serverTimestamp()
+          });
+        } else {
+          await setDoc(ref, payload);
+        }
+        lastSyncedMetaJson = serializeMetaForDiff();
+      } catch (err) {
+        handleFirestoreError(err, OperationType.WRITE, metaPath);
+      }
+    }
+
+    async function pushFullStateToCloud(uid, cloudIndex = null) {
+      const lib = window.__libraryApp;
+      const st = lib.getState();
+
+      if (!cloudIndex) {
+        const [cBooks, cChs, cHls, cPns, cBms, cDict] = await Promise.all([
+          fetchUserCollection(uid, "books"),
+          fetchUserCollection(uid, "chapters"),
+          fetchUserCollection(uid, "highlights"),
+          fetchUserCollection(uid, "paragraphNotes"),
+          fetchUserCollection(uid, "bookmarks"),
+          fetchUserCollection(uid, "dictionary")
+        ]);
+        cloudIndex = {
+          books: new Set(cBooks.map(x => x.docId)),
+          chapters: new Set(cChs.map(x => x.docId)),
+          highlights: new Set(cHls.map(x => x.docId)),
+          paragraphNotes: new Set(cPns.map(x => x.docId)),
+          bookmarks: new Set(cBms.map(x => x.docId)),
+          dictionary: new Set(cDict.map(x => x.docId))
+        };
+      }
+
+      const bookOps = st.books.map(b => {
+        const id = toCloudId(b.id);
+        const ref = doc(db, "users", uid, "books", id);
+        const isCreate = !cloudIndex.books.has(id);
+        const data = sanitizeBookForCloud(b, uid, isCreate);
+        return (batch) => isCreate ? batch.set(ref, data) : batch.update(ref, data);
+      });
+      await commitOpsInChunks(bookOps);
+      st.books.forEach(b => knownCloudBooks.add(toCloudId(b.id)));
+
+      const validBookIds = new Set(st.books.map(b => toCloudId(b.id)));
+      const chOps = st.chapters.filter(c => validBookIds.has(toCloudId(c.bookId))).map(c => {
+        const id = toCloudId(c.id);
+        const ref = doc(db, "users", uid, "chapters", id);
+        const isCreate = !cloudIndex.chapters.has(id);
+        const data = sanitizeChapterForCloud(c, uid, isCreate);
+        return (batch) => isCreate ? batch.set(ref, data) : batch.update(ref, data);
+      });
+      await commitOpsInChunks(chOps);
+      st.chapters.forEach(c => knownCloudChapters.add(toCloudId(c.id)));
+
+      const validChIds = new Set(st.chapters.map(c => toCloudId(c.id)));
+      const childOps = [];
+      st.highlights.filter(h => validChIds.has(toCloudId(h.chapterId))).forEach(h => {
+        const id = toCloudId(h.id);
+        const ref = doc(db, "users", uid, "highlights", id);
+        const isCreate = !cloudIndex.highlights.has(id);
+        const data = sanitizeHighlightForCloud(h, uid, isCreate);
+        childOps.push((batch) => isCreate ? batch.set(ref, data) : batch.update(ref, data));
+      });
+      st.paragraphNotes.filter(n => validChIds.has(toCloudId(n.chapterId))).forEach(n => {
+        const id = toCloudId(n.id);
+        const ref = doc(db, "users", uid, "paragraphNotes", id);
+        const isCreate = !cloudIndex.paragraphNotes.has(id);
+        const data = sanitizePNoteForCloud(n, uid, isCreate);
+        childOps.push((batch) => isCreate ? batch.set(ref, data) : batch.update(ref, data));
+      });
+      st.bookmarks.filter(b => validChIds.has(toCloudId(b.chapterId))).forEach(b => {
+        const id = toCloudId(b.id);
+        const ref = doc(db, "users", uid, "bookmarks", id);
+        const isCreate = !cloudIndex.bookmarks.has(id);
+        const data = sanitizeBookmarkForCloud(b, uid, isCreate);
+        childOps.push((batch) => isCreate ? batch.set(ref, data) : batch.update(ref, data));
+      });
+      // Only sync non-starter dictionary entries to stay quota-friendly
+      Array.from(st.dictionaryMap.values())
+        .filter(e => e && e.key && e.word && e.meaning && e.source !== "starter")
+        .forEach(e => {
+          const id = toDictDocId(e.key);
+          const ref = doc(db, "users", uid, "dictionary", id);
+          const payload = {
+            ownerId: uid,
+            key: strClip(e.key, 200),
+            word: strClip(e.word, 200),
+            meaning: strClip(e.meaning, 2000),
+            source: strClip(e.source || "user", 40),
+            updatedAt: serverTimestamp()
+          };
+          const isCreate = !cloudIndex.dictionary.has(id);
+          childOps.push((batch) => isCreate ? batch.set(ref, payload) : batch.update(ref, {
+            word: payload.word,
+            meaning: payload.meaning,
+            source: payload.source,
+            updatedAt: payload.updatedAt
+          }));
+        });
+
+      await commitOpsInChunks(childOps);
+      lastSyncedBookmarkIds = new Set(st.bookmarks.map(b => b.id));
+      await saveMetaToCloud(uid);
+    }
+
+    async function applyCloudSnapshotToLocal(payload, replaceLocal) {
+      const lib = window.__libraryApp;
+      const st = lib.getState();
+      applyingRemote = true;
+      try {
+        if (replaceLocal) {
+          await lib.dbClear("books");
+          await lib.dbClear("chapters");
+          await lib.dbClear("highlights");
+          await lib.dbClear("paragraphNotes");
+        }
+        if (payload.books.length) await lib.dbPutMany("books", payload.books, true);
+        if (payload.chapters.length) await lib.dbPutMany("chapters", payload.chapters, true);
+        if (payload.highlights.length) await lib.dbPutMany("highlights", payload.highlights, true);
+        if (payload.paragraphNotes.length) await lib.dbPutMany("paragraphNotes", payload.paragraphNotes, true);
+        if (payload.dictionaryEntries.length) await lib.dbPutMany("dictionary", payload.dictionaryEntries, true);
+
+        await lib.dbPut("meta", { key: "bookmarks", value: payload.bookmarks }, true);
+        await lib.dbPut("meta", { key: "chapterProgress", value: payload.chapterProgress }, true);
+        await lib.dbPut("meta", { key: "readingProgress", value: payload.readingProgress }, true);
+
+        if (payload.prefs) {
+          st.prefs = { ...lib.DEFAULT_PREFS, ...payload.prefs };
+          lib.savePrefs();
+          lib.applyPrefsUI();
+        }
+        await lib.loadAllFromDB();
+        lastSyncedBookmarkIds = new Set(st.bookmarks.map(b => b.id));
+        lastSyncedMetaJson = serializeMetaForDiff();
+        lib.renderCurrentView();
+      } finally {
+        applyingRemote = false;
+      }
+    }
+
+    function cloudDocToLocalBook(d) {
+      return {
+        id: d.id,
+        title: d.title || "کتاب",
+        author: d.author || "",
+        category: d.category || "عمومی",
+        description: d.description || "",
+        coverColor: d.coverColor || "emerald",
+        isSample: !!d.isSample,
+        order: safeNum(d.order, 0),
+        createdAt: d.clientUpdatedAt || new Date().toISOString(),
+        updatedAt: d.clientUpdatedAt || new Date().toISOString()
+      };
+    }
+
+    function cloudDocToLocalChapter(d) {
+      return {
+        id: d.id,
+        bookId: d.bookId,
+        title: d.title || "فصل",
+        category: d.category || "فصل",
+        sourceNote: d.sourceNote || "",
+        isSample: !!d.isSample,
+        order: safeNum(d.order, 0),
+        paragraphs: Array.isArray(d.paragraphs) ? d.paragraphs : [],
+        createdAt: d.clientUpdatedAt || new Date().toISOString(),
+        updatedAt: d.clientUpdatedAt || new Date().toISOString()
+      };
+    }
+
+    function cloudDocToLocalHighlight(d) {
+      return {
+        id: d.id,
+        chapterId: d.chapterId,
+        paragraphId: d.paragraphId,
+        lang: d.lang === "ar" ? "ar" : "fa",
+        quote: d.quote || "",
+        color: d.color || "yellow",
+        note: d.note || "",
+        startOffset: safeNum(d.startOffset, 0),
+        endOffset: safeNum(d.endOffset, 0),
+        createdAt: d.clientUpdatedAt || new Date().toISOString(),
+        updatedAt: d.clientUpdatedAt || new Date().toISOString()
+      };
+    }
+
+    function cloudDocToLocalPNote(d) {
+      return {
+        id: d.id,
+        chapterId: d.chapterId,
+        paragraphId: d.paragraphId,
+        text: d.text || "",
+        createdAt: d.clientUpdatedAt || new Date().toISOString(),
+        updatedAt: d.clientUpdatedAt || new Date().toISOString()
+      };
+    }
+
+    function cloudDocToLocalBookmark(d) {
+      return {
+        id: d.id,
+        chapterId: d.chapterId,
+        paragraphId: d.paragraphId,
+        createdAt: d.clientUpdatedAt || new Date().toISOString()
+      };
+    }
+
+    async function syncWithCloud(mode = "auto") {
+      if (!canSyncNow() || isSyncing) return;
+      const lib = window.__libraryApp;
+      await lib.ready;
+      const st = lib.getState();
+      const uid = currentUser.uid;
+      isSyncing = true;
+      updateAccountUI();
+      setFeedback("");
+
+      try {
+        await upsertUserProfile(uid);
+
+        const [cBooks, cChs, cHls, cPns, cBms, cDict, metaSnap] = await Promise.all([
+          fetchUserCollection(uid, "books"),
+          fetchUserCollection(uid, "chapters"),
+          fetchUserCollection(uid, "highlights"),
+          fetchUserCollection(uid, "paragraphNotes"),
+          fetchUserCollection(uid, "bookmarks"),
+          fetchUserCollection(uid, "dictionary"),
+          getDoc(doc(db, "users", uid, "meta", "sync")).catch(err => {
+            handleFirestoreError(err, OperationType.GET, `users/${uid}/meta/sync`);
+          })
+        ]);
+
+        const cloudIndex = {
+          books: new Set(cBooks.map(x => x.docId)),
+          chapters: new Set(cChs.map(x => x.docId)),
+          highlights: new Set(cHls.map(x => x.docId)),
+          paragraphNotes: new Set(cPns.map(x => x.docId)),
+          bookmarks: new Set(cBms.map(x => x.docId)),
+          dictionary: new Set(cDict.map(x => x.docId))
+        };
+        knownCloudBooks = new Set(cloudIndex.books);
+        knownCloudChapters = new Set(cloudIndex.chapters);
+
+        const cloudMeta = metaSnap && metaSnap.exists() ? metaSnap.data() : null;
+        const localSampleOnly = isUntouchedSampleOnly(st.books, st.chapters, st.highlights, st.paragraphNotes, st.bookmarks);
+
+        if (mode === "push") {
+          await pushFullStateToCloud(uid, cloudIndex);
+          lastSyncTimestamp = new Date().toISOString();
+          setFeedback("تمام اطلاعات این دستگاه با موفقیت در حساب کاربری ذخیره شد.", "success");
+          lib.showToast("اطلاعات به ابر ارسال شد.", "success");
+          return;
+        }
+
+        if (mode === "pull" || (mode === "auto" && localSampleOnly && cBooks.length > 0)) {
+          const payload = {
+            books: cBooks.map(x => cloudDocToLocalBook(x.data)),
+            chapters: cChs.map(x => cloudDocToLocalChapter(x.data)),
+            highlights: cHls.map(x => cloudDocToLocalHighlight(x.data)),
+            paragraphNotes: cPns.map(x => cloudDocToLocalPNote(x.data)),
+            bookmarks: cBms.map(x => cloudDocToLocalBookmark(x.data)),
+            dictionaryEntries: cDict.map(x => ({
+              key: x.data.key,
+              word: x.data.word,
+              meaning: x.data.meaning,
+              source: x.data.source || "user"
+            })),
+            prefs: cloudMeta?.prefs || null,
+            readingProgress: cloudMeta?.readingProgress || st.readingProgress,
+            chapterProgress: cloudMeta?.chapterProgress || {}
+          };
+          if (payload.books.length > 0) {
+            await applyCloudSnapshotToLocal(payload, true);
+            lastSyncTimestamp = new Date().toISOString();
+            if (mode === "pull") {
+              setFeedback("اطلاعات حساب کاربری با موفقیت روی این دستگاه بارگذاری شد.", "success");
+              lib.showToast("کتابخانه از ابر بازیابی شد.", "success");
+            }
+          } else if (mode === "pull") {
+            setFeedback("هنوز کتابی در حساب ابری شما ذخیره نشده است.", "info");
+          }
+          return;
+        }
+
+        if (mode === "auto" && cBooks.length === 0) {
+          await pushFullStateToCloud(uid, cloudIndex);
+          lastSyncTimestamp = new Date().toISOString();
+          return;
+        }
+
+        // Smart two-way merge
+        const mergeById = (localArr, cloudArr, toLocalFn, getTimeLocal, getTimeCloud) => {
+          const map = new Map();
+          const toPushLocal = [];
+          const fromCloud = [];
+          localArr.forEach(item => map.set(toCloudId(item.id), { local: item, cloud: null }));
+          cloudArr.forEach(c => {
+            const key = c.docId;
+            if (map.has(key)) map.get(key).cloud = c.data;
+            else map.set(key, { local: null, cloud: c.data });
+          });
+          const merged = [];
+          map.forEach(({ local, cloud }) => {
+            if (local && !cloud) {
+              merged.push(local);
+              toPushLocal.push(local);
+            } else if (!local && cloud) {
+              const loc = toLocalFn(cloud);
+              merged.push(loc);
+              fromCloud.push(loc);
+            } else {
+              const lt = getTimeLocal(local);
+              const ct = getTimeCloud(cloud);
+              if (lt >= ct) {
+                merged.push(local);
+                if (lt > ct) toPushLocal.push(local);
+              } else {
+                const loc = toLocalFn(cloud);
+                merged.push(loc);
+                fromCloud.push(loc);
+              }
+            }
+          });
+          return { merged, toPushLocal, fromCloud };
+        };
+
+        const bookMerge = mergeById(
+          st.books, cBooks, cloudDocToLocalBook,
+          b => parseIsoTime(b.updatedAt || b.createdAt),
+          d => parseIsoTime(d.clientUpdatedAt)
+        );
+        const chMerge = mergeById(
+          st.chapters, cChs, cloudDocToLocalChapter,
+          c => parseIsoTime(c.updatedAt || c.createdAt),
+          d => parseIsoTime(d.clientUpdatedAt)
+        );
+        const hlMerge = mergeById(
+          st.highlights, cHls, cloudDocToLocalHighlight,
+          h => parseIsoTime(h.updatedAt || h.createdAt),
+          d => parseIsoTime(d.clientUpdatedAt)
+        );
+        const pnMerge = mergeById(
+          st.paragraphNotes, cPns, cloudDocToLocalPNote,
+          n => parseIsoTime(n.updatedAt || n.createdAt),
+          d => parseIsoTime(d.clientUpdatedAt)
+        );
+
+        // Merge bookmarks union
+        const bmMap = new Map();
+        const bmToPush = [];
+        st.bookmarks.forEach(b => bmMap.set(toCloudId(b.id), { local: b, cloud: null }));
+        cBms.forEach(c => {
+          if (bmMap.has(c.docId)) bmMap.get(c.docId).cloud = c.data;
+          else bmMap.set(c.docId, { local: null, cloud: c.data });
+        });
+        const mergedBookmarks = [];
+        bmMap.forEach(({ local, cloud }) => {
+          if (local && !cloud) { mergedBookmarks.push(local); bmToPush.push(local); }
+          else if (!local && cloud) { mergedBookmarks.push(cloudDocToLocalBookmark(cloud)); }
+          else { mergedBookmarks.push(local); }
+        });
+
+        // Merge dictionary (non-starter only pushed)
+        const dictFromCloud = [];
+        const dictToPush = [];
+        const cDictMap = new Map(cDict.map(x => [x.data.key, x]));
+        cDict.forEach(x => {
+          if (x.data.key && !st.dictionaryMap.has(x.data.key)) {
+            dictFromCloud.push({
+              key: x.data.key,
+              word: x.data.word,
+              meaning: x.data.meaning,
+              source: x.data.source || "user"
+            });
+          }
+        });
+        st.dictionaryMap.forEach(entry => {
+          if (entry && entry.source !== "starter" && !cDictMap.has(entry.key)) {
+            dictToPush.push(entry);
+          }
+        });
+
+        // Merge chapterProgress by newer updatedAt
+        const mergedChProg = { ...(st.chapterProgress || {}) };
+        const cloudChProg = cloudMeta?.chapterProgress || {};
+        Object.entries(cloudChProg).forEach(([cid, cp]) => {
+          const lp = mergedChProg[cid];
+          if (!lp || parseIsoTime(cp.updatedAt) > parseIsoTime(lp.updatedAt)) {
+            mergedChProg[cid] = cp;
+          }
+        });
+        const cloudRp = cloudMeta?.readingProgress || null;
+        const mergedRp = (!st.readingProgress?.chapterId || (cloudRp && parseIsoTime(cloudRp.updatedAt) > parseIsoTime(st.readingProgress.updatedAt)))
+          ? (cloudRp || st.readingProgress)
+          : st.readingProgress;
+
+        // Apply incoming cloud data locally
+        if (bookMerge.fromCloud.length || chMerge.fromCloud.length || hlMerge.fromCloud.length || pnMerge.fromCloud.length || dictFromCloud.length || cBms.length || cloudMeta) {
+          await applyCloudSnapshotToLocal({
+            books: bookMerge.fromCloud,
+            chapters: chMerge.fromCloud,
+            highlights: hlMerge.fromCloud,
+            paragraphNotes: pnMerge.fromCloud,
+            bookmarks: mergedBookmarks,
+            dictionaryEntries: dictFromCloud,
+            prefs: cloudMeta?.prefs || null,
+            readingProgress: mergedRp,
+            chapterProgress: mergedChProg
+          }, false);
+        }
+
+        // Push local-only/newer items to cloud (books -> chapters -> children)
+        if (bookMerge.toPushLocal.length) {
+          const ops = bookMerge.toPushLocal.map(b => {
+            const id = toCloudId(b.id);
+            const ref = doc(db, "users", uid, "books", id);
+            const isCreate = !cloudIndex.books.has(id);
+            const data = sanitizeBookForCloud(b, uid, isCreate);
+            return (batch) => isCreate ? batch.set(ref, data) : batch.update(ref, data);
+          });
+          await commitOpsInChunks(ops);
+          bookMerge.toPushLocal.forEach(b => knownCloudBooks.add(toCloudId(b.id)));
+        }
+
+        if (chMerge.toPushLocal.length) {
+          const ops = chMerge.toPushLocal.map(c => {
+            const id = toCloudId(c.id);
+            const ref = doc(db, "users", uid, "chapters", id);
+            const isCreate = !cloudIndex.chapters.has(id);
+            const data = sanitizeChapterForCloud(c, uid, isCreate);
+            return (batch) => isCreate ? batch.set(ref, data) : batch.update(ref, data);
+          });
+          await commitOpsInChunks(ops);
+          chMerge.toPushLocal.forEach(c => knownCloudChapters.add(toCloudId(c.id)));
+        }
+
+        const childOps = [];
+        hlMerge.toPushLocal.forEach(h => {
+          const id = toCloudId(h.id);
+          const ref = doc(db, "users", uid, "highlights", id);
+          const isCreate = !cloudIndex.highlights.has(id);
+          const data = sanitizeHighlightForCloud(h, uid, isCreate);
+          childOps.push((batch) => isCreate ? batch.set(ref, data) : batch.update(ref, data));
+        });
+        pnMerge.toPushLocal.forEach(n => {
+          const id = toCloudId(n.id);
+          const ref = doc(db, "users", uid, "paragraphNotes", id);
+          const isCreate = !cloudIndex.paragraphNotes.has(id);
+          const data = sanitizePNoteForCloud(n, uid, isCreate);
+          childOps.push((batch) => isCreate ? batch.set(ref, data) : batch.update(ref, data));
+        });
+        bmToPush.forEach(b => {
+          const id = toCloudId(b.id);
+          const ref = doc(db, "users", uid, "bookmarks", id);
+          const isCreate = !cloudIndex.bookmarks.has(id);
+          const data = sanitizeBookmarkForCloud(b, uid, isCreate);
+          childOps.push((batch) => isCreate ? batch.set(ref, data) : batch.update(ref, data));
+        });
+        dictToPush.forEach(e => {
+          const id = toDictDocId(e.key);
+          const ref = doc(db, "users", uid, "dictionary", id);
+          const isCreate = !cloudIndex.dictionary.has(id);
+          childOps.push((batch) => isCreate ? batch.set(ref, {
+            ownerId: uid,
+            key: strClip(e.key, 200),
+            word: strClip(e.word, 200),
+            meaning: strClip(e.meaning, 2000),
+            source: strClip(e.source || "user", 40),
+            updatedAt: serverTimestamp()
+          }) : batch.update(ref, {
+            word: strClip(e.word, 200),
+            meaning: strClip(e.meaning, 2000),
+            source: strClip(e.source || "user", 40),
+            updatedAt: serverTimestamp()
+          }));
+        });
+        await commitOpsInChunks(childOps);
+
+        lastSyncedBookmarkIds = new Set(st.bookmarks.map(b => b.id));
+        if (!cloudMeta || serializeMetaForDiff() !== lastSyncedMetaJson) {
+          await saveMetaToCloud(uid);
+        }
+
+        lastSyncTimestamp = new Date().toISOString();
+        if (mode === "merge") {
+          setFeedback("همگام‌سازی و ادغام دوطرفه با موفقیت انجام شد.", "success");
+          lib.showToast("کتابخانه با ابر همگام‌سازی شد.", "success");
+        }
+      } catch (err) {
+        console.error("Cloud sync failed:", err);
+        const msg = err?.message?.includes("Quota exceeded")
+          ? "سهمیه روزانه فضای ابری به پایان رسیده است؛ فردا دوباره تلاش کنید."
+          : "خطا در همگام‌سازی با ابر. لطفاً اتصال اینترنت را بررسی کنید.";
+        setFeedback(msg, "error");
+        if (mode !== "auto") lib.showToast(msg, "error");
+      } finally {
+        isSyncing = false;
+        updateAccountUI();
+      }
+    }
+
+    async function ensureParentsExist(uid, chapterId, bookId) {
+      const lib = window.__libraryApp;
+      const st = lib.getState();
+      const ch = chapterId ? st.chapters.find(c => c.id === chapterId) : null;
+      const targetBookId = bookId || (ch ? ch.bookId : null);
+      const book = targetBookId ? st.books.find(b => b.id === targetBookId) : null;
+      if (book && !knownCloudBooks.has(toCloudId(book.id))) {
+        const ref = doc(db, "users", uid, "books", toCloudId(book.id));
+        await setDoc(ref, sanitizeBookForCloud(book, uid, true));
+        knownCloudBooks.add(toCloudId(book.id));
+      }
+      if (ch && !knownCloudChapters.has(toCloudId(ch.id))) {
+        const ref = doc(db, "users", uid, "chapters", toCloudId(ch.id));
+        await setDoc(ref, sanitizeChapterForCloud(ch, uid, true));
+        knownCloudChapters.add(toCloudId(ch.id));
+      }
+    }
+
+    async function syncSingleItemPut(storeName, item) {
+      if (!canSyncNow() || applyingRemote || !item) return;
+      if (storeName === "meta") return;
+      const uid = currentUser.uid;
+      try {
+        if (storeName === "books") {
+          const id = toCloudId(item.id);
+          const ref = doc(db, "users", uid, "books", id);
+          const exists = knownCloudBooks.has(id);
+          if (exists) await updateDoc(ref, sanitizeBookForCloud(item, uid, false));
+          else {
+            await setDoc(ref, sanitizeBookForCloud(item, uid, true));
+            knownCloudBooks.add(id);
+          }
+        } else if (storeName === "chapters") {
+          await ensureParentsExist(uid, null, item.bookId);
+          const id = toCloudId(item.id);
+          const ref = doc(db, "users", uid, "chapters", id);
+          const exists = knownCloudChapters.has(id);
+          if (exists) await updateDoc(ref, sanitizeChapterForCloud(item, uid, false));
+          else {
+            await setDoc(ref, sanitizeChapterForCloud(item, uid, true));
+            knownCloudChapters.add(id);
+          }
+        } else if (storeName === "highlights") {
+          await ensureParentsExist(uid, item.chapterId, null);
+          const id = toCloudId(item.id);
+          const ref = doc(db, "users", uid, "highlights", id);
+          const snap = await getDoc(ref);
+          if (snap.exists()) await updateDoc(ref, sanitizeHighlightForCloud(item, uid, false));
+          else await setDoc(ref, sanitizeHighlightForCloud(item, uid, true));
+        } else if (storeName === "paragraphNotes") {
+          await ensureParentsExist(uid, item.chapterId, null);
+          const id = toCloudId(item.id);
+          const ref = doc(db, "users", uid, "paragraphNotes", id);
+          const snap = await getDoc(ref);
+          if (snap.exists()) await updateDoc(ref, sanitizePNoteForCloud(item, uid, false));
+          else await setDoc(ref, sanitizePNoteForCloud(item, uid, true));
+        } else if (storeName === "dictionary") {
+          if (item.source === "starter" || !item.key || !item.word || !item.meaning) return;
+          const id = toDictDocId(item.key);
+          const ref = doc(db, "users", uid, "dictionary", id);
+          const snap = await getDoc(ref);
+          if (snap.exists()) {
+            await updateDoc(ref, {
+              word: strClip(item.word, 200),
+              meaning: strClip(item.meaning, 2000),
+              source: strClip(item.source || "user", 40),
+              updatedAt: serverTimestamp()
+            });
+          } else {
+            await setDoc(ref, {
+              ownerId: uid,
+              key: strClip(item.key, 200),
+              word: strClip(item.word, 200),
+              meaning: strClip(item.meaning, 2000),
+              source: strClip(item.source || "user", 40),
+              updatedAt: serverTimestamp()
+            });
+          }
+        }
+        lastSyncTimestamp = new Date().toISOString();
+      } catch (err) {
+        console.warn(`Background sync failed (${storeName}):`, err);
+      }
+    }
+
+    async function syncSingleDelete(storeName, key) {
+      if (!canSyncNow() || applyingRemote || !key) return;
+      if (storeName === "meta") return;
+      const uid = currentUser.uid;
+      try {
+        const docId = storeName === "dictionary" ? toDictDocId(key) : toCloudId(key);
+        await deleteDoc(doc(db, "users", uid, storeName, docId));
+        if (storeName === "books") knownCloudBooks.delete(docId);
+        if (storeName === "chapters") knownCloudChapters.delete(docId);
+      } catch (err) {
+        console.warn(`Background delete failed (${storeName}):`, err);
+      }
+    }
+
+    window.__cloudSync = {
+      isApplyingRemote: () => applyingRemote,
+      onLocalPut(storeName, item) {
+        if (!canSyncNow() || applyingRemote) return;
+        syncSingleItemPut(storeName, item);
+      },
+      onLocalPutMany(storeName, items) {
+        if (!canSyncNow() || applyingRemote || !items.length) return;
+        if (storeName === "dictionary" && items.every(i => i.source === "starter")) return;
+        // For bulk writes (import/reorder), do sequentially for small batches or chunked
+        (async () => {
+          for (const item of items) {
+            await syncSingleItemPut(storeName, item);
+          }
+        })();
+      },
+      onLocalDelete(storeName, key) {
+        if (!canSyncNow() || applyingRemote) return;
+        syncSingleDelete(storeName, key);
+      },
+      onDeleteChapterCascade(chapterId, hlIds, pnIds) {
+        if (!canSyncNow() || applyingRemote) return;
+        const uid = currentUser.uid;
+        const ops = [
+          (b) => b.delete(doc(db, "users", uid, "chapters", toCloudId(chapterId))),
+          ...hlIds.map(id => (b) => b.delete(doc(db, "users", uid, "highlights", toCloudId(id)))),
+          ...pnIds.map(id => (b) => b.delete(doc(db, "users", uid, "paragraphNotes", toCloudId(id))))
+        ];
+        knownCloudChapters.delete(toCloudId(chapterId));
+        commitOpsInChunks(ops).catch(err => console.warn("Cascade delete sync failed:", err));
+      },
+      onDeleteBookCascade(bookId, chIds, hlIds, pnIds) {
+        if (!canSyncNow() || applyingRemote) return;
+        const uid = currentUser.uid;
+        const ops = [
+          (b) => b.delete(doc(db, "users", uid, "books", toCloudId(bookId))),
+          ...chIds.map(id => (b) => b.delete(doc(db, "users", uid, "chapters", toCloudId(id)))),
+          ...hlIds.map(id => (b) => b.delete(doc(db, "users", uid, "highlights", toCloudId(id)))),
+          ...pnIds.map(id => (b) => b.delete(doc(db, "users", uid, "paragraphNotes", toCloudId(id))))
+        ];
+        knownCloudBooks.delete(toCloudId(bookId));
+        chIds.forEach(id => knownCloudChapters.delete(toCloudId(id)));
+        commitOpsInChunks(ops).catch(err => console.warn("Book cascade delete sync failed:", err));
+      },
+      scheduleMetaSync() {
+        if (!canSyncNow() || applyingRemote) return;
+        clearTimeout(metaSyncTimer);
+        metaSyncTimer = setTimeout(() => {
+          if (!canSyncNow() || applyingRemote) return;
+          const nowJson = serializeMetaForDiff();
+          if (nowJson === lastSyncedMetaJson) return;
+          saveMetaToCloud(currentUser.uid).catch(err => console.warn("Meta sync failed:", err));
+        }, 2500);
+      },
+      scheduleBookmarksSync() {
+        if (!canSyncNow() || applyingRemote) return;
+        clearTimeout(bookmarkSyncTimer);
+        bookmarkSyncTimer = setTimeout(async () => {
+          if (!canSyncNow() || applyingRemote) return;
+          const uid = currentUser.uid;
+          const st = window.__libraryApp.getState();
+          const curMap = new Map(st.bookmarks.map(b => [b.id, b]));
+          const toAdd = [];
+          const toDel = [];
+          curMap.forEach((b, id) => {
+            if (!lastSyncedBookmarkIds.has(id)) toAdd.push(b);
+          });
+          lastSyncedBookmarkIds.forEach(id => {
+            if (!curMap.has(id)) toDel.push(id);
+          });
+          if (!toAdd.length && !toDel.length) return;
+          try {
+            const ops = [];
+            for (const b of toAdd) {
+              await ensureParentsExist(uid, b.chapterId, null);
+              ops.push((batch) => batch.set(doc(db, "users", uid, "bookmarks", toCloudId(b.id)), sanitizeBookmarkForCloud(b, uid, true)));
+            }
+            for (const id of toDel) {
+              ops.push((batch) => batch.delete(doc(db, "users", uid, "bookmarks", toCloudId(id))));
+            }
+            await commitOpsInChunks(ops);
+            lastSyncedBookmarkIds = new Set(curMap.keys());
+          } catch (err) {
+            console.warn("Bookmarks sync failed:", err);
+          }
+        }, 600);
+      },
+      onRestoreCompleted() {
+        if (!canSyncNow() || applyingRemote) return;
+        syncWithCloud("push");
+      }
+    };
+
+    // Wire UI Events
+    $("btnAccountMenu").addEventListener("click", () => {
+      updateAccountUI();
+      setFeedback("");
+      window.__libraryApp.openModal("accountModal");
+    });
+
+    $("btnGoogleSignIn").addEventListener("click", async () => {
+      if (!auth || !googleProvider) {
+        window.__libraryApp.showToast("سرویس حساب کاربری هنوز آماده نشده است.", "error");
+        return;
+      }
+      const btn = $("btnGoogleSignIn");
+      btn.disabled = true;
+      try {
+        await signInWithPopup(auth, googleProvider);
+        window.__libraryApp.showToast("با موفقیت وارد حساب کاربری شدید.", "success");
+      } catch (err) {
+        console.error("Google sign-in error:", err);
+        if (err?.code !== "auth/popup-closed-by-user") {
+          window.__libraryApp.showToast("ورود با گوگل ناموفق بود. لطفاً اجازه بازشدن پنجره (Pop-up) را بررسی کنید.", "error");
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    $("btnGoogleSignOut").addEventListener("click", async () => {
+      if (!auth) return;
+      try {
+        await signOut(auth);
+        knownCloudBooks.clear();
+        knownCloudChapters.clear();
+        lastSyncedMetaJson = "";
+        lastSyncTimestamp = null;
+        window.__libraryApp.closeModal("accountModal");
+        window.__libraryApp.showToast("از حساب کاربری خارج شدید. نسخه محلی کتابخانه حفظ شده است.", "info");
+      } catch (err) {
+        console.error("Sign out error:", err);
+      }
+    });
+
+    $("btnCloudSyncNow").addEventListener("click", () => syncWithCloud("merge"));
+    $("btnCloudPullReplace").addEventListener("click", () => syncWithCloud("pull"));
+    $("btnCloudPushAll").addEventListener("click", () => syncWithCloud("push"));
+
+    // Boot Firebase
+    (async () => {
+      try {
+        const cfg = await loadConfig();
+        firebaseApp = initializeApp(cfg);
+        auth = getAuth(firebaseApp);
+        db = getFirestore(firebaseApp, cfg.firestoreDatabaseId);
+        googleProvider = new GoogleAuthProvider();
+        googleProvider.setCustomParameters({ prompt: "select_account" });
+        testConnection();
+
+        onAuthStateChanged(auth, async (user) => {
+          currentUser = user || null;
+          authReady = true;
+          updateAccountUI();
+          if (currentUser) {
+            await syncWithCloud("auto");
+          }
+        });
+      } catch (err) {
+        console.error("Firebase initialization failed:", err);
+      }
     })();
   </script>
 </body>

@@ -1,0 +1,400 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ─── Shared Hardened Primitives ───
+    function incoming() {
+      return request.resource.data;
+    }
+    function existing() {
+      return resource.data;
+    }
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+    function isVerifiedOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    function isOptString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+    function isOptBool(data, key) {
+      return !(key in data) || data[key] is bool;
+    }
+    function hasBookAfter(userId, bookId) {
+      return existsAfter(/databases/$(database)/documents/users/$(userId)/books/$(bookId));
+    }
+    function hasChapterAfter(userId, chapterId) {
+      return existsAfter(/databases/$(database)/documents/users/$(userId)/chapters/$(chapterId));
+    }
+
+    // ─── Entity Validation Blueprints (called on BOTH create & update; no existing()/diff()) ───
+    function isValidPrivateInfo(data) {
+      return data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isOptString(data, 'email', 254)
+        && isOptString(data, 'displayName', 120)
+        && isOptString(data, 'photoURL', 1000)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSyncMeta(data) {
+      return data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.prefs is map
+        && data.prefs.size() <= 30
+        && data.readingProgress is map
+        && data.readingProgress.size() <= 20
+        && data.chapterProgress is map
+        && data.chapterProgress.size() <= 1000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBook(data) {
+      return data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.id is string
+        && isValidId(data.id)
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 300
+        && isOptString(data, 'author', 300)
+        && isOptString(data, 'category', 100)
+        && isOptString(data, 'description', 2000)
+        && isOptString(data, 'coverColor', 40)
+        && isOptBool(data, 'isSample')
+        && (data.order is int || data.order is float)
+        && isOptString(data, 'clientUpdatedAt', 64)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidChapter(data) {
+      return data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.id is string
+        && isValidId(data.id)
+        && data.bookId is string
+        && isValidId(data.bookId)
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 400
+        && isOptString(data, 'category', 100)
+        && isOptString(data, 'sourceNote', 2000)
+        && isOptBool(data, 'isSample')
+        && (data.order is int || data.order is float)
+        && data.paragraphs is list
+        && data.paragraphs.size() <= 500
+        && (data.paragraphs.size() == 0 || data.paragraphs[0] is map)
+        && isOptString(data, 'clientUpdatedAt', 64)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidHighlight(data) {
+      return data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.id is string
+        && isValidId(data.id)
+        && data.chapterId is string
+        && isValidId(data.chapterId)
+        && data.paragraphId is string
+        && data.paragraphId.size() >= 1
+        && data.paragraphId.size() <= 128
+        && data.lang is string
+        && data.lang in ['ar', 'fa']
+        && data.quote is string
+        && data.quote.size() <= 5000
+        && data.color is string
+        && data.color in ['yellow', 'green', 'blue', 'pink']
+        && isOptString(data, 'note', 5000)
+        && (data.startOffset is int || data.startOffset is float)
+        && data.startOffset >= 0
+        && (data.endOffset is int || data.endOffset is float)
+        && data.endOffset >= data.startOffset
+        && isOptString(data, 'clientUpdatedAt', 64)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidParagraphNote(data) {
+      return data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.id is string
+        && data.id.size() >= 1
+        && data.id.size() <= 260
+        && data.chapterId is string
+        && isValidId(data.chapterId)
+        && data.paragraphId is string
+        && data.paragraphId.size() >= 1
+        && data.paragraphId.size() <= 128
+        && data.text is string
+        && data.text.size() <= 10000
+        && isOptString(data, 'clientUpdatedAt', 64)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBookmark(data) {
+      return data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.id is string
+        && data.id.size() >= 1
+        && data.id.size() <= 260
+        && data.chapterId is string
+        && isValidId(data.chapterId)
+        && data.paragraphId is string
+        && data.paragraphId.size() >= 1
+        && data.paragraphId.size() <= 128
+        && isOptString(data, 'clientUpdatedAt', 64)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDictionaryEntry(data) {
+      return data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.key is string
+        && data.key.size() >= 1
+        && data.key.size() <= 200
+        && data.word is string
+        && data.word.size() >= 1
+        && data.word.size() <= 200
+        && data.meaning is string
+        && data.meaning.size() >= 1
+        && data.meaning.size() <= 2000
+        && isOptString(data, 'source', 40)
+        && data.updatedAt is timestamp;
+    }
+
+    // ─── /users/{userId}/private/{docId} (PII strictly owner-only) ───
+    match /users/{userId}/private/{docId} {
+      allow get: if isOwner(userId) && isValidId(userId) && isValidId(docId);
+      allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(docId)
+        && isValidPrivateInfo(incoming())
+        && incoming().keys().hasAll(['ownerId', 'createdAt', 'updatedAt'])
+        && incoming().keys().hasOnly(['ownerId', 'email', 'displayName', 'photoURL', 'createdAt', 'updatedAt'])
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(docId)
+        && isValidPrivateInfo(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'displayName', 'photoURL', 'updatedAt']);
+      allow delete: if isVerifiedOwner(userId) && isValidId(userId) && isValidId(docId);
+    }
+
+    // ─── /users/{userId}/meta/{docId} (Preferences & Reading Progress) ───
+    match /users/{userId}/meta/{docId} {
+      allow get: if isOwner(userId) && isValidId(userId) && isValidId(docId);
+      allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(docId)
+        && isValidSyncMeta(incoming())
+        && incoming().keys().hasAll(['ownerId', 'prefs', 'readingProgress', 'chapterProgress', 'updatedAt'])
+        && incoming().keys().hasOnly(['ownerId', 'prefs', 'readingProgress', 'chapterProgress', 'updatedAt'])
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(docId)
+        && isValidSyncMeta(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['prefs', 'readingProgress', 'chapterProgress', 'updatedAt']);
+      allow delete: if isVerifiedOwner(userId) && isValidId(userId) && isValidId(docId);
+    }
+
+    // ─── /users/{userId}/books/{bookId} ───
+    match /users/{userId}/books/{bookId} {
+      allow get: if isOwner(userId) && isValidId(userId) && isValidId(bookId);
+      allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(bookId)
+        && isValidBook(incoming())
+        && incoming().id == bookId
+        && incoming().keys().hasAll(['ownerId', 'id', 'title', 'order', 'createdAt', 'updatedAt'])
+        && incoming().keys().hasOnly(['ownerId', 'id', 'title', 'author', 'category', 'description', 'coverColor', 'isSample', 'order', 'clientUpdatedAt', 'createdAt', 'updatedAt'])
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(bookId)
+        && isValidBook(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'author', 'category', 'description', 'coverColor', 'isSample', 'order', 'clientUpdatedAt', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['order', 'clientUpdatedAt', 'updatedAt'])
+        );
+      allow delete: if isVerifiedOwner(userId) && isValidId(userId) && isValidId(bookId);
+    }
+
+    // ─── /users/{userId}/chapters/{chapterId} ───
+    match /users/{userId}/chapters/{chapterId} {
+      allow get: if isOwner(userId) && isValidId(userId) && isValidId(chapterId);
+      allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(chapterId)
+        && isValidChapter(incoming())
+        && incoming().id == chapterId
+        && incoming().keys().hasAll(['ownerId', 'id', 'bookId', 'title', 'order', 'paragraphs', 'createdAt', 'updatedAt'])
+        && incoming().keys().hasOnly(['ownerId', 'id', 'bookId', 'title', 'category', 'sourceNote', 'isSample', 'order', 'paragraphs', 'clientUpdatedAt', 'createdAt', 'updatedAt'])
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && hasBookAfter(userId, incoming().bookId);
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(chapterId)
+        && isValidChapter(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['bookId', 'title', 'category', 'sourceNote', 'isSample', 'order', 'paragraphs', 'clientUpdatedAt', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['order', 'clientUpdatedAt', 'updatedAt'])
+        )
+        && hasBookAfter(userId, incoming().bookId);
+      allow delete: if isVerifiedOwner(userId) && isValidId(userId) && isValidId(chapterId);
+    }
+
+    // ─── /users/{userId}/highlights/{highlightId} ───
+    match /users/{userId}/highlights/{highlightId} {
+      allow get: if isOwner(userId) && isValidId(userId) && isValidId(highlightId);
+      allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(highlightId)
+        && isValidHighlight(incoming())
+        && incoming().id == highlightId
+        && incoming().keys().hasAll(['ownerId', 'id', 'chapterId', 'paragraphId', 'lang', 'quote', 'color', 'startOffset', 'endOffset', 'createdAt', 'updatedAt'])
+        && incoming().keys().hasOnly(['ownerId', 'id', 'chapterId', 'paragraphId', 'lang', 'quote', 'color', 'note', 'startOffset', 'endOffset', 'clientUpdatedAt', 'createdAt', 'updatedAt'])
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && hasChapterAfter(userId, incoming().chapterId);
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(highlightId)
+        && isValidHighlight(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().id == existing().id
+        && incoming().chapterId == existing().chapterId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['color', 'note', 'clientUpdatedAt', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['quote', 'startOffset', 'endOffset', 'color', 'note', 'clientUpdatedAt', 'updatedAt'])
+        );
+      allow delete: if isVerifiedOwner(userId) && isValidId(userId) && isValidId(highlightId);
+    }
+
+    // ─── /users/{userId}/paragraphNotes/{noteId} ───
+    match /users/{userId}/paragraphNotes/{noteId} {
+      allow get: if isOwner(userId) && isValidId(userId) && isValidId(noteId);
+      allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(noteId)
+        && isValidParagraphNote(incoming())
+        && incoming().keys().hasAll(['ownerId', 'id', 'chapterId', 'paragraphId', 'text', 'createdAt', 'updatedAt'])
+        && incoming().keys().hasOnly(['ownerId', 'id', 'chapterId', 'paragraphId', 'text', 'clientUpdatedAt', 'createdAt', 'updatedAt'])
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && hasChapterAfter(userId, incoming().chapterId);
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(noteId)
+        && isValidParagraphNote(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().id == existing().id
+        && incoming().chapterId == existing().chapterId
+        && incoming().paragraphId == existing().paragraphId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['text', 'clientUpdatedAt', 'updatedAt']);
+      allow delete: if isVerifiedOwner(userId) && isValidId(userId) && isValidId(noteId);
+    }
+
+    // ─── /users/{userId}/bookmarks/{bookmarkId} ───
+    match /users/{userId}/bookmarks/{bookmarkId} {
+      allow get: if isOwner(userId) && isValidId(userId) && isValidId(bookmarkId);
+      allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(bookmarkId)
+        && isValidBookmark(incoming())
+        && incoming().keys().hasAll(['ownerId', 'id', 'chapterId', 'paragraphId', 'createdAt', 'updatedAt'])
+        && incoming().keys().hasOnly(['ownerId', 'id', 'chapterId', 'paragraphId', 'clientUpdatedAt', 'createdAt', 'updatedAt'])
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && hasChapterAfter(userId, incoming().chapterId);
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(bookmarkId)
+        && isValidBookmark(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().id == existing().id
+        && incoming().chapterId == existing().chapterId
+        && incoming().paragraphId == existing().paragraphId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['clientUpdatedAt', 'updatedAt']);
+      allow delete: if isVerifiedOwner(userId) && isValidId(userId) && isValidId(bookmarkId);
+    }
+
+    // ─── /users/{userId}/dictionary/{entryId} ───
+    match /users/{userId}/dictionary/{entryId} {
+      allow get: if isOwner(userId) && isValidId(userId) && isValidId(entryId);
+      allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(entryId)
+        && isValidDictionaryEntry(incoming())
+        && incoming().keys().hasAll(['ownerId', 'key', 'word', 'meaning', 'updatedAt'])
+        && incoming().keys().hasOnly(['ownerId', 'key', 'word', 'meaning', 'source', 'updatedAt'])
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(entryId)
+        && isValidDictionaryEntry(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().key == existing().key
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['word', 'meaning', 'source', 'updatedAt']);
+      allow delete: if isVerifiedOwner(userId) && isValidId(userId) && isValidId(entryId);
+    }
+  }
+}
