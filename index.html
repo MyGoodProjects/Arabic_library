@@ -14,12 +14,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Harmattan:wght@400;600;700&family=Lateef:wght@400;600;700&family=Markazi+Text:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600;700&family=Scheherazade+New:wght@400;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
+    @font-face {
+      font-family: "Nazanin";
+      src: local("B Nazanin"), local("Nazanin"),
+           url("https://cdn.jsdelivr.net/npm/@raha.group/persian-fonts@1.0.3/Nazanin.regular.woff2") format("woff2"),
+           url("https://cdn.jsdelivr.net/npm/@raha.group/persian-fonts@1.0.3/Nazanin.regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
     /* =====================================================================
        THEME VARIABLES & DESIGN TOKENS
     ===================================================================== */
     :root {
       --font-fa: "Vazirmatn", "IRANSans", "Segoe UI", Tahoma, sans-serif;
-      --font-ar: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", "Scheherazade New", serif;
+      --font-ar: "Nazanin", "B Nazanin", "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
       --ar-size: 24px;
@@ -318,6 +328,12 @@
       top: calc(100% + 8px);
       left: 0;
       min-width: 270px;
+      max-width: calc(100vw - 20px);
+      max-height: calc(100vh - var(--header-h) - 20px);
+      max-height: calc(100dvh - var(--header-h) - 20px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
@@ -325,6 +341,12 @@
       padding: 12px;
       z-index: 60;
       animation: fadeSlideIn 0.16s ease-out;
+    }
+    #settingsDropdown {
+      width: 296px;
+    }
+    .dropdown-panel .segmented {
+      flex-wrap: wrap;
     }
     @keyframes fadeSlideIn {
       from { opacity: 0; transform: translateY(-6px); }
@@ -1889,6 +1911,18 @@
     @media (max-width: 520px) {
       .p-action-btn { padding: 4px 7px; font-size: 11.5px; gap: 4px; }
       .p-action-btn .bookmark-label-long { display: none; }
+      .dropdown-panel,
+      #settingsDropdown {
+        position: fixed;
+        top: calc(var(--header-h) + 6px);
+        left: 10px;
+        right: 10px;
+        width: auto;
+        min-width: 0;
+        max-width: none;
+        max-height: calc(100vh - var(--header-h) - 18px);
+        max-height: calc(100dvh - var(--header-h) - 18px);
+      }
     }
 
     /* =====================================================================
@@ -2571,6 +2605,7 @@
               <div class="font-control">
                 <span>قلم عربی</span>
                 <select class="font-select" id="arFontSelect" aria-label="انتخاب فونت عربی">
+                  <option value="Nazanin" style="font-family:'Nazanin','B Nazanin',serif;">نازنین (کلاسیک)</option>
                   <option value="Amiri" style="font-family:'Amiri',serif;">امیری (کلاسیک)</option>
                   <option value="Scheherazade New" style="font-family:'Scheherazade New',serif;">شهرزاد (مصحفی)</option>
                   <option value="Noto Naskh Arabic" style="font-family:'Noto Naskh Arabic',serif;">نوتو نسخ</option>
@@ -2582,6 +2617,7 @@
                 <span>قلم فارسی</span>
                 <select class="font-select" id="faFontSelect" aria-label="انتخاب فونت فارسی">
                   <option value="Vazirmatn" style="font-family:'Vazirmatn',sans-serif;">وزیرمتن (مدرن)</option>
+                  <option value="Nazanin" style="font-family:'Nazanin','B Nazanin',serif;">نازنین (کلاسیک)</option>
                   <option value="Markazi Text" style="font-family:'Markazi Text',serif;">مرکزی (کتابی)</option>
                   <option value="Noto Naskh Arabic" style="font-family:'Noto Naskh Arabic',serif;">نوتو نسخ (ادبی)</option>
                   <option value="Readex Pro" style="font-family:'Readex Pro',sans-serif;">ریدکس (هندسی)</option>
@@ -3461,6 +3497,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       };
 
       const AR_FONTS = {
+        "Nazanin": '"Nazanin", "B Nazanin", "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif',
         "Amiri": '"Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif',
         "Scheherazade New": '"Scheherazade New", "Amiri", "Traditional Arabic", serif',
         "Noto Naskh Arabic": '"Noto Naskh Arabic", "Amiri", Tahoma, serif',
@@ -3470,6 +3507,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
 
       const FA_FONTS = {
         "Vazirmatn": '"Vazirmatn", "IRANSans", "Segoe UI", Tahoma, sans-serif',
+        "Nazanin": '"Nazanin", "B Nazanin", "Vazirmatn", serif',
         "Markazi Text": '"Markazi Text", "Vazirmatn", serif',
         "Noto Naskh Arabic": '"Noto Naskh Arabic", "Vazirmatn", serif',
         "Readex Pro": '"Readex Pro", "Vazirmatn", sans-serif',
@@ -3482,7 +3520,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         langMode: "both",
         arSize: 24,
         faSize: 16,
-        arFont: "Amiri",
+        arFont: "Nazanin",
         faFont: "Vazirmatn",
         pageSize: 10,
         sidebarOpen: window.innerWidth > 820,
@@ -4215,7 +4253,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         document.documentElement.style.setProperty("--ar-size", `${state.prefs.arSize}px`);
         document.documentElement.style.setProperty("--fa-size", `${state.prefs.faSize}px`);
 
-        const arFontKey = AR_FONTS[state.prefs.arFont] ? state.prefs.arFont : "Amiri";
+        const arFontKey = AR_FONTS[state.prefs.arFont] ? state.prefs.arFont : "Nazanin";
         const faFontKey = FA_FONTS[state.prefs.faFont] ? state.prefs.faFont : "Vazirmatn";
         document.documentElement.style.setProperty("--font-ar", AR_FONTS[arFontKey]);
         document.documentElement.style.setProperty("--font-fa", FA_FONTS[faFontKey]);
@@ -7425,6 +7463,14 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
 <meta charset="UTF-8" />
 <title>یادداشت‌ها و هایلایت‌های کتابخانه دوزبانه</title>
 <style>
+  @font-face {
+    font-family: "Nazanin";
+    src: local("B Nazanin"), local("Nazanin"),
+         url("https://cdn.jsdelivr.net/npm/@raha.group/persian-fonts@1.0.3/Nazanin.regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
   body { font-family: "Vazirmatn", Tahoma, sans-serif; background:#faf8f5; color:#1f1b16; max-width:840px; margin:32px auto; padding:0 20px; line-height:1.8; }
   h1 { font-size:22px; border-bottom:2px solid #1b5e4a; padding-bottom:10px; color:#1b5e4a; }
   .meta { color:#6e6559; font-size:13px; margin-bottom:24px; }
@@ -7433,7 +7479,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
   .chapter h2 { margin:0 0 14px; font-size:18px; color:#1f1b16; border-bottom:1px dashed #d5ccb9; padding-bottom:8px; }
   .item { padding:10px 14px; border-radius:8px; margin-bottom:10px; background:#f7f4ee; border-right:4px solid #1b5e4a; }
   .quote { font-size:15px; }
-  .quote.ar { font-family:"Amiri", serif; font-size:20px; line-height:2; }
+  .quote.ar { font-family:"Nazanin", "B Nazanin", "Amiri", serif; font-size:20px; line-height:2; }
   .note { margin-top:6px; font-size:13.5px; color:#453d33; background:rgba(255,255,255,0.7); padding:6px 10px; border-radius:6px; }
   .tag { font-size:11px; color:#6e6559; margin-bottom:4px; font-weight:700; }
   @media print { body { background:#fff; margin:0; } .chapter { box-shadow:none; } .no-print { display:none; } }
