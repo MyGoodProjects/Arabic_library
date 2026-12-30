@@ -3893,6 +3893,10 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         const isPublicCh = !!(ch && ch.isPublic);
         const hlIds = state.highlights.filter(h => h.chapterId === chapterId).map(h => h.id);
         const pnIds = state.paragraphNotes.filter(n => n.chapterId === chapterId).map(n => n.id);
+        const skipCloudInTx = isPublicCh && window.__cloudSync && !window.__cloudSync.isApplyingRemote();
+        if (skipCloudInTx) {
+          await window.__cloudSync.onDeleteChapterCascade(chapterId, hlIds, pnIds, true);
+        }
         return new Promise((resolve, reject) => {
           const tx = state.db.transaction(["chapters", "highlights", "paragraphNotes"], "readwrite");
           tx.objectStore("chapters").delete(chapterId);
@@ -3901,7 +3905,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           const pnStore = tx.objectStore("paragraphNotes");
           pnIds.forEach(id => pnStore.delete(id));
           tx.oncomplete = () => {
-            if (window.__cloudSync && !window.__cloudSync.isApplyingRemote()) {
+            if (!skipCloudInTx && window.__cloudSync && !window.__cloudSync.isApplyingRemote()) {
               window.__cloudSync.onDeleteChapterCascade(chapterId, hlIds, pnIds, isPublicCh);
             }
             resolve();
@@ -3917,6 +3921,10 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         const chIdSet = new Set(chIds);
         const hlIds = state.highlights.filter(h => chIdSet.has(h.chapterId)).map(h => h.id);
         const pnIds = state.paragraphNotes.filter(n => chIdSet.has(n.chapterId)).map(n => n.id);
+        const skipCloudInTx = isPublicBook && window.__cloudSync && !window.__cloudSync.isApplyingRemote();
+        if (skipCloudInTx) {
+          await window.__cloudSync.onDeleteBookCascade(bookId, chIds, hlIds, pnIds, true);
+        }
         return new Promise((resolve, reject) => {
           const tx = state.db.transaction(["books", "chapters", "highlights", "paragraphNotes"], "readwrite");
           tx.objectStore("books").delete(bookId);
@@ -3927,7 +3935,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           const pnStore = tx.objectStore("paragraphNotes");
           pnIds.forEach(id => pnStore.delete(id));
           tx.oncomplete = () => {
-            if (window.__cloudSync && !window.__cloudSync.isApplyingRemote()) {
+            if (!skipCloudInTx && window.__cloudSync && !window.__cloudSync.isApplyingRemote()) {
               window.__cloudSync.onDeleteBookCascade(bookId, chIds, hlIds, pnIds, isPublicBook);
             }
             resolve();
@@ -4867,7 +4875,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
                     <button class="mini-btn" data-act="edit" title="ویرایش مشخصات کتاب">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
                     </button>
-                    <button class="mini-btn danger" data-act="delete" title="حذف این کتاب">
+                    <button class="mini-btn danger" data-act="delete" title="${book.isPublic ? "حذف کتاب عمومی برای همه کاربران" : "حذف این کتاب"}">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/></svg>
                     </button>
                   ` : `<span style="font-size:11.5px;color:var(--text-muted);">کتابخانه عمومی</span>`}
@@ -5033,14 +5041,28 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           showToast("فقط مدیر می‌تواند کتاب‌های عمومی را حذف کند.", "error");
           return;
         }
+        const isPub = !!book.isPublic;
         const chCount = getChaptersForBook(bookId).length;
         openConfirm(
-          "حذف کتاب از کتابخانه",
-          `آیا مطمئن هستید که می‌خواهید کتاب «${book.title}» (${toFaDigits(chCount)} بخش) را همراه تمام هایلایت‌ها، نشانک‌ها و یادداشت‌های آن حذف کنید؟ این عمل قابل بازگشت نیست.`,
+          isPub ? "حذف کتاب عمومی برای همه کاربران" : "حذف کتاب از کتابخانه",
+          isPub
+            ? `آیا مطمئن هستید که می‌خواهید کتاب عمومی «${book.title}» (${toFaDigits(chCount)} بخش) را برای همه کاربران و مهمانان حذف کنید؟ این عمل قابل بازگشت نیست.`
+            : `آیا مطمئن هستید که می‌خواهید کتاب «${book.title}» (${toFaDigits(chCount)} بخش) را همراه تمام هایلایت‌ها، نشانک‌ها و یادداشت‌های آن حذف کنید؟ این عمل قابل بازگشت نیست.`,
           async () => {
             cancelScheduledProgressSave();
             const removedChIds = new Set(state.chapters.filter(c => c.bookId === bookId).map(c => c.id));
-            await dbDeleteBookCascade(bookId);
+            try {
+              await dbDeleteBookCascade(bookId);
+            } catch (err) {
+              console.error("Failed to delete book:", err);
+              showToast(
+                isPub
+                  ? "حذف کتاب عمومی روی سرور انجام نشد. لطفاً اتصال اینترنت و ورود با حساب مدیر را بررسی کنید."
+                  : "حذف کتاب ناموفق بود.",
+                "error"
+              );
+              return;
+            }
             state.books = state.books.filter(b => b.id !== bookId);
             state.chapters = state.chapters.filter(c => c.bookId !== bookId);
             state.highlights = state.highlights.filter(h => !removedChIds.has(h.chapterId));
@@ -5061,7 +5083,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
               if (state.db) await dbPut("meta", { key: "readingProgress", value: state.readingProgress });
             }
             state.books.forEach((b, i) => { b.order = i; });
-            await dbPutMany("books", state.books);
+            await dbPutMany("books", state.books.filter(canEditBook));
 
             if (state.currentBookId === bookId) {
               state.currentBookId = state.books.length ? state.books[0].id : null;
@@ -5070,7 +5092,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
               state.viewMode = "bookshelf";
             }
             renderCurrentView();
-            showToast("کتاب با موفقیت حذف شد.", "success");
+            showToast(isPub ? `کتاب عمومی «${book.title}» برای همه کاربران حذف شد.` : "کتاب با موفقیت حذف شد.", "success");
           }
         );
       }
@@ -5886,13 +5908,27 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           showToast("فقط مدیر می‌تواند فصل‌های کتاب‌های عمومی را حذف کند.", "error");
           return;
         }
+        const isPub = !!ch.isPublic;
         openConfirm(
-          "حذف بخش از کتاب",
-          `آیا مطمئن هستید که می‌خواهید «${ch.title}» را همراه تمام هایلایت‌ها و یادداشت‌های آن حذف کنید؟ این عمل قابل بازگشت نیست.`,
+          isPub ? "حذف بخش از کتاب عمومی برای همه" : "حذف بخش از کتاب",
+          isPub
+            ? `آیا مطمئن هستید که می‌خواهید بخش «${ch.title}» را از کتاب عمومی برای همه کاربران حذف کنید؟ این عمل قابل بازگشت نیست.`
+            : `آیا مطمئن هستید که می‌خواهید «${ch.title}» را همراه تمام هایلایت‌ها و یادداشت‌های آن حذف کنید؟ این عمل قابل بازگشت نیست.`,
           async () => {
             cancelScheduledProgressSave();
             const chBookId = ch.bookId;
-            await dbDeleteChapterCascade(chapterId);
+            try {
+              await dbDeleteChapterCascade(chapterId);
+            } catch (err) {
+              console.error("Failed to delete chapter:", err);
+              showToast(
+                isPub
+                  ? "حذف بخش از کتاب عمومی روی سرور انجام نشد. لطفاً اتصال اینترنت و حساب مدیر را بررسی کنید."
+                  : "حذف بخش ناموفق بود.",
+                "error"
+              );
+              return;
+            }
             state.chapters = state.chapters.filter(c => c.id !== chapterId);
             state.highlights = state.highlights.filter(h => h.chapterId !== chapterId);
             state.paragraphNotes = state.paragraphNotes.filter(n => n.chapterId !== chapterId);
@@ -5907,7 +5943,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
             }
             const remBookChs = getChaptersForBook(chBookId);
             remBookChs.forEach((c, i) => { c.order = i; });
-            await dbPutMany("chapters", remBookChs);
+            await dbPutMany("chapters", remBookChs.filter(canEditChapter));
 
             if (state.currentChapterId === chapterId) {
               state.currentChapterId = remBookChs.length ? remBookChs[0].id : null;
@@ -5918,7 +5954,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
                 if (nextCh && nextProg) {
                   renderCurrentView();
                   applyRestoredScrollForChapter(nextCh, nextProg);
-                  showToast("بخش با موفقیت حذف شد.", "success");
+                  showToast(isPub ? "بخش از کتاب عمومی برای همه کاربران حذف شد." : "بخش با موفقیت حذف شد.", "success");
                   return;
                 }
               }
@@ -5926,7 +5962,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
               await saveReadingProgressNow({ force: true });
             }
             renderCurrentView();
-            showToast("بخش با موفقیت حذف شد.", "success");
+            showToast(isPub ? "بخش از کتاب عمومی برای همه کاربران حذف شد." : "بخش با موفقیت حذف شد.", "success");
           }
         );
       }
@@ -8975,6 +9011,9 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       setFeedback("");
 
       try {
+        if (mode !== "auto") {
+          await loadPublicCatalog();
+        }
         await upsertUserProfile(uid);
 
         const [cBooks, cChs, cHls, cPns, cBms, cDict, metaSnap] = await Promise.all([
@@ -9459,8 +9498,12 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           window.__libraryApp.showToast("تغییر وضعیت عمومی کتاب در ابر ناموفق بود.", "error");
         }
       },
-      onDeleteChapterCascade(chapterId, hlIds, pnIds, isPublicCh = false) {
-        if (!canSyncNow() || applyingRemote) return;
+      async onDeleteChapterCascade(chapterId, hlIds, pnIds, isPublicCh = false) {
+        if (applyingRemote) return;
+        if (isPublicCh && (!canSyncNow() || !isAdminUser)) {
+          throw new Error("Admin sign-in required to delete public chapter.");
+        }
+        if (!canSyncNow()) return;
         const uid = currentUser.uid;
         const cid = toCloudId(chapterId);
         const ops = [
@@ -9468,18 +9511,25 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           ...pnIds.map(id => (b) => b.delete(doc(db, "users", uid, "paragraphNotes", toCloudId(id))))
         ];
         if (isPublicCh) {
-          if (isAdminUser) {
-            ops.push((b) => b.delete(doc(db, "publicChapters", cid)));
-            knownPublicChapters.delete(cid);
+          ops.push((b) => b.delete(doc(db, "publicChapters", cid)));
+          if (knownCloudChapters.has(cid)) {
+            ops.push((b) => b.delete(doc(db, "users", uid, "chapters", cid)));
           }
+          await commitOpsInChunks(ops);
+          knownPublicChapters.delete(cid);
+          knownCloudChapters.delete(cid);
         } else {
           ops.push((b) => b.delete(doc(db, "users", uid, "chapters", cid)));
           knownCloudChapters.delete(cid);
+          commitOpsInChunks(ops).catch(err => console.warn("Cascade delete sync failed:", err));
         }
-        commitOpsInChunks(ops).catch(err => console.warn("Cascade delete sync failed:", err));
       },
-      onDeleteBookCascade(bookId, chIds, hlIds, pnIds, isPublicBook = false) {
-        if (!canSyncNow() || applyingRemote) return;
+      async onDeleteBookCascade(bookId, chIds, hlIds, pnIds, isPublicBook = false) {
+        if (applyingRemote) return;
+        if (isPublicBook && (!canSyncNow() || !isAdminUser)) {
+          throw new Error("Admin sign-in required to delete public book.");
+        }
+        if (!canSyncNow()) return;
         const uid = currentUser.uid;
         const bid = toCloudId(bookId);
         const ops = [
@@ -9487,14 +9537,33 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           ...pnIds.map(id => (b) => b.delete(doc(db, "users", uid, "paragraphNotes", toCloudId(id))))
         ];
         if (isPublicBook) {
-          if (isAdminUser) {
-            ops.push((b) => b.delete(doc(db, "publicBooks", bid)));
-            chIds.forEach(id => {
-              ops.push((b) => b.delete(doc(db, "publicChapters", toCloudId(id))));
-              knownPublicChapters.delete(toCloudId(id));
+          // Also find any remote public chapters belonging to this book that may not be cached locally
+          const remoteChIds = new Set(chIds.map(id => toCloudId(id)));
+          try {
+            const pcSnap = await getDocs(query(collection(db, "publicChapters"), where("isPublic", "==", true), limit(500)));
+            pcSnap.docs.forEach(d => {
+              if (d.data()?.bookId === bid) remoteChIds.add(d.id);
             });
-            knownPublicBooks.delete(bid);
+          } catch (err) {
+            console.warn("Could not scan remote public chapters for orphan cleanup:", err);
           }
+          ops.push((b) => b.delete(doc(db, "publicBooks", bid)));
+          remoteChIds.forEach(cid => {
+            ops.push((b) => b.delete(doc(db, "publicChapters", cid)));
+            if (knownCloudChapters.has(cid)) {
+              ops.push((b) => b.delete(doc(db, "users", uid, "chapters", cid)));
+            }
+          });
+          if (knownCloudBooks.has(bid)) {
+            ops.push((b) => b.delete(doc(db, "users", uid, "books", bid)));
+          }
+          await commitOpsInChunks(ops);
+          knownPublicBooks.delete(bid);
+          knownCloudBooks.delete(bid);
+          remoteChIds.forEach(cid => {
+            knownPublicChapters.delete(cid);
+            knownCloudChapters.delete(cid);
+          });
         } else {
           ops.push((b) => b.delete(doc(db, "users", uid, "books", bid)));
           chIds.forEach(id => {
@@ -9502,8 +9571,8 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
             knownCloudChapters.delete(toCloudId(id));
           });
           knownCloudBooks.delete(bid);
+          commitOpsInChunks(ops).catch(err => console.warn("Book cascade delete sync failed:", err));
         }
-        commitOpsInChunks(ops).catch(err => console.warn("Book cascade delete sync failed:", err));
       },
       scheduleMetaSync() {
         if (!canSyncNow() || applyingRemote) return;
