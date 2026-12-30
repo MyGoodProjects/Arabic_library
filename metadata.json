@@ -1,0 +1,6 @@
+{
+  "name": "تمام نهج‌البلاغه — کتابخانه و مطالعه تعاملی",
+  "description": "کتابخانه و مطالعه تعاملی تمام نهج‌البلاغه با امکان هایلایت، یادداشت، واژه‌نامه آفلاین و کارت اشتراک‌گذاری زیبا",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
