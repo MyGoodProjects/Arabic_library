@@ -7716,14 +7716,21 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           dbGet("meta", "bookmarks")
         ]);
 
-        if (!initializedMeta && chapters.length === 0 && books.length === 0) {
-          await dbPut("books", SAMPLE_BOOK);
-          await dbPut("chapters", SAMPLE_CHAPTER);
+        if (!initializedMeta) {
           await dbPut("meta", { key: "initialized", value: true });
-          books.push(SAMPLE_BOOK);
-          chapters.push(SAMPLE_CHAPTER);
-        } else if (!initializedMeta) {
-          await dbPut("meta", { key: "initialized", value: true });
+        }
+
+        // Remove legacy auto-seeded sample book/chapter so it is not shown publicly
+        const sampleBookIdx = books.findIndex(b => b.id === "sample_book_1" && b.isSample);
+        if (sampleBookIdx !== -1) {
+          await dbDelete("books", "sample_book_1");
+          books.splice(sampleBookIdx, 1);
+        }
+        const sampleChIds = chapters.filter(c => c.id === "sample_ch_1" && c.isSample).map(c => c.id);
+        for (const sid of sampleChIds) {
+          await dbDelete("chapters", sid);
+          const idx = chapters.findIndex(c => c.id === sid);
+          if (idx !== -1) chapters.splice(idx, 1);
         }
 
         // Upgrade migration: assign orphan chapters from single-book v2 DB into a book
@@ -7733,12 +7740,11 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           let targetBook = books[0];
           if (!targetBook) {
             const now = new Date().toISOString();
-            const looksLikeSampleOnly = orphanChapters.every(c => c.isSample);
-            targetBook = looksLikeSampleOnly ? { ...SAMPLE_BOOK } : {
+            targetBook = {
               id: "migrated_book_1",
-              title: "تمام نهج‌البلاغه",
-              author: "امام علی (ع) — گردآوری سید رضی",
-              category: "حدیث و معارف",
+              title: "کتاب منتقل‌شده",
+              author: "",
+              category: "",
               description: "کتاب منتقل‌شده از نسخه قبلی اپلیکیشن",
               coverColor: "emerald",
               isSample: false,
@@ -7860,10 +7866,10 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         } catch (err) {
           console.error("IndexedDB error:", err);
           showToast("خطا در دسترسی به پایگاه داده مرورگر (IndexedDB). ممکن است مرورگر در حالت ناشناس محدود باشد.", "error");
-          state.books = [SAMPLE_BOOK];
-          state.chapters = [SAMPLE_CHAPTER];
-          state.currentBookId = SAMPLE_BOOK.id;
-          state.currentChapterId = SAMPLE_CHAPTER.id;
+          state.books = [];
+          state.chapters = [];
+          state.currentBookId = null;
+          state.currentChapterId = null;
           STARTER_DICTIONARY.forEach(([w, m]) => {
             const k = normalizeDictKey(w);
             state.dictionaryMap.set(k, { key: k, word: w, meaning: m });
