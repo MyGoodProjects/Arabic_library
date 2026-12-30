@@ -3204,6 +3204,7 @@
             <span>ورود با حساب گوگل</span>
           </button>
           <div class="sync-note">اطلاعات هر کاربر کاملاً خصوصی است و فقط خودتان با حساب گوگلتان به آن‌ها دسترسی دارید.</div>
+          <div id="accountSignedOutFeedback" style="margin-top:12px;"></div>
         </div>
 
         <div id="accountSignedInView" class="hidden">
@@ -8123,6 +8124,8 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       GoogleAuthProvider,
       onAuthStateChanged,
       signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
       signOut
     } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
     import {
@@ -8151,15 +8154,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       WRITE: "write"
     });
 
-    const INLINE_FALLBACK_CONFIG = {
-      projectId: "silken-crossbar-hz37z",
-      appId: "1:492626896102:web:75ad3444af6edeac188727",
-      apiKey: "AIzaSyDEpU2kT423e3LFmxp0Gri1ox9tnqRKJGo",
-      authDomain: "silken-crossbar-hz37z.firebaseapp.com",
-      firestoreDatabaseId: "ai-studio-545f335a-c02e-4d52-89e3-02a5b775b1cf",
-      storageBucket: "silken-crossbar-hz37z.firebasestorage.app",
-      messagingSenderId: "492626896102"
-    };
+    let cloudConfigMissing = false;
 
     const $ = (id) => document.getElementById(id);
 
@@ -8241,13 +8236,15 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
 
     async function loadConfig() {
       try {
-        const res = await fetch("/firebase-applet-config.json", { cache: "no-store" });
+        const res = await fetch("./firebase-applet-config.json", { cache: "no-store" });
         if (res.ok) {
           const json = await res.json();
-          if (json && json.projectId && json.firestoreDatabaseId) return json;
+          if (json && json.projectId && json.firestoreDatabaseId && json.apiKey) {
+            return json;
+          }
         }
       } catch {}
-      return INLINE_FALLBACK_CONFIG;
+      return null;
     }
 
     async function testConnection() {
@@ -8261,15 +8258,55 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
     }
 
     function setFeedback(msg, kind = "info") {
-      const el = $("accountSyncFeedback");
+      const targets = [$("accountSyncFeedback"), $("accountSignedOutFeedback")].filter(Boolean);
+      if (!targets.length) return;
+      if (!msg) {
+        targets.forEach(el => { el.innerHTML = ""; });
+        return;
+      }
+      const cls = kind === "error" ? "alert alert-error" : kind === "success" ? "alert alert-success" : "sync-note";
+      const esc = window.__libraryApp?.escapeHtml || ((x) => String(x ?? "").replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s])));
+      const html = `<div class="${cls}" style="margin:0;text-align:right;line-height:1.8;">${esc(msg)}</div>`;
+      targets.forEach(el => { el.innerHTML = html; });
+    }
+
+    function setSignedOutFeedback(msg, kind = "error") {
+      const el = $("accountSignedOutFeedback");
       if (!el) return;
       if (!msg) {
         el.innerHTML = "";
         return;
       }
       const cls = kind === "error" ? "alert alert-error" : kind === "success" ? "alert alert-success" : "sync-note";
-      const esc = window.__libraryApp?.escapeHtml || ((x) => x);
-      el.innerHTML = `<div class="${cls}" style="margin:0;">${esc(msg)}</div>`;
+      const esc = window.__libraryApp?.escapeHtml || ((x) => String(x ?? "").replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s])));
+      el.innerHTML = `<div class="${cls}" style="margin:0;text-align:right;line-height:1.8;">${esc(msg)}</div>`;
+    }
+
+    function isInIframe() {
+      try { return window.self !== window.top; } catch { return true; }
+    }
+
+    function describeAuthError(err) {
+      const code = String(err?.code || "");
+      const host = window.location.hostname || "این دامنه";
+      if (code === "auth/unauthorized-domain") {
+        return `دامنه «${host}» در فهرست دامنه‌های مجاز Firebase ثبت نشده است. لطفاً در پنل Firebase (بخش Authentication → Settings → Authorized domains) دامنه ${host} را اضافه کنید.`;
+      }
+      if (code === "auth/popup-blocked") {
+        return "مرورگر اجازه بازشدن پنجره ورود گوگل (Pop-up) را نداد. لطفاً مسدودکننده پاپ‌آپ را برای این سایت غیرفعال کنید.";
+      }
+      if (code === "auth/network-request-failed") {
+        return "خطای شبکه هنگام ارتباط با گوگل. لطفاً اتصال اینترنت یا فیلترشکن خود را بررسی کنید.";
+      }
+      if (code === "auth/operation-not-supported-in-this-environment") {
+        return "این مرورگر یا محیط از ورود با پنجره بازشو پشتیبانی نمی‌کند. صفحه را در مرورگر اصلی (Chrome یا Safari) باز کنید.";
+      }
+      if (code === "auth/web-storage-unsupported") {
+        return "ذخیره‌سازی مرورگر (کوکی/Storage) مسدود است. لطفاً در تنظیمات مرورگر آن را فعال کنید.";
+      }
+      return code
+        ? `ورود با گوگل ناموفق بود (کد خطا: ${code}).`
+        : "ورود با گوگل ناموفق بود. لطفاً اتصال اینترنت و تنظیمات مرورگر را بررسی کنید.";
     }
 
     const ADMIN_EMAIL = "mireslami800@gmail.com";
@@ -9420,19 +9457,43 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
 
     $("btnGoogleSignIn").addEventListener("click", async () => {
       if (!auth || !googleProvider) {
-        window.__libraryApp.showToast("سرویس حساب کاربری هنوز آماده نشده است.", "error");
+        const msg = cloudConfigMissing
+          ? "فایل تنظیمات Firebase روی این میزبان قرار داده نشده است؛ کتابخانه محلی به‌صورت کامل در دسترس است."
+          : "سرویس حساب کاربری هنوز آماده نشده است.";
+        setSignedOutFeedback(msg, "error");
+        window.__libraryApp.showToast(msg, "error");
         return;
       }
+      setSignedOutFeedback("");
       const btn = $("btnGoogleSignIn");
       btn.disabled = true;
       try {
         await signInWithPopup(auth, googleProvider);
+        setSignedOutFeedback("");
         window.__libraryApp.showToast("با موفقیت وارد حساب کاربری شدید.", "success");
       } catch (err) {
         console.error("Google sign-in error:", err);
-        if (err?.code !== "auth/popup-closed-by-user") {
-          window.__libraryApp.showToast("ورود با گوگل ناموفق بود. لطفاً اجازه بازشدن پنجره (Pop-up) را بررسی کنید.", "error");
+        const code = String(err?.code || "");
+        if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
+          return;
         }
+        // Fallback to redirect when popups are blocked outside an iframe (e.g., GitHub Pages / mobile)
+        if ((code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") && !isInIframe()) {
+          try {
+            setSignedOutFeedback("در حال انتقال به صفحه ورود گوگل...", "info");
+            await signInWithRedirect(auth, googleProvider);
+            return;
+          } catch (redirectErr) {
+            console.error("Google redirect sign-in error:", redirectErr);
+            const rMsg = describeAuthError(redirectErr);
+            setSignedOutFeedback(rMsg, "error");
+            window.__libraryApp.showToast(rMsg, "error");
+            return;
+          }
+        }
+        const msg = describeAuthError(err);
+        setSignedOutFeedback(msg, "error");
+        window.__libraryApp.showToast(msg, "error");
       } finally {
         btn.disabled = false;
       }
@@ -9461,12 +9522,32 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
     (async () => {
       try {
         const cfg = await loadConfig();
+        if (!cfg) {
+          cloudConfigMissing = true;
+          return;
+        }
         firebaseApp = initializeApp(cfg);
         auth = getAuth(firebaseApp);
         db = getFirestore(firebaseApp, cfg.firestoreDatabaseId);
         googleProvider = new GoogleAuthProvider();
         googleProvider.setCustomParameters({ prompt: "select_account" });
         testConnection();
+
+        // Complete redirect sign-in if returning from Google on standalone hosting (e.g. GitHub Pages)
+        if (!isInIframe()) {
+          getRedirectResult(auth)
+            .then((res) => {
+              if (res?.user) {
+                window.__libraryApp.showToast("با موفقیت وارد حساب کاربری شدید.", "success");
+              }
+            })
+            .catch((err) => {
+              console.error("Redirect sign-in result error:", err);
+              const msg = describeAuthError(err);
+              setSignedOutFeedback(msg, "error");
+              window.__libraryApp.showToast(msg, "error");
+            });
+        }
 
         // Load public catalog immediately for everyone (guests & signed-in users)
         loadPublicCatalog();
