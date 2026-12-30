@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="کتابخانه">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#144939"/>
+      <stop offset="58%" stop-color="#1b5e4a"/>
+      <stop offset="100%" stop-color="#8b6623"/>
+    </linearGradient>
+    <linearGradient id="pageLeft" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0%" stop-color="#f7f2e8"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="pageRight" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#efe8da"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2b85c"/>
+      <stop offset="100%" stop-color="#a67c2e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded emblem background -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5"/>
+
+  <!-- Subtle outer book cover cradle -->
+  <path d="M11 45.5c6.5-1.9 14-1.3 21 2.2 7-3.5 14.5-4.1 21-2.2V22.5c0-1.1-.8-2-1.9-2.2-.9-.2-1.9-.3-2.9-.3v21.8c-5.4-.5-11.2.4-16.2 3.1-5-2.7-10.8-3.6-16.2-3.1V20c-1 0-2 .1-2.9.3-1.1.2-1.9 1.1-1.9 2.2v23z"
+        fill="#0d3327" fill-opacity="0.52"/>
+
+  <!-- Open pages -->
+  <path d="M32 21.5c-4.9-3.6-11.2-4.6-17.2-3.1-.7.2-1.3.8-1.3 1.6v20.6c0 .8.7 1.4 1.5 1.3 5.7-.9 12-.1 17 3.3V21.5z"
+        fill="url(#pageLeft)"/>
+  <path d="M32 21.5c4.9-3.6 11.2-4.6 17.2-3.1.7.2 1.3.8 1.3 1.6v20.6c0 .8-.7 1.4-1.5 1.3-5.7-.9-12-.1-17 3.3V21.5z"
+        fill="url(#pageRight)"/>
+
+  <!-- Subtle page text lines -->
+  <g stroke="#1b5e4a" stroke-opacity="0.28" stroke-width="1.8" stroke-linecap="round">
+    <path d="M18.5 25.5c3.2-.5 6.4-.3 9.2.8"/>
+    <path d="M18.5 30.8c3.2-.5 6.4-.3 9.2.8"/>
+    <path d="M18.5 36.1c2.6-.4 5.2-.3 7.5.5"/>
+    <path d="M45.5 25.5c-3.2-.5-6.4-.3-9.2.8"/>
+    <path d="M45.5 30.8c-3.2-.5-6.4-.3-9.2.8"/>
+    <path d="M45.5 36.1c-2.6-.4-5.2-.3-7.5.5"/>
+  </g>
+
+  <!-- Center spine crease -->
+  <line x1="32" y1="21.5" x2="32" y2="45.2" stroke="#b9ad97" stroke-width="1.3"/>
+
+  <!-- Gold bookmark ribbon -->
+  <path d="M37.5 17.8h5.2v14.8l-2.6-2-2.6 2V17.8z" fill="url(#ribbon)"/>
+</svg>
