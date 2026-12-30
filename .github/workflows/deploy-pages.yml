@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "master"]
   workflow_dispatch:
 
 permissions:
@@ -41,13 +41,20 @@ jobs:
         env:
           FIREBASE_CONFIG_JSON: ${{ secrets.FIREBASE_CONFIG_JSON }}
         run: |
-          if [ -n "$FIREBASE_CONFIG_JSON" ]; then
-            node -e 'const cfg = JSON.parse(process.env.FIREBASE_CONFIG_JSON); if (!cfg.projectId || !cfg.firestoreDatabaseId || !cfg.apiKey) { throw new Error("Missing required Firebase fields"); }'
-            printf '%s' "$FIREBASE_CONFIG_JSON" > dist/firebase-applet-config.json
-            echo "Firebase config injected into dist/firebase-applet-config.json"
-          else
-            echo "::warning::Secret FIREBASE_CONFIG_JSON is not set. App will deploy in local-only mode without Google Sign-In."
+          if [ -z "$FIREBASE_CONFIG_JSON" ]; then
+            echo "::error::Secret FIREBASE_CONFIG_JSON is missing. Add it under Settings -> Secrets and variables -> Actions, then re-run this workflow."
+            exit 1
           fi
+          node -e '
+            const raw = process.env.FIREBASE_CONFIG_JSON.trim();
+            const cfg = JSON.parse(raw);
+            for (const k of ["projectId", "firestoreDatabaseId", "apiKey", "authDomain", "appId"]) {
+              if (!cfg[k]) throw new Error("Missing required field in FIREBASE_CONFIG_JSON: " + k);
+            }
+          '
+          printf '%s' "$FIREBASE_CONFIG_JSON" > dist/firebase-applet-config.json
+          touch dist/.nojekyll
+          echo "Firebase config injected into dist/firebase-applet-config.json"
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

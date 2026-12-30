@@ -8237,13 +8237,18 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
     async function loadConfig() {
       try {
         const res = await fetch("./firebase-applet-config.json", { cache: "no-store" });
-        if (res.ok) {
-          const json = await res.json();
-          if (json && json.projectId && json.firestoreDatabaseId && json.apiKey) {
-            return json;
-          }
+        if (!res.ok) {
+          console.warn(`Firebase config not found (HTTP ${res.status}). Make sure firebase-applet-config.json is deployed next to index.html.`);
+          return null;
         }
-      } catch {}
+        const json = await res.json();
+        if (json && json.projectId && json.firestoreDatabaseId && json.apiKey) {
+          return json;
+        }
+        console.warn("Firebase config is missing required fields (projectId, firestoreDatabaseId, apiKey).");
+      } catch (err) {
+        console.warn("Failed to load firebase-applet-config.json:", err);
+      }
       return null;
     }
 
