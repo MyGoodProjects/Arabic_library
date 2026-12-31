@@ -3131,7 +3131,7 @@
               </div>
               <div class="share-card-body" id="shareCardBodyContent"></div>
               <div class="share-card-footer">
-                <span id="shareCardFooterBook">کتابخانه دوزبانه</span>
+                <span id="shareCardFooterBook">کتابخانه</span>
                 <span id="shareCardFooterLang">عربی • فارسی</span>
               </div>
             </div>
@@ -4869,20 +4869,16 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         const container = $("bookshelfContainer");
         container.innerHTML = "";
 
-        const totalChapters = state.chapters.length;
-        const totalParagraphs = state.chapters.reduce((sum, c) => sum + ((c.paragraphs || []).length), 0);
         const totalNotes = state.highlights.length + state.paragraphNotes.length;
 
         const hero = document.createElement("section");
         hero.className = "bookshelf-hero";
         hero.innerHTML = `
           <div class="bookshelf-hero-text">
-            <h1>کتابخانه دوزبانه عربی — فارسی</h1>
-            <p>هر کتاب عربی با ترجمه فارسی را اضافه و مدیریت کنید؛ از متون کلاسیک و دعا تا شعر، داستان و مقاله‌ها — با هایلایت، یادداشت، نشانک، نمایش فارسی/عربی و واژه‌نامه آفلاین.</p>
+            <h1>کتابخانه</h1>
+            <p>هر کتاب عربی با ترجمه فارسی را اضافه و مدیریت کنید — با هایلایت، یادداشت، نشانک، نمایش فارسی/عربی و واژه‌نامه آفلاین.</p>
             <div class="bookshelf-stats">
               <span class="badge badge-accent">${toFaDigits(state.books.length)} کتاب</span>
-              <span class="badge">${toFaDigits(totalChapters)} بخش</span>
-              <span class="badge">${toFaDigits(totalParagraphs)} بند</span>
               <span class="badge">${toFaDigits(totalNotes)} یادداشت و هایلایت</span>
               <span class="badge">${toFaDigits(state.dictionaryMap.size)} واژه آفلاین</span>
             </div>
