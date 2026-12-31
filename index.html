@@ -448,6 +448,22 @@
       text-align: right;
       transition: background var(--transition);
     }
+    .menu-item-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+      flex: 1;
+      gap: 1px;
+    }
+    .menu-item-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     .menu-item:hover { background: var(--bg-subtle); }
     .menu-item svg { width: 17px; height: 17px; color: var(--text-secondary); flex-shrink: 0; }
     .menu-item.danger { color: var(--danger); }
@@ -1924,6 +1940,39 @@
     }
 
     /* Radio card options (Merge / Replace) */
+    .radio-card.is-disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .partial-restore-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .partial-restore-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-primary);
+      cursor: pointer;
+      line-height: 1.5;
+    }
+    .partial-restore-check input {
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+    .partial-restore-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
     .radio-card {
       display: flex;
       align-items: flex-start;
@@ -2534,14 +2583,24 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           </button>
           <div class="dropdown-panel hidden" id="backupDropdown">
-            <div class="menu-label">مدیریت پشتیبان و واژه‌نامه</div>
-            <button class="menu-item" id="btnOpenDictManager">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-              مدیریت و ورود واژه‌نامه آفلاین
+            <div class="menu-label">پشتیبان‌گیری (JSON)</div>
+            <button class="menu-item hidden" id="btnExportChapterBackup">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><polyline points="9 15 12 18 15 15"/></svg>
+              <span class="menu-item-text">
+                <span>پشتیبان از این بخش</span>
+                <span class="menu-item-sub" id="exportChapterBackupSub"></span>
+              </span>
+            </button>
+            <button class="menu-item hidden" id="btnExportBookBackup">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M12 7v6"/><polyline points="9.5 10.5 12 13 14.5 10.5"/></svg>
+              <span class="menu-item-text">
+                <span>پشتیبان از این کتاب</span>
+                <span class="menu-item-sub" id="exportBookBackupSub"></span>
+              </span>
             </button>
             <button class="menu-item" id="btnExportBackup">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              دانلود فایل پشتیبان (JSON کامل)
+              پشتیبان از کل کتابخانه (JSON)
             </button>
             <button class="menu-item" id="btnOpenRestore">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
@@ -2551,6 +2610,13 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
               خروجی کاتالوگ عمومی گیت‌هاب (catalog.json)
             </button>
+            <div class="menu-section">
+              <div class="menu-label">واژه‌نامه</div>
+              <button class="menu-item" id="btnOpenDictManager">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                مدیریت و ورود واژه‌نامه آفلاین
+              </button>
+            </div>
             <div class="menu-section">
               <div class="menu-label">خروجی یادداشت‌ها و هایلایت‌ها</div>
               <button class="menu-item" id="btnExportNotesHtml">
@@ -3038,6 +3104,13 @@
           <input type="file" id="backupFileInput" accept=".json,application/json" class="form-input" />
         </div>
         <div id="backupPreviewBox"></div>
+        <div class="partial-restore-box hidden" id="partialRestoreOptions">
+          <label class="partial-restore-check">
+            <input type="checkbox" id="restoreOverwriteExisting" />
+            <span id="restoreOverwriteLabel">اگر همین کتاب یا بخش در کتابخانه فعلی وجود دارد، با نسخه داخل فایل پشتیبان به‌روزرسانی شود.</span>
+          </label>
+          <div class="partial-restore-note">سایر کتاب‌ها و بخش‌های کتابخانه شما دست‌نخورده باقی می‌مانند.</div>
+        </div>
         <div class="form-field" style="margin-top:12px;">
           <label>روش بازیابی:</label>
           <label class="radio-card">
@@ -3047,7 +3120,7 @@
               <small>بخش‌ها، هایلایت‌ها، یادداشت‌ها و لغت‌نامه جدید به کتابخانه فعلی اضافه می‌شوند بدون آنکه اطلاعات موجود پاک شوند.</small>
             </div>
           </label>
-          <label class="radio-card">
+          <label class="radio-card" id="restoreReplaceCard">
             <input type="radio" name="restoreMode" value="replace" />
             <div>
               <strong>جایگزین کردن کامل (Replace)</strong>
@@ -4785,6 +4858,9 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
                     <button class="mini-btn" data-act="import" title="افزودن متن / فصل به این کتاب">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
                     </button>
+                    <button class="mini-btn" data-act="backup" title="پشتیبان‌گیری از این کتاب">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    </button>
                     <button class="mini-btn" data-act="edit" title="ویرایش مشخصات کتاب">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
                     </button>
@@ -4804,6 +4880,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
                 const act = btn.dataset.act;
                 if (act === "open") openBook(book.id);
                 else if (act === "import") openAddAIModal("prompt", book.id);
+                else if (act === "backup") exportBookBackup(book.id);
                 else if (act === "edit") openBookFormModal(book.id);
                 else if (act === "delete") confirmDeleteBook(book.id);
                 else if (act === "up") moveBook(book.id, -1);
@@ -5093,6 +5170,9 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
               <button class="mini-btn" data-act="down" title="انتقال به پایین" ${localIdx >= bookChapters.length - 1 ? "disabled" : ""}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
               </button>
+              <button class="mini-btn" data-act="backup" title="پشتیبان‌گیری از این بخش">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </button>
               <button class="mini-btn" data-act="edit" title="ویرایش عنوان، دسته و کتاب">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
               </button>
@@ -5110,6 +5190,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
               const act = btn.dataset.act;
               if (act === "up") moveChapter(ch.id, -1);
               else if (act === "down") moveChapter(ch.id, 1);
+              else if (act === "backup") exportChapterBackup(ch.id);
               else if (act === "edit") openEditChapterModal(ch.id);
               else if (act === "delete") confirmDeleteChapter(ch.id);
               else if (act === "show-bookmarks") openBookmarksSidebarForChapter(ch.id);
@@ -7108,10 +7189,46 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       /* =====================================================================
          FULL BACKUP, RESTORE & EXPORT NOTES
       ===================================================================== */
+      function sanitizeBackupFilename(raw, fallback = "item") {
+        const cleaned = String(raw || "")
+          .replace(/[\\/:*?"<>|\u0000-\u001F]+/g, " ")
+          .replace(/\s+/g, "-")
+          .replace(/^-+|-+$/g, "")
+          .slice(0, 42);
+        return cleaned || fallback;
+      }
+
+      function syncBackupDropdownContext() {
+        const book = state.viewMode === "reader" && state.currentBookId ? getBookById(state.currentBookId) : null;
+        const ch = book && state.currentChapterId ? getChapterById(state.currentChapterId) : null;
+        const validCh = ch && ch.bookId === book.id ? ch : null;
+
+        const chBtn = $("btnExportChapterBackup");
+        const chSub = $("exportChapterBackupSub");
+        if (chBtn) {
+          chBtn.classList.toggle("hidden", !validCh);
+          if (validCh) {
+            chBtn.title = `پشتیبان‌گیری از بخش «${validCh.title || "بدون عنوان"}»`;
+            if (chSub) chSub.textContent = validCh.title || "بدون عنوان";
+          }
+        }
+
+        const bkBtn = $("btnExportBookBackup");
+        const bkSub = $("exportBookBackupSub");
+        if (bkBtn) {
+          bkBtn.classList.toggle("hidden", !book);
+          if (book) {
+            bkBtn.title = `پشتیبان‌گیری از کتاب «${book.title || "بدون عنوان"}»`;
+            if (bkSub) bkSub.textContent = book.title || "بدون عنوان";
+          }
+        }
+      }
+
       async function exportFullBackup() {
         const backup = {
           app: "کتابخانه دوزبانه",
           schemaVersion: 5,
+          backupScope: "library",
           exportedAt: new Date().toISOString(),
           prefs: state.prefs,
           readingProgress: state.readingProgress,
@@ -7125,7 +7242,103 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         };
         const stamp = new Date().toISOString().slice(0, 10);
         downloadBlob(JSON.stringify(backup, null, 2), `bilingual-library-backup-${stamp}.json`, "application/json;charset=utf-8");
-        showToast("فایل پشتیبان کامل دانلود شد.", "success");
+        showToast("فایل پشتیبان کامل کتابخانه دانلود شد.", "success");
+      }
+
+      async function exportBookBackup(bookId) {
+        const book = getBookById(bookId);
+        if (!book) {
+          showToast("کتاب مورد نظر یافت نشد.", "error");
+          return;
+        }
+        const chapters = getChaptersForBook(bookId);
+        const chIdSet = new Set(chapters.map(c => c.id));
+        const highlights = state.highlights.filter(h => chIdSet.has(h.chapterId));
+        const paragraphNotes = state.paragraphNotes.filter(n => chIdSet.has(n.chapterId));
+        const bookmarks = state.bookmarks.filter(b => chIdSet.has(b.chapterId));
+        const chapterProgress = {};
+        for (const cid of chIdSet) {
+          if (state.chapterProgress && state.chapterProgress[cid]) {
+            chapterProgress[cid] = state.chapterProgress[cid];
+          }
+        }
+        const readingProgress = (state.readingProgress && (state.readingProgress.bookId === book.id || chIdSet.has(state.readingProgress.chapterId)))
+          ? state.readingProgress
+          : null;
+        const bookFontOverride = (state.prefs.bookFonts && state.prefs.bookFonts[book.id])
+          ? state.prefs.bookFonts[book.id]
+          : null;
+
+        const backup = {
+          app: "کتابخانه دوزبانه",
+          schemaVersion: 5,
+          backupScope: "book",
+          scopeMeta: {
+            type: "book",
+            bookId: book.id,
+            bookTitle: book.title || "بدون عنوان"
+          },
+          exportedAt: new Date().toISOString(),
+          bookFontOverride,
+          readingProgress,
+          chapterProgress,
+          bookmarks,
+          books: [book],
+          chapters,
+          highlights,
+          paragraphNotes,
+          dictionary: []
+        };
+        const stamp = new Date().toISOString().slice(0, 10);
+        const namePart = sanitizeBackupFilename(book.title, "book");
+        downloadBlob(JSON.stringify(backup, null, 2), `backup-book-${namePart}-${stamp}.json`, "application/json;charset=utf-8");
+        showToast(`پشتیبان کتاب «${book.title}» (${toFaDigits(chapters.length)} بخش) دانلود شد.`, "success");
+      }
+
+      async function exportChapterBackup(chapterId) {
+        const ch = getChapterById(chapterId);
+        if (!ch) {
+          showToast("بخش مورد نظر یافت نشد.", "error");
+          return;
+        }
+        const book = getBookForChapter(ch);
+        const highlights = state.highlights.filter(h => h.chapterId === ch.id);
+        const paragraphNotes = state.paragraphNotes.filter(n => n.chapterId === ch.id);
+        const bookmarks = state.bookmarks.filter(b => b.chapterId === ch.id);
+        const chapterProgress = {};
+        if (state.chapterProgress && state.chapterProgress[ch.id]) {
+          chapterProgress[ch.id] = state.chapterProgress[ch.id];
+        }
+        const readingProgress = (state.readingProgress && state.readingProgress.chapterId === ch.id)
+          ? state.readingProgress
+          : null;
+
+        const backup = {
+          app: "کتابخانه دوزبانه",
+          schemaVersion: 5,
+          backupScope: "chapter",
+          scopeMeta: {
+            type: "chapter",
+            bookId: book ? book.id : (ch.bookId || null),
+            bookTitle: book ? (book.title || "بدون عنوان") : "",
+            chapterId: ch.id,
+            chapterTitle: ch.title || "بدون عنوان"
+          },
+          exportedAt: new Date().toISOString(),
+          readingProgress,
+          chapterProgress,
+          bookmarks,
+          books: book ? [book] : [],
+          chapters: [ch],
+          highlights,
+          paragraphNotes,
+          dictionary: []
+        };
+        const stamp = new Date().toISOString().slice(0, 10);
+        const bookPart = book ? `${sanitizeBackupFilename(book.title, "book")}-` : "";
+        const chPart = sanitizeBackupFilename(ch.title, "section");
+        downloadBlob(JSON.stringify(backup, null, 2), `backup-section-${bookPart}${chPart}-${stamp}.json`, "application/json;charset=utf-8");
+        showToast(`پشتیبان بخش «${ch.title}» دانلود شد.`, "success");
       }
 
       async function exportGithubCatalog() {
@@ -7180,12 +7393,26 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         $("backupFileInput").value = "";
         $("backupPreviewBox").innerHTML = "";
         $("btnConfirmRestore").disabled = true;
+        if ($("partialRestoreOptions")) $("partialRestoreOptions").classList.add("hidden");
+        if ($("restoreOverwriteExisting")) $("restoreOverwriteExisting").checked = false;
+        const replaceCard = $("restoreReplaceCard");
+        const replaceRadio = replaceCard ? replaceCard.querySelector('input[type="radio"]') : null;
+        const mergeRadio = document.querySelector('input[name="restoreMode"][value="merge"]');
+        if (replaceCard) replaceCard.classList.remove("is-disabled");
+        if (replaceRadio) replaceRadio.disabled = false;
+        if (mergeRadio) mergeRadio.checked = true;
         openModal("restoreModal");
       }
 
       async function handleBackupFileSelected(file) {
         const preview = $("backupPreviewBox");
         const btn = $("btnConfirmRestore");
+        const partialBox = $("partialRestoreOptions");
+        const overwriteCb = $("restoreOverwriteExisting");
+        const overwriteLabel = $("restoreOverwriteLabel");
+        const replaceCard = $("restoreReplaceCard");
+        const replaceRadio = replaceCard ? replaceCard.querySelector('input[type="radio"]') : null;
+        const mergeRadio = document.querySelector('input[name="restoreMode"][value="merge"]');
         if (!file) return;
         try {
           const text = await file.text();
@@ -7193,7 +7420,18 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           if (!data || typeof data !== "object" || !Array.isArray(data.chapters)) {
             throw new Error("ساختار فایل پشتیبان نامعتبر است (کلید chapters یافت نشد).");
           }
+          const rawScope = data.backupScope;
+          const backupScope = (rawScope === "chapter" || rawScope === "book") ? rawScope : "library";
+          const isPartial = backupScope === "chapter" || backupScope === "book";
+          const scopeMeta = data.scopeMeta && typeof data.scopeMeta === "object" ? data.scopeMeta : null;
+          const bookFontOverride = data.bookFontOverride && typeof data.bookFontOverride === "object" && !Array.isArray(data.bookFontOverride)
+            ? data.bookFontOverride
+            : null;
+
           state.pendingRestoreData = {
+            backupScope,
+            scopeMeta,
+            bookFontOverride,
             books: Array.isArray(data.books) ? data.books : [],
             chapters: data.chapters || [],
             highlights: Array.isArray(data.highlights) ? data.highlights : [],
@@ -7205,30 +7443,61 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
             chapterProgress: data.chapterProgress && typeof data.chapterProgress === "object" ? data.chapterProgress : null,
             legacyAppName: typeof data.app === "string" ? data.app : ""
           };
+
+          let scopeLine = "<strong>نوع پشتیبان:</strong> کل کتابخانه";
+          if (backupScope === "book") {
+            const bkTitle = (scopeMeta && scopeMeta.bookTitle) || (state.pendingRestoreData.books[0] && state.pendingRestoreData.books[0].title) || "بدون عنوان";
+            scopeLine = `<strong>نوع پشتیبان:</strong> یک کتاب — «${escapeHtml(bkTitle)}»`;
+          } else if (backupScope === "chapter") {
+            const chTitle = (scopeMeta && scopeMeta.chapterTitle) || (state.pendingRestoreData.chapters[0] && state.pendingRestoreData.chapters[0].title) || "بدون عنوان";
+            const bkTitle = (scopeMeta && scopeMeta.bookTitle) || (state.pendingRestoreData.books[0] && state.pendingRestoreData.books[0].title) || "";
+            scopeLine = `<strong>نوع پشتیبان:</strong> یک بخش — «${escapeHtml(chTitle)}»${bkTitle ? ` (از کتاب «${escapeHtml(bkTitle)}»)` : ""}`;
+          }
+
+          if (partialBox) partialBox.classList.toggle("hidden", !isPartial);
+          if (overwriteCb) overwriteCb.checked = false;
+          if (overwriteLabel) {
+            overwriteLabel.textContent = backupScope === "chapter"
+              ? "اگر همین بخش در کتابخانه فعلی وجود دارد، با نسخه داخل این فایل پشتیبان جایگزین/به‌روزرسانی شود."
+              : "اگر همین کتاب و بخش‌هایش در کتابخانه فعلی وجود دارند، با نسخه داخل این فایل پشتیبان جایگزین/به‌روزرسانی شوند.";
+          }
+          if (replaceCard) replaceCard.classList.toggle("is-disabled", isPartial);
+          if (replaceRadio) replaceRadio.disabled = isPartial;
+          if (isPartial && mergeRadio) mergeRadio.checked = true;
+
           const bookCountLabel = state.pendingRestoreData.books.length > 0
             ? `<strong>${toFaDigits(state.pendingRestoreData.books.length)}</strong> کتاب، `
             : (state.pendingRestoreData.chapters.length > 0 ? `(نسخه قدیمی — به‌صورت یک کتاب بازیابی می‌شود) ` : "");
+          const dictPart = state.pendingRestoreData.dictionary.length > 0
+            ? ` و <strong>${toFaDigits(state.pendingRestoreData.dictionary.length)}</strong> لغت واژه‌نامه`
+            : "";
           preview.innerHTML = `
             <div class="alert alert-success">
-              فایل معتبر است: ${bookCountLabel}<strong>${toFaDigits(state.pendingRestoreData.chapters.length)}</strong> بخش،
+              <div style="margin-bottom:4px;">${scopeLine}</div>
+              ${bookCountLabel}<strong>${toFaDigits(state.pendingRestoreData.chapters.length)}</strong> بخش،
               <strong>${toFaDigits(state.pendingRestoreData.highlights.length)}</strong> هایلایت،
               <strong>${toFaDigits(state.pendingRestoreData.paragraphNotes.length)}</strong> یادداشت،
-              <strong>${toFaDigits(state.pendingRestoreData.bookmarks.length)}</strong> نشانک و
-              <strong>${toFaDigits(state.pendingRestoreData.dictionary.length)}</strong> لغت واژه‌نامه.
+              <strong>${toFaDigits(state.pendingRestoreData.bookmarks.length)}</strong> نشانک${dictPart}.
             </div>
           `;
           btn.disabled = false;
         } catch (err) {
           state.pendingRestoreData = null;
           btn.disabled = true;
+          if (partialBox) partialBox.classList.add("hidden");
+          if (replaceCard) replaceCard.classList.remove("is-disabled");
+          if (replaceRadio) replaceRadio.disabled = false;
           preview.innerHTML = `<div class="alert alert-error">خطا در خواندن فایل پشتیبان: ${escapeHtml(err.message)}</div>`;
         }
       }
 
       async function performRestoreBackup() {
         if (!state.pendingRestoreData) return;
-        const mode = document.querySelector('input[name="restoreMode"]:checked').value;
         const d = state.pendingRestoreData;
+        const isPartial = d.backupScope === "book" || d.backupScope === "chapter";
+        const selectedMode = document.querySelector('input[name="restoreMode"]:checked').value;
+        const mode = isPartial ? "merge" : selectedMode;
+        const overwriteExisting = isPartial && !!($("restoreOverwriteExisting") && $("restoreOverwriteExisting").checked);
         const now = new Date().toISOString();
 
         const makeFallbackBook = (orderVal = 0) => ({
@@ -7306,25 +7575,47 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           await dbPut("meta", { key: "chapterProgress", value: state.chapterProgress });
           await dbPut("meta", { key: "bookmarks", value: state.bookmarks });
         } else {
-          const existingBookIds = new Set(state.books.map(b => b.id));
+          const existingBookMap = new Map(state.books.map(b => [b.id, b]));
+          const existingBookIds = new Set(existingBookMap.keys());
           let nextBookOrder = state.books.length ? Math.max(...state.books.map(b => Number(b.order) || 0)) + 1 : 0;
           const booksToPut = [];
           for (const b of (d.books || [])) {
-            if (!b || !b.id || existingBookIds.has(b.id)) continue;
+            if (!b || !b.id) continue;
+            if (existingBookIds.has(b.id)) {
+              // When restoring a full book backup with overwrite enabled, refresh that book's metadata while keeping its shelf position.
+              if (overwriteExisting && d.backupScope === "book") {
+                const prev = existingBookMap.get(b.id);
+                const copy = JSON.parse(JSON.stringify(b));
+                copy.order = typeof prev.order === "number" ? prev.order : nextBookOrder++;
+                booksToPut.push(copy);
+              }
+              continue;
+            }
             const copy = JSON.parse(JSON.stringify(b));
             copy.order = nextBookOrder++;
             booksToPut.push(copy);
             existingBookIds.add(copy.id);
           }
 
-          const existingChIds = new Set(state.chapters.map(c => c.id));
+          const existingChMap = new Map(state.chapters.map(c => [c.id, c]));
           let nextOrder = state.chapters.length ? Math.max(...state.chapters.map(c => Number(c.order) || 0)) + 1 : 0;
           const chToPut = [];
+          const overwrittenChIds = new Set();
           let fallbackBook = null;
 
           for (const ch of d.chapters) {
             const copy = JSON.parse(JSON.stringify(ch));
-            if (existingChIds.has(copy.id)) continue;
+            if (existingChMap.has(copy.id)) {
+              if (!overwriteExisting) continue;
+              const prevCh = existingChMap.get(copy.id);
+              if (!copy.bookId || !existingBookIds.has(copy.bookId)) {
+                copy.bookId = prevCh.bookId;
+              }
+              copy.order = typeof prevCh.order === "number" ? prevCh.order : nextOrder++;
+              chToPut.push(copy);
+              overwrittenChIds.add(copy.id);
+              continue;
+            }
             if (!copy.bookId || !existingBookIds.has(copy.bookId)) {
               if (!fallbackBook) {
                 fallbackBook = makeFallbackBook(nextBookOrder++);
@@ -7336,20 +7627,31 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
             copy.order = nextOrder++;
             chToPut.push(copy);
           }
-          const existingHlIds = new Set(state.highlights.map(h => h.id));
-          const hlToPut = d.highlights.filter(h => !existingHlIds.has(h.id));
-          const existingPnIds = new Set(state.paragraphNotes.map(n => n.id));
-          const pnToPut = d.paragraphNotes.filter(n => !existingPnIds.has(n.id));
+
+          if (overwrittenChIds.size > 0) {
+            const oldHlIds = state.highlights.filter(h => overwrittenChIds.has(h.chapterId)).map(h => h.id);
+            const oldPnIds = state.paragraphNotes.filter(n => overwrittenChIds.has(n.chapterId)).map(n => n.id);
+            for (const id of oldHlIds) await dbDelete("highlights", id);
+            for (const id of oldPnIds) await dbDelete("paragraphNotes", id);
+          }
+
+          const existingHlIds = new Set(state.highlights.filter(h => !overwrittenChIds.has(h.chapterId)).map(h => h.id));
+          const hlToPut = d.highlights.filter(h => h && h.id && (overwrittenChIds.has(h.chapterId) || !existingHlIds.has(h.id)));
+          const existingPnIds = new Set(state.paragraphNotes.filter(n => !overwrittenChIds.has(n.chapterId)).map(n => n.id));
+          const pnToPut = d.paragraphNotes.filter(n => n && n.id && (overwrittenChIds.has(n.chapterId) || !existingPnIds.has(n.id)));
           const dictToPut = d.dictionary.filter(entry => entry && entry.key && !state.dictionaryMap.has(entry.key));
 
-          await dbPutMany("books", booksToPut);
-          await dbPutMany("chapters", chToPut);
-          await dbPutMany("highlights", hlToPut);
-          await dbPutMany("paragraphNotes", pnToPut);
-          await dbPutMany("dictionary", dictToPut);
+          if (booksToPut.length) await dbPutMany("books", booksToPut);
+          if (chToPut.length) await dbPutMany("chapters", chToPut);
+          if (hlToPut.length) await dbPutMany("highlights", hlToPut);
+          if (pnToPut.length) await dbPutMany("paragraphNotes", pnToPut);
+          if (dictToPut.length) await dbPutMany("dictionary", dictToPut);
 
+          if (overwrittenChIds.size > 0) {
+            state.bookmarks = state.bookmarks.filter(b => !overwrittenChIds.has(b.chapterId));
+          }
           const existingBmIds = new Set(state.bookmarks.map(b => b.id));
-          let bmChanged = false;
+          let bmChanged = overwrittenChIds.size > 0;
           for (const bm of d.bookmarks) {
             if (!bm || !bm.chapterId || !bm.paragraphId) continue;
             const id = pNoteId(bm.chapterId, bm.paragraphId);
@@ -7372,7 +7674,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
                   bmChanged = true;
                 }
               }
-              if (!state.chapterProgress[cid]) {
+              if (!state.chapterProgress[cid] || overwrittenChIds.has(cid)) {
                 const { bookmarkParagraphId, ...rest } = prog;
                 state.chapterProgress[cid] = { ...rest };
                 changed = true;
@@ -7381,13 +7683,30 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
             if (changed) await persistChapterProgressMeta();
           }
           if (bmChanged) await persistBookmarksMeta();
+
+          // Restore personal font override for a single-book backup when applicable
+          if (d.backupScope === "book" && d.bookFontOverride && d.scopeMeta && d.scopeMeta.bookId) {
+            const targetBookId = d.scopeMeta.bookId;
+            const normalizedMap = normalizeBookFontsMap({ [targetBookId]: d.bookFontOverride });
+            if (normalizedMap[targetBookId]) {
+              if (!state.prefs.bookFonts || typeof state.prefs.bookFonts !== "object") state.prefs.bookFonts = {};
+              if (overwriteExisting || !state.prefs.bookFonts[targetBookId]) {
+                state.prefs.bookFonts[targetBookId] = normalizedMap[targetBookId];
+                savePrefs();
+              }
+            }
+          }
         }
 
         await loadAllFromDB();
         closeModal("restoreModal");
         applyPrefsUI();
         renderCurrentView();
-        showToast(mode === "replace" ? "بازیابی کامل با موفقیت انجام شد." : "داده‌ها با موفقیت با کتابخانه فعلی ادغام شدند.", "success");
+        let successMsg = "داده‌ها با موفقیت با کتابخانه فعلی ادغام شدند.";
+        if (mode === "replace") successMsg = "بازیابی کامل کتابخانه با موفقیت انجام شد.";
+        else if (d.backupScope === "book") successMsg = overwriteExisting ? "کتاب و بخش‌هایش با موفقیت جایگزین/به‌روزرسانی شدند." : "پشتیبان کتاب با موفقیت به کتابخانه اضافه شد.";
+        else if (d.backupScope === "chapter") successMsg = overwriteExisting ? "بخش با موفقیت جایگزین/به‌روزرسانی شد." : "پشتیبان بخش با موفقیت به کتابخانه اضافه شد.";
+        showToast(successMsg, "success");
       }
 
       function buildGroupedNotesData() {
@@ -7754,7 +8073,10 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           e.stopPropagation();
           const wasHidden = $("backupDropdown").classList.contains("hidden");
           closeAllDropdowns();
-          if (wasHidden) $("backupDropdown").classList.remove("hidden");
+          if (wasHidden) {
+            syncBackupDropdownContext();
+            $("backupDropdown").classList.remove("hidden");
+          }
         });
         document.addEventListener("click", (e) => {
           if (!e.target.closest(".menu-anchor")) closeAllDropdowns();
@@ -7863,6 +8185,18 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
 
         // Backup, Dictionary Manager & Export Actions
         $("btnOpenDictManager").addEventListener("click", () => { closeAllDropdowns(); openDictManagerModal(); });
+        if ($("btnExportChapterBackup")) {
+          $("btnExportChapterBackup").addEventListener("click", () => {
+            closeAllDropdowns();
+            if (state.currentChapterId) exportChapterBackup(state.currentChapterId);
+          });
+        }
+        if ($("btnExportBookBackup")) {
+          $("btnExportBookBackup").addEventListener("click", () => {
+            closeAllDropdowns();
+            if (state.currentBookId) exportBookBackup(state.currentBookId);
+          });
+        }
         $("btnExportBackup").addEventListener("click", () => { closeAllDropdowns(); exportFullBackup(); });
         $("btnExportGithubCatalog").addEventListener("click", () => { closeAllDropdowns(); exportGithubCatalog(); });
         $("btnOpenRestore").addEventListener("click", () => { closeAllDropdowns(); openRestoreModal(); });
