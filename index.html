@@ -2639,33 +2639,30 @@
               </div>
             </div>
             <div class="menu-section">
-              <div class="menu-label">اندازه قلم</div>
+              <div class="menu-label">
+                <span>قلم و اندازه متن</span>
+                <span class="font-scope-badge hidden" id="activeBookFontBadge">اختصاصی</span>
+              </div>
+              <div class="font-scope-row hidden" id="fontScopeRow">
+                <div class="segmented" id="fontScopeControl" role="group" aria-label="محدوده اعمال قلم و اندازه متن">
+                  <button type="button" data-scope="book" class="active">فقط این کتاب</button>
+                  <button type="button" data-scope="global">همه کتاب‌ها</button>
+                </div>
+              </div>
               <div class="font-control">
-                <span>متن عربی</span>
+                <span>اندازه عربی</span>
                 <div class="stepper">
                   <button id="arSizeDec" title="کوچک‌تر">−</button>
                   <span class="val" id="arSizeVal">۲۴</span>
                   <button id="arSizeInc" title="بزرگ‌تر">+</button>
                 </div>
               </div>
-              <div class="font-control" style="margin-bottom:0">
-                <span>ترجمه فارسی</span>
+              <div class="font-control">
+                <span>اندازه فارسی</span>
                 <div class="stepper">
                   <button id="faSizeDec" title="کوچک‌تر">−</button>
                   <span class="val" id="faSizeVal">۱۶</span>
                   <button id="faSizeInc" title="بزرگ‌تر">+</button>
-                </div>
-              </div>
-            </div>
-            <div class="menu-section">
-              <div class="menu-label">
-                <span>نوع قلم (فونت)</span>
-                <span class="font-scope-badge hidden" id="activeBookFontBadge">اختصاصی</span>
-              </div>
-              <div class="font-scope-row hidden" id="fontScopeRow">
-                <div class="segmented" id="fontScopeControl" role="group" aria-label="محدوده اعمال فونت">
-                  <button type="button" data-scope="book" class="active">فقط این کتاب</button>
-                  <button type="button" data-scope="global">همه کتاب‌ها</button>
                 </div>
               </div>
               <div class="font-control">
@@ -2690,7 +2687,7 @@
                   <option value="Amiri" style="font-family:'Amiri',serif;">امیری (سنتی)</option>
                 </select>
               </div>
-              <button type="button" class="font-reset-btn hidden" id="btnResetBookFonts">بازگشت به فونت پیش‌فرض این کتاب</button>
+              <button type="button" class="font-reset-btn hidden" id="btnResetBookFonts">بازگشت به تنظیمات پیش‌فرض این کتاب</button>
             </div>
           </div>
         </div>
@@ -2968,7 +2965,7 @@
           <textarea id="bookDescInput" class="form-textarea" rows="3" placeholder="توضیح مختصری درباره این کتاب یا نسخه ترجمه..."></textarea>
         </div>
         <div class="form-field">
-          <label>قلم پیش‌فرض این کتاب (اختیاری):</label>
+          <label>قلم و اندازه پیش‌فرض این کتاب (اختیاری):</label>
           <div class="book-font-grid">
             <div class="book-font-field">
               <label for="bookArFontSelect">قلم عربی</label>
@@ -2994,8 +2991,50 @@
                 <option value="Amiri" style="font-family:'Amiri',serif;">امیری (سنتی)</option>
               </select>
             </div>
+            <div class="book-font-field">
+              <label for="bookArSizeSelect">اندازه قلم عربی</label>
+              <select class="font-select" id="bookArSizeSelect">
+                <option value="">پیش‌فرض کتابخانه</option>
+                <option value="16">۱۶</option>
+                <option value="18">۱۸</option>
+                <option value="20">۲۰</option>
+                <option value="22">۲۲</option>
+                <option value="24">۲۴</option>
+                <option value="26">۲۶</option>
+                <option value="28">۲۸</option>
+                <option value="30">۳۰</option>
+                <option value="32">۳۲</option>
+                <option value="34">۳۴</option>
+                <option value="36">۳۶</option>
+                <option value="38">۳۸</option>
+                <option value="40">۴۰</option>
+              </select>
+            </div>
+            <div class="book-font-field">
+              <label for="bookFaSizeSelect">اندازه قلم فارسی</label>
+              <select class="font-select" id="bookFaSizeSelect">
+                <option value="">پیش‌فرض کتابخانه</option>
+                <option value="12">۱۲</option>
+                <option value="13">۱۳</option>
+                <option value="14">۱۴</option>
+                <option value="15">۱۵</option>
+                <option value="16">۱۶</option>
+                <option value="17">۱۷</option>
+                <option value="18">۱۸</option>
+                <option value="19">۱۹</option>
+                <option value="20">۲۰</option>
+                <option value="21">۲۱</option>
+                <option value="22">۲۲</option>
+                <option value="23">۲۳</option>
+                <option value="24">۲۴</option>
+                <option value="25">۲۵</option>
+                <option value="26">۲۶</option>
+                <option value="27">۲۷</option>
+                <option value="28">۲۸</option>
+              </select>
+            </div>
           </div>
-          <div class="book-font-hint">اگر خالی بماند، با فونت پیش‌فرض کتابخانه نمایش داده می‌شود. هنگام مطالعه هم می‌توانید از منوی تنظیمات فقط برای همین کتاب تغییر دهید.</div>
+          <div class="book-font-hint">اگر خالی بماند، با فونت و اندازه پیش‌فرض کتابخانه نمایش داده می‌شود. هنگام مطالعه هم می‌توانید از منوی تنظیمات فقط برای همین کتاب تغییر دهید.</div>
         </div>
         <div class="form-field" style="margin-bottom:0">
           <label>رنگ جلد در کتابخانه:</label>
@@ -3822,6 +3861,18 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         };
       }
 
+      const AR_SIZE_MIN = 16;
+      const AR_SIZE_MAX = 40;
+      const FA_SIZE_MIN = 12;
+      const FA_SIZE_MAX = 28;
+
+      function normalizeFontSize(val, min, max) {
+        if (val === null || val === undefined || (typeof val === "string" && val.trim() === "")) return null;
+        const n = Math.round(Number(val));
+        if (!Number.isFinite(n) || n < min || n > max) return null;
+        return n;
+      }
+
       function normalizeBookFontsMap(raw) {
         const out = {};
         if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
@@ -3830,7 +3881,11 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           const clean = {};
           if (typeof entry.arFont === "string" && AR_FONTS[entry.arFont]) clean.arFont = entry.arFont;
           if (typeof entry.faFont === "string" && FA_FONTS[entry.faFont]) clean.faFont = entry.faFont;
-          if (clean.arFont || clean.faFont) out[bookId] = clean;
+          const arSize = normalizeFontSize(entry.arSize, AR_SIZE_MIN, AR_SIZE_MAX);
+          const faSize = normalizeFontSize(entry.faSize, FA_SIZE_MIN, FA_SIZE_MAX);
+          if (arSize !== null) clean.arSize = arSize;
+          if (faSize !== null) clean.faSize = faSize;
+          if (clean.arFont || clean.faFont || clean.arSize !== undefined || clean.faSize !== undefined) out[bookId] = clean;
         }
         return out;
       }
@@ -3838,19 +3893,29 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       function getEffectiveFontsForBook(bookId = null) {
         const globalAr = AR_FONTS[state.prefs.arFont] ? state.prefs.arFont : "Nazanin";
         const globalFa = FA_FONTS[state.prefs.faFont] ? state.prefs.faFont : "Vazirmatn";
+        const globalArSize = normalizeFontSize(state.prefs.arSize, AR_SIZE_MIN, AR_SIZE_MAX) ?? DEFAULT_PREFS.arSize;
+        const globalFaSize = normalizeFontSize(state.prefs.faSize, FA_SIZE_MIN, FA_SIZE_MAX) ?? DEFAULT_PREFS.faSize;
         const book = bookId ? getBookById(bookId) : null;
         const override = (bookId && state.prefs.bookFonts && state.prefs.bookFonts[bookId]) ? state.prefs.bookFonts[bookId] : null;
         const bookAr = (book && typeof book.arFont === "string" && AR_FONTS[book.arFont]) ? book.arFont : null;
         const bookFa = (book && typeof book.faFont === "string" && FA_FONTS[book.faFont]) ? book.faFont : null;
+        const bookArSize = book ? normalizeFontSize(book.arSize, AR_SIZE_MIN, AR_SIZE_MAX) : null;
+        const bookFaSize = book ? normalizeFontSize(book.faSize, FA_SIZE_MIN, FA_SIZE_MAX) : null;
         const ovAr = (override && typeof override.arFont === "string" && AR_FONTS[override.arFont]) ? override.arFont : null;
         const ovFa = (override && typeof override.faFont === "string" && FA_FONTS[override.faFont]) ? override.faFont : null;
-        const hasPersonalOverride = !!(ovAr || ovFa);
-        const hasBookDefault = !!(bookAr || bookFa);
+        const ovArSize = override ? normalizeFontSize(override.arSize, AR_SIZE_MIN, AR_SIZE_MAX) : null;
+        const ovFaSize = override ? normalizeFontSize(override.faSize, FA_SIZE_MIN, FA_SIZE_MAX) : null;
+        const hasPersonalOverride = !!(ovAr || ovFa || ovArSize !== null || ovFaSize !== null);
+        const hasBookDefault = !!(bookAr || bookFa || bookArSize !== null || bookFaSize !== null);
         return {
           arFont: ovAr || bookAr || globalAr,
           faFont: ovFa || bookFa || globalFa,
+          arSize: ovArSize !== null ? ovArSize : (bookArSize !== null ? bookArSize : globalArSize),
+          faSize: ovFaSize !== null ? ovFaSize : (bookFaSize !== null ? bookFaSize : globalFaSize),
           globalAr,
           globalFa,
+          globalArSize,
+          globalFaSize,
           hasPersonalOverride,
           hasBookDefault,
           hasCustomFont: hasPersonalOverride || hasBookDefault
@@ -3915,6 +3980,8 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           const raw = localStorage.getItem(PREFS_KEY) || localStorage.getItem(LEGACY_PREFS_KEY);
           const parsed = raw ? JSON.parse(raw) : {};
           const merged = { ...DEFAULT_PREFS, ...(parsed && typeof parsed === "object" ? parsed : {}) };
+          merged.arSize = normalizeFontSize(merged.arSize, AR_SIZE_MIN, AR_SIZE_MAX) ?? DEFAULT_PREFS.arSize;
+          merged.faSize = normalizeFontSize(merged.faSize, FA_SIZE_MIN, FA_SIZE_MAX) ?? DEFAULT_PREFS.faSize;
           merged.bookFonts = normalizeBookFontsMap(merged.bookFonts);
           merged.readBooks = normalizeIdFlagMap(merged.readBooks);
           merged.readChapters = normalizeIdFlagMap(merged.readChapters);
@@ -4361,20 +4428,21 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       ===================================================================== */
       function applyPrefsUI() {
         document.documentElement.setAttribute("data-theme", state.prefs.theme);
-        document.documentElement.style.setProperty("--ar-size", `${state.prefs.arSize}px`);
-        document.documentElement.style.setProperty("--fa-size", `${state.prefs.faSize}px`);
 
         const inReaderWithBook = state.viewMode === "reader" && !!state.currentBookId && !!getBookById(state.currentBookId);
         const effectiveFonts = getEffectiveFontsForBook(inReaderWithBook ? state.currentBookId : null);
+        document.documentElement.style.setProperty("--ar-size", `${effectiveFonts.arSize}px`);
+        document.documentElement.style.setProperty("--fa-size", `${effectiveFonts.faSize}px`);
         document.documentElement.style.setProperty("--font-ar", AR_FONTS[effectiveFonts.arFont]);
         document.documentElement.style.setProperty("--font-fa", FA_FONTS[effectiveFonts.faFont]);
-
-        $("arSizeVal").textContent = toFaDigits(state.prefs.arSize);
-        $("faSizeVal").textContent = toFaDigits(state.prefs.faSize);
 
         const activeFontScope = inReaderWithBook && state.fontScope === "book" ? "book" : "global";
         const displayArFont = activeFontScope === "book" ? effectiveFonts.arFont : effectiveFonts.globalAr;
         const displayFaFont = activeFontScope === "book" ? effectiveFonts.faFont : effectiveFonts.globalFa;
+        const displayArSize = activeFontScope === "book" ? effectiveFonts.arSize : effectiveFonts.globalArSize;
+        const displayFaSize = activeFontScope === "book" ? effectiveFonts.faSize : effectiveFonts.globalFaSize;
+        $("arSizeVal").textContent = toFaDigits(displayArSize);
+        $("faSizeVal").textContent = toFaDigits(displayFaSize);
         if ($("arFontSelect")) $("arFontSelect").value = displayArFont;
         if ($("faFontSelect")) $("faFontSelect").value = displayFaFont;
 
@@ -4388,7 +4456,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
             badgeEl.textContent = "اختصاصی این کتاب";
             badgeEl.classList.remove("hidden");
           } else if (inReaderWithBook && effectiveFonts.hasBookDefault) {
-            badgeEl.textContent = "قلم خود کتاب";
+            badgeEl.textContent = "تنظیمات خود کتاب";
             badgeEl.classList.remove("hidden");
           } else {
             badgeEl.classList.add("hidden");
@@ -4399,8 +4467,8 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           resetBtn.classList.toggle("hidden", !(inReaderWithBook && effectiveFonts.hasPersonalOverride));
           if (inReaderWithBook && effectiveFonts.hasPersonalOverride) {
             resetBtn.textContent = effectiveFonts.hasBookDefault
-              ? "بازگشت به قلم پیش‌فرض این کتاب"
-              : "بازگشت به قلم پیش‌فرض همه کتاب‌ها";
+              ? "بازگشت به تنظیمات پیش‌فرض این کتاب"
+              : "بازگشت به تنظیمات پیش‌فرض همه کتاب‌ها";
           }
         }
 
@@ -5130,6 +5198,14 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         if ($("bookFaFontSelect")) {
           $("bookFaFontSelect").value = (book && typeof book.faFont === "string" && FA_FONTS[book.faFont]) ? book.faFont : "";
         }
+        if ($("bookArSizeSelect")) {
+          const bArSz = book ? normalizeFontSize(book.arSize, AR_SIZE_MIN, AR_SIZE_MAX) : null;
+          $("bookArSizeSelect").value = bArSz !== null ? String(bArSz) : "";
+        }
+        if ($("bookFaSizeSelect")) {
+          const bFaSz = book ? normalizeFontSize(book.faSize, FA_SIZE_MIN, FA_SIZE_MAX) : null;
+          $("bookFaSizeSelect").value = bFaSz !== null ? String(bFaSz) : "";
+        }
         state.selectedBookColor = book ? (book.coverColor || "emerald") : BOOK_COLORS[state.books.length % BOOK_COLORS.length].id;
         renderBookColorPalette();
         openModal("bookFormModal");
@@ -5152,12 +5228,16 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         const rawFaFont = $("bookFaFontSelect") ? $("bookFaFontSelect").value : "";
         const arFont = rawArFont && AR_FONTS[rawArFont] ? rawArFont : "";
         const faFont = rawFaFont && FA_FONTS[rawFaFont] ? rawFaFont : "";
+        const arSize = $("bookArSizeSelect") ? normalizeFontSize($("bookArSizeSelect").value, AR_SIZE_MIN, AR_SIZE_MAX) : null;
+        const faSize = $("bookFaSizeSelect") ? normalizeFontSize($("bookFaSizeSelect").value, FA_SIZE_MIN, FA_SIZE_MAX) : null;
 
         if (state.editingBookId) {
           const book = getBookById(state.editingBookId);
           if (!book) return;
           const prevAr = (typeof book.arFont === "string" && AR_FONTS[book.arFont]) ? book.arFont : "";
           const prevFa = (typeof book.faFont === "string" && FA_FONTS[book.faFont]) ? book.faFont : "";
+          const prevArSize = normalizeFontSize(book.arSize, AR_SIZE_MIN, AR_SIZE_MAX);
+          const prevFaSize = normalizeFontSize(book.faSize, FA_SIZE_MIN, FA_SIZE_MAX);
           book.title = title;
           book.author = author;
           book.category = category;
@@ -5165,12 +5245,23 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           book.coverColor = coverColor;
           if (arFont) book.arFont = arFont; else delete book.arFont;
           if (faFont) book.faFont = faFont; else delete book.faFont;
+          if (arSize !== null) book.arSize = arSize; else delete book.arSize;
+          if (faSize !== null) book.faSize = faSize; else delete book.faSize;
           book.updatedAt = now;
           await dbPut("books", book);
-          // Clear any stale personal override only if the book's default font was explicitly changed here.
-          if ((prevAr !== arFont || prevFa !== faFont) && state.prefs.bookFonts && state.prefs.bookFonts[book.id]) {
-            delete state.prefs.bookFonts[book.id];
-            savePrefs();
+          // Clear only the specific personal override keys whose book default was explicitly changed here.
+          if (state.prefs.bookFonts && state.prefs.bookFonts[book.id]) {
+            const ov = { ...state.prefs.bookFonts[book.id] };
+            let ovChanged = false;
+            if (prevAr !== arFont && ov.arFont !== undefined) { delete ov.arFont; ovChanged = true; }
+            if (prevFa !== faFont && ov.faFont !== undefined) { delete ov.faFont; ovChanged = true; }
+            if (prevArSize !== arSize && ov.arSize !== undefined) { delete ov.arSize; ovChanged = true; }
+            if (prevFaSize !== faSize && ov.faSize !== undefined) { delete ov.faSize; ovChanged = true; }
+            if (ovChanged) {
+              if (Object.keys(ov).length) state.prefs.bookFonts[book.id] = ov;
+              else delete state.prefs.bookFonts[book.id];
+              savePrefs();
+            }
           }
           closeModal("bookFormModal");
           renderCurrentView();
@@ -5192,6 +5283,8 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           };
           if (arFont) newBook.arFont = arFont;
           if (faFont) newBook.faFont = faFont;
+          if (arSize !== null) newBook.arSize = arSize;
+          if (faSize !== null) newBook.faSize = faSize;
           await dbPut("books", newBook);
           state.books.push(newBook);
           closeModal("bookFormModal");
@@ -7709,6 +7802,10 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
             };
             if (typeof b.arFont === "string" && AR_FONTS[b.arFont]) entry.arFont = b.arFont;
             if (typeof b.faFont === "string" && FA_FONTS[b.faFont]) entry.faFont = b.faFont;
+            const bArSize = normalizeFontSize(b.arSize, AR_SIZE_MIN, AR_SIZE_MAX);
+            const bFaSize = normalizeFontSize(b.faSize, FA_SIZE_MIN, FA_SIZE_MAX);
+            if (bArSize !== null) entry.arSize = bArSize;
+            if (bFaSize !== null) entry.faSize = bFaSize;
             return entry;
           });
         const includedBookIds = new Set(catalogBooks.map(b => b.id));
@@ -8537,22 +8634,30 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           savePrefs();
           applyPrefsUI();
         });
-        $("arSizeInc").addEventListener("click", () => {
-          state.prefs.arSize = Math.min(40, state.prefs.arSize + 2);
-          savePrefs(); applyPrefsUI();
-        });
-        $("arSizeDec").addEventListener("click", () => {
-          state.prefs.arSize = Math.max(16, state.prefs.arSize - 2);
-          savePrefs(); applyPrefsUI();
-        });
-        $("faSizeInc").addEventListener("click", () => {
-          state.prefs.faSize = Math.min(28, state.prefs.faSize + 1);
-          savePrefs(); applyPrefsUI();
-        });
-        $("faSizeDec").addEventListener("click", () => {
-          state.prefs.faSize = Math.max(12, state.prefs.faSize - 1);
-          savePrefs(); applyPrefsUI();
-        });
+        const adjustFontSize = (lang, delta) => {
+          const isAr = lang === "ar";
+          const key = isAr ? "arSize" : "faSize";
+          const min = isAr ? AR_SIZE_MIN : FA_SIZE_MIN;
+          const max = isAr ? AR_SIZE_MAX : FA_SIZE_MAX;
+          const inReaderWithBook = state.viewMode === "reader" && !!state.currentBookId && !!getBookById(state.currentBookId);
+          const effective = getEffectiveFontsForBook(inReaderWithBook ? state.currentBookId : null);
+          if (inReaderWithBook && state.fontScope === "book") {
+            const base = isAr ? effective.arSize : effective.faSize;
+            const next = Math.min(max, Math.max(min, base + delta));
+            if (!state.prefs.bookFonts || typeof state.prefs.bookFonts !== "object") state.prefs.bookFonts = {};
+            const prev = state.prefs.bookFonts[state.currentBookId] || {};
+            state.prefs.bookFonts[state.currentBookId] = { ...prev, [key]: next };
+          } else {
+            const base = isAr ? effective.globalArSize : effective.globalFaSize;
+            state.prefs[key] = Math.min(max, Math.max(min, base + delta));
+          }
+          savePrefs();
+          applyPrefsUI();
+        };
+        $("arSizeInc").addEventListener("click", () => adjustFontSize("ar", 2));
+        $("arSizeDec").addEventListener("click", () => adjustFontSize("ar", -2));
+        $("faSizeInc").addEventListener("click", () => adjustFontSize("fa", 1));
+        $("faSizeDec").addEventListener("click", () => adjustFontSize("fa", -1));
         if ($("fontScopeControl")) {
           $("fontScopeControl").addEventListener("click", (e) => {
             const btn = e.target.closest("button");
@@ -8593,7 +8698,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
             delete state.prefs.bookFonts[state.currentBookId];
             savePrefs();
             applyPrefsUI();
-            showToast("قلم این کتاب به حالت پیش‌فرض بازگشت.", "success");
+            showToast("قلم و اندازه متن این کتاب به حالت پیش‌فرض بازگشت.", "success");
           });
         }
 
@@ -9137,6 +9242,10 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       };
       if (typeof b.arFont === "string" && b.arFont.trim()) normalized.arFont = b.arFont.trim().slice(0, 60);
       if (typeof b.faFont === "string" && b.faFont.trim()) normalized.faFont = b.faFont.trim().slice(0, 60);
+      const bArSz = Math.round(Number(b.arSize));
+      const bFaSz = Math.round(Number(b.faSize));
+      if (b.arSize !== null && b.arSize !== undefined && String(b.arSize).trim() !== "" && Number.isFinite(bArSz) && bArSz >= 16 && bArSz <= 40) normalized.arSize = bArSz;
+      if (b.faSize !== null && b.faSize !== undefined && String(b.faSize).trim() !== "" && Number.isFinite(bFaSz) && bFaSz >= 12 && bFaSz <= 28) normalized.faSize = bFaSz;
       return normalized;
     }
 
@@ -9193,7 +9302,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       const existingBookMap = new Map(st.books.map(b => [b.id, b]));
       const existingChMap = new Map(st.chapters.map(c => [c.id, c]));
 
-      const bookFields = ["title", "author", "category", "description", "coverColor", "arFont", "faFont", "isPublic", "order", "updatedAt"];
+      const bookFields = ["title", "author", "category", "description", "coverColor", "arFont", "faFont", "arSize", "faSize", "isPublic", "order", "updatedAt"];
       const chFields = ["bookId", "title", "category", "sourceNote", "isPublic", "order", "updatedAt", "paragraphs"];
 
       const booksToPut = books.filter(b => !sameRecord(existingBookMap.get(b.id), b, bookFields));
