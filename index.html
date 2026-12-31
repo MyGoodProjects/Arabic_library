@@ -6909,18 +6909,34 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         }
 
         if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-          return { ok: false, error: "ریشه JSON باید یک شیء (Object) شامل کلید «sections» باشد." };
+          return { ok: false, error: "ریشه JSON باید یک شیء (Object) شامل کلید «sections» (یا فایل پشتیبان شامل «chapters») باشد." };
         }
-        if (!Array.isArray(parsed.sections) || parsed.sections.length === 0) {
-          return { ok: false, error: "آرایه «sections» یافت نشد یا خالی است. هر فایل باید حداقل یک بخش داشته باشد." };
+
+        let rawSections = null;
+        let detectedFormat = "sections";
+        if (Array.isArray(parsed.sections) && parsed.sections.length > 0) {
+          rawSections = parsed.sections;
+        } else if (Array.isArray(parsed.chapters) && parsed.chapters.length > 0) {
+          rawSections = parsed.chapters;
+          detectedFormat = parsed.backupScope === "chapter" ? "chapter-backup" : "chapters-backup";
+        } else if (Array.isArray(parsed.paragraphs) && parsed.paragraphs.length > 0 && typeof parsed.title === "string" && parsed.title.trim()) {
+          rawSections = [parsed];
+          detectedFormat = "single-section";
+        }
+
+        if (!rawSections || rawSections.length === 0) {
+          return { ok: false, error: "آرایه «sections» یا «chapters» یافت نشد یا خالی است. هر فایل باید حداقل یک بخش دارای بندها («paragraphs») باشد." };
         }
 
         let parsedBook = null;
-        if (parsed.book && typeof parsed.book === "object" && !Array.isArray(parsed.book)) {
-          const bTitle = typeof parsed.book.title === "string" ? parsed.book.title.trim() : "";
-          const bAuthor = typeof parsed.book.author === "string" ? parsed.book.author.trim() : "";
-          const bCategory = typeof parsed.book.category === "string" ? parsed.book.category.trim() : "";
-          const bDesc = typeof parsed.book.description === "string" ? parsed.book.description.trim() : "";
+        const bookSource = (parsed.book && typeof parsed.book === "object" && !Array.isArray(parsed.book))
+          ? parsed.book
+          : (Array.isArray(parsed.books) && parsed.books[0] && typeof parsed.books[0] === "object" && !Array.isArray(parsed.books[0]) ? parsed.books[0] : null);
+        if (bookSource) {
+          const bTitle = typeof bookSource.title === "string" ? bookSource.title.trim() : "";
+          const bAuthor = typeof bookSource.author === "string" ? bookSource.author.trim() : "";
+          const bCategory = typeof bookSource.category === "string" ? bookSource.category.trim() : "";
+          const bDesc = typeof bookSource.description === "string" ? bookSource.description.trim() : "";
           if (bTitle || bAuthor || bCategory || bDesc) {
             parsedBook = { title: bTitle, author: bAuthor, category: bCategory, description: bDesc };
           }
@@ -6928,10 +6944,11 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
 
         const normalizedSections = [];
         const collectedGlossaryPairs = [];
+        const matchingExistingChapterIds = [];
         let totalParagraphs = 0;
 
-        for (let sIdx = 0; sIdx < parsed.sections.length; sIdx++) {
-          const sec = parsed.sections[sIdx];
+        for (let sIdx = 0; sIdx < rawSections.length; sIdx++) {
+          const sec = rawSections[sIdx];
           const sNum = toFaDigits(sIdx + 1);
           if (!sec || typeof sec !== "object") {
             return { ok: false, error: `بخش شماره ${sNum} معتبر نیست (باید یک Object باشد).` };
@@ -6943,6 +6960,9 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           const categoryRaw = typeof sec.category === "string" ? sec.category.trim() : "";
           const category = categoryRaw || "فصل";
           const sourceNote = typeof sec.sourceNote === "string" ? sec.sourceNote.trim() : "";
+          if (typeof sec.id === "string" && sec.id.trim() && getChapterById(sec.id.trim())) {
+            matchingExistingChapterIds.push(sec.id.trim());
+          }
 
           if (!Array.isArray(sec.paragraphs) || sec.paragraphs.length === 0) {
             return { ok: false, error: `بخش «${title}» فاقد آرایه بندها («paragraphs») است یا خالی است.` };
@@ -6992,7 +7012,9 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           glossaryPairs: collectedGlossaryPairs,
           totalParagraphs,
           usedFallbackSlice,
-          usedAutoRepair
+          usedAutoRepair,
+          detectedFormat,
+          matchingExistingChapterIds
         };
       }
 
@@ -7023,15 +7045,23 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         const warnParts = [];
         if (result.usedFallbackSlice) warnParts.push("متن اضافی اطراف JSON به صورت خودکار نادیده گرفته شد.");
         if (result.usedAutoRepair) warnParts.push("خط‌شکنی‌ها و کاراکترهای مخفی داخل رشته‌های متن به صورت خودکار اصلاح شدند.");
+        if (result.detectedFormat === "chapter-backup" || result.detectedFormat === "chapters-backup") {
+          warnParts.push("ساختار فایل پشتیبان («chapters») به‌صورت خودکار شناسایی شد.");
+        } else if (result.detectedFormat === "single-section") {
+          warnParts.push("ساختار تک‌بخش («title + paragraphs») به‌صورت خودکار شناسایی شد.");
+        }
         const warnHtml = warnParts.length
           ? `<div style="margin-bottom:6px;color:var(--gold);">توجه: ${escapeHtml(warnParts.join(" "))}</div>`
-          : "";
-        const bookHintHtml = result.book && result.book.title
-          ? `<div style="margin-bottom:4px;">کتاب پیشنهادی در فایل: <strong>${escapeHtml(result.book.title)}</strong>${result.book.author ? ` (${escapeHtml(result.book.author)})` : ""}</div>`
           : "";
         const modeSel = $("importModeSelect");
         const isAppend = !!(modeSel && modeSel.value === "append");
         const targetCh = isAppend && $("importTargetChapterSelect") ? getChapterById($("importTargetChapterSelect").value) : null;
+        const existingMatchHint = (!isAppend && result.matchingExistingChapterIds && result.matchingExistingChapterIds.length > 0)
+          ? `<div style="margin-bottom:6px;color:var(--text-secondary);font-size:12px;">نکته: این فایل یک کپی جدید اضافه می‌کند. اگر می‌خواهید <strong>بخش قبلی را با این نسخه جایگزین کنید</strong>، از منوی پشتیبان بالا ← «بازیابی فایل پشتیبان (JSON)» بروید و تیک به‌روزرسانی/جایگزینی بخش موجود را بزنید.</div>`
+          : "";
+        const bookHintHtml = result.book && result.book.title
+          ? `<div style="margin-bottom:4px;">کتاب پیشنهادی در فایل: <strong>${escapeHtml(result.book.title)}</strong>${result.book.author ? ` (${escapeHtml(result.book.author)})` : ""}</div>`
+          : "";
         const summaryHtml = isAppend && targetCh
           ? `<strong>اعتبارسنجی موفق!</strong> ${toFaDigits(result.totalParagraphs)} بند جدید به انتهای بخش <strong>«${escapeHtml(targetCh.title)}»</strong> (فعلاً ${toFaDigits((targetCh.paragraphs || []).length)} بند) اضافه خواهد شد:`
           : `<strong>اعتبارسنجی موفق!</strong> ${toFaDigits(result.sections.length)} بخش و ${toFaDigits(result.totalParagraphs)} بند آماده افزودن است:`;
@@ -7039,6 +7069,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           <div class="alert alert-success">
             ${warnHtml}
             ${isAppend ? "" : bookHintHtml}
+            ${existingMatchHint}
             ${summaryHtml}
             <ul class="preview-list">
               ${result.sections.map(s => `<li><strong>${escapeHtml(s.title)}</strong> (${escapeHtml(s.category)} — ${toFaDigits(s.paragraphs.length)} بند)</li>`).join("")}
@@ -7428,12 +7459,30 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
             ? data.bookFontOverride
             : null;
 
+          const sanitizedChapters = data.chapters.map((ch) => {
+            if (!ch || typeof ch !== "object") return ch;
+            if (!Array.isArray(ch.paragraphs)) return ch;
+            const seenPids = new Set();
+            const safeParagraphs = ch.paragraphs.map((p, pIdx) => {
+              if (!p || typeof p !== "object") return p;
+              let pid = typeof p.id === "string" && p.id.trim() ? p.id.trim().replace(/[^\w-]/g, "_") : `p${pIdx + 1}`;
+              if (seenPids.has(pid)) {
+                let suffix = pIdx + 1;
+                while (seenPids.has(`${pid}_${suffix}`)) suffix++;
+                pid = `${pid}_${suffix}`;
+              }
+              seenPids.add(pid);
+              return { ...p, id: pid };
+            });
+            return { ...ch, paragraphs: safeParagraphs };
+          });
+
           state.pendingRestoreData = {
             backupScope,
             scopeMeta,
             bookFontOverride,
             books: Array.isArray(data.books) ? data.books : [],
-            chapters: data.chapters || [],
+            chapters: sanitizedChapters,
             highlights: Array.isArray(data.highlights) ? data.highlights : [],
             paragraphNotes: Array.isArray(data.paragraphNotes) ? data.paragraphNotes : [],
             bookmarks: Array.isArray(data.bookmarks) ? data.bookmarks : [],
