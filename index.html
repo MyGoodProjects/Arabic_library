@@ -4831,7 +4831,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
                   </div>
                   <div class="book-card-badges">
                     ${book.isPublic ? `<span class="badge badge-public">عمومی</span>` : ""}
-                    ${book.category ? `<span class="badge">${escapeHtml(book.category)}</span>` : ""}
+                    ${book.category && !(book.isPublic && book.category.trim() === "عمومی") ? `<span class="badge">${escapeHtml(book.category)}</span>` : ""}
                     ${book.isSample ? `<span class="badge badge-sample">نمونه</span>` : ""}
                     ${isReading ? `<span class="badge badge-reading">در حال مطالعه</span>` : ""}
                   </div>
@@ -5100,7 +5100,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
               </div>
               <div class="chapter-item-meta">
                 ${book.isPublic ? `<span class="badge badge-public">عمومی</span>` : ""}
-                ${book.category ? `<span class="badge">${escapeHtml(book.category)}</span>` : ""}
+                ${book.category && !(book.isPublic && book.category.trim() === "عمومی") ? `<span class="badge">${escapeHtml(book.category)}</span>` : ""}
                 <span>${toFaDigits(chs.length)} بخش</span>
                 ${book.isSample ? `<span class="badge badge-sample">نمونه</span>` : ""}
                 ${isReading ? `<span class="badge badge-reading">در حال مطالعه</span>` : ""}
