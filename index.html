@@ -2625,14 +2625,6 @@
               </div>
             </div>
             <div class="menu-section">
-              <div class="menu-label">زبان نمایش</div>
-              <div class="segmented" id="langModeControl">
-                <button data-lang-mode="fa">فقط فارسی</button>
-                <button data-lang-mode="ar">فقط عربی</button>
-                <button data-lang-mode="both">هم فارسی و هم عربی</button>
-              </div>
-            </div>
-            <div class="menu-section">
               <div class="menu-label">تعداد بند در هر صفحه</div>
               <div class="segmented" id="pageSizeControl">
                 <button data-size="5">۵ بند</button>
@@ -2651,13 +2643,21 @@
             </div>
             <div class="menu-section">
               <div class="menu-label">
-                <span>قلم و اندازه متن</span>
+                <span>نمایش، قلم و اندازه متن</span>
                 <span class="font-scope-badge hidden" id="activeBookFontBadge">اختصاصی</span>
               </div>
               <div class="font-scope-row hidden" id="fontScopeRow">
-                <div class="segmented" id="fontScopeControl" role="group" aria-label="محدوده اعمال قلم و اندازه متن">
+                <div class="segmented" id="fontScopeControl" role="group" aria-label="محدوده اعمال زبان نمایش، قلم و اندازه متن">
                   <button type="button" data-scope="book" class="active">فقط این کتاب</button>
                   <button type="button" data-scope="global">همه کتاب‌ها</button>
+                </div>
+              </div>
+              <div class="font-control" style="display:block;margin-bottom:10px;">
+                <span style="display:block;margin-bottom:5px;">زبان نمایش</span>
+                <div class="segmented" id="langModeControl">
+                  <button data-lang-mode="fa">فقط فارسی</button>
+                  <button data-lang-mode="ar">فقط عربی</button>
+                  <button data-lang-mode="both">هم فارسی و هم عربی</button>
                 </div>
               </div>
               <div class="font-control">
@@ -3044,8 +3044,17 @@
                 <option value="28">۲۸</option>
               </select>
             </div>
+            <div class="book-font-field" style="grid-column:1 / -1;">
+              <label for="bookLangModeSelect">زبان نمایش پیش‌فرض</label>
+              <select class="font-select" id="bookLangModeSelect">
+                <option value="">پیش‌فرض کتابخانه</option>
+                <option value="both">هم فارسی و هم عربی</option>
+                <option value="ar">فقط عربی</option>
+                <option value="fa">فقط فارسی</option>
+              </select>
+            </div>
           </div>
-          <div class="book-font-hint">اگر خالی بماند، با فونت و اندازه پیش‌فرض کتابخانه نمایش داده می‌شود. هنگام مطالعه هم می‌توانید از منوی تنظیمات فقط برای همین کتاب تغییر دهید.</div>
+          <div class="book-font-hint">اگر خالی بماند، با تنظیمات پیش‌فرض کتابخانه نمایش داده می‌شود. هنگام مطالعه هم می‌توانید از منوی تنظیمات فقط برای همین کتاب تغییر دهید.</div>
         </div>
         <div class="form-field" style="margin-bottom:0">
           <label>رنگ جلد در کتابخانه:</label>
@@ -3884,6 +3893,10 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         return n;
       }
 
+      function normalizeLangMode(val) {
+        return (val === "fa" || val === "ar" || val === "both") ? val : null;
+      }
+
       function normalizeBookFontsMap(raw) {
         const out = {};
         if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
@@ -3896,7 +3909,9 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           const faSize = normalizeFontSize(entry.faSize, FA_SIZE_MIN, FA_SIZE_MAX);
           if (arSize !== null) clean.arSize = arSize;
           if (faSize !== null) clean.faSize = faSize;
-          if (clean.arFont || clean.faFont || clean.arSize !== undefined || clean.faSize !== undefined) out[bookId] = clean;
+          const langMode = normalizeLangMode(entry.langMode);
+          if (langMode) clean.langMode = langMode;
+          if (clean.arFont || clean.faFont || clean.arSize !== undefined || clean.faSize !== undefined || clean.langMode) out[bookId] = clean;
         }
         return out;
       }
@@ -3906,27 +3921,32 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         const globalFa = FA_FONTS[state.prefs.faFont] ? state.prefs.faFont : "Vazirmatn";
         const globalArSize = normalizeFontSize(state.prefs.arSize, AR_SIZE_MIN, AR_SIZE_MAX) ?? DEFAULT_PREFS.arSize;
         const globalFaSize = normalizeFontSize(state.prefs.faSize, FA_SIZE_MIN, FA_SIZE_MAX) ?? DEFAULT_PREFS.faSize;
+        const globalLangMode = normalizeLangMode(state.prefs.langMode) || "both";
         const book = bookId ? getBookById(bookId) : null;
         const override = (bookId && state.prefs.bookFonts && state.prefs.bookFonts[bookId]) ? state.prefs.bookFonts[bookId] : null;
         const bookAr = (book && typeof book.arFont === "string" && AR_FONTS[book.arFont]) ? book.arFont : null;
         const bookFa = (book && typeof book.faFont === "string" && FA_FONTS[book.faFont]) ? book.faFont : null;
         const bookArSize = book ? normalizeFontSize(book.arSize, AR_SIZE_MIN, AR_SIZE_MAX) : null;
         const bookFaSize = book ? normalizeFontSize(book.faSize, FA_SIZE_MIN, FA_SIZE_MAX) : null;
+        const bookLangMode = book ? normalizeLangMode(book.langMode) : null;
         const ovAr = (override && typeof override.arFont === "string" && AR_FONTS[override.arFont]) ? override.arFont : null;
         const ovFa = (override && typeof override.faFont === "string" && FA_FONTS[override.faFont]) ? override.faFont : null;
         const ovArSize = override ? normalizeFontSize(override.arSize, AR_SIZE_MIN, AR_SIZE_MAX) : null;
         const ovFaSize = override ? normalizeFontSize(override.faSize, FA_SIZE_MIN, FA_SIZE_MAX) : null;
-        const hasPersonalOverride = !!(ovAr || ovFa || ovArSize !== null || ovFaSize !== null);
-        const hasBookDefault = !!(bookAr || bookFa || bookArSize !== null || bookFaSize !== null);
+        const ovLangMode = override ? normalizeLangMode(override.langMode) : null;
+        const hasPersonalOverride = !!(ovAr || ovFa || ovArSize !== null || ovFaSize !== null || ovLangMode);
+        const hasBookDefault = !!(bookAr || bookFa || bookArSize !== null || bookFaSize !== null || bookLangMode);
         return {
           arFont: ovAr || bookAr || globalAr,
           faFont: ovFa || bookFa || globalFa,
           arSize: ovArSize !== null ? ovArSize : (bookArSize !== null ? bookArSize : globalArSize),
           faSize: ovFaSize !== null ? ovFaSize : (bookFaSize !== null ? bookFaSize : globalFaSize),
+          langMode: ovLangMode || bookLangMode || globalLangMode,
           globalAr,
           globalFa,
           globalArSize,
           globalFaSize,
+          globalLangMode,
           hasPersonalOverride,
           hasBookDefault,
           hasCustomFont: hasPersonalOverride || hasBookDefault
@@ -3993,6 +4013,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           const merged = { ...DEFAULT_PREFS, ...(parsed && typeof parsed === "object" ? parsed : {}) };
           merged.arSize = normalizeFontSize(merged.arSize, AR_SIZE_MIN, AR_SIZE_MAX) ?? DEFAULT_PREFS.arSize;
           merged.faSize = normalizeFontSize(merged.faSize, FA_SIZE_MIN, FA_SIZE_MAX) ?? DEFAULT_PREFS.faSize;
+          merged.langMode = normalizeLangMode(merged.langMode) || "both";
           merged.bookFonts = normalizeBookFontsMap(merged.bookFonts);
           merged.readBooks = normalizeIdFlagMap(merged.readBooks);
           merged.readChapters = normalizeIdFlagMap(merged.readChapters);
@@ -4484,15 +4505,16 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         }
 
         const effectiveLayout = state.prefs.layoutMode === "stacked" ? "stacked" : "side-by-side";
-        const effectiveLang = (state.prefs.langMode === "fa" || state.prefs.langMode === "ar") ? state.prefs.langMode : "both";
+        const effectiveLang = effectiveFonts.langMode;
+        const displayLangMode = activeFontScope === "book" ? effectiveFonts.langMode : effectiveFonts.globalLangMode;
         state.prefs.layoutMode = effectiveLayout;
-        state.prefs.langMode = effectiveLang;
+        state.prefs.langMode = effectiveFonts.globalLangMode;
 
         document.querySelectorAll("#layoutModeControl button").forEach(btn => {
           btn.classList.toggle("active", btn.dataset.mode === effectiveLayout);
         });
         document.querySelectorAll("#langModeControl button").forEach(btn => {
-          btn.classList.toggle("active", btn.dataset.langMode === effectiveLang);
+          btn.classList.toggle("active", btn.dataset.langMode === displayLangMode);
         });
         document.querySelectorAll("#pageSizeControl button").forEach(btn => {
           btn.classList.toggle("active", Number(btn.dataset.size) === Number(state.prefs.pageSize));
@@ -5217,6 +5239,10 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           const bFaSz = book ? normalizeFontSize(book.faSize, FA_SIZE_MIN, FA_SIZE_MAX) : null;
           $("bookFaSizeSelect").value = bFaSz !== null ? String(bFaSz) : "";
         }
+        if ($("bookLangModeSelect")) {
+          const bLang = book ? normalizeLangMode(book.langMode) : null;
+          $("bookLangModeSelect").value = bLang || "";
+        }
         state.selectedBookColor = book ? (book.coverColor || "emerald") : BOOK_COLORS[state.books.length % BOOK_COLORS.length].id;
         renderBookColorPalette();
         openModal("bookFormModal");
@@ -5241,6 +5267,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         const faFont = rawFaFont && FA_FONTS[rawFaFont] ? rawFaFont : "";
         const arSize = $("bookArSizeSelect") ? normalizeFontSize($("bookArSizeSelect").value, AR_SIZE_MIN, AR_SIZE_MAX) : null;
         const faSize = $("bookFaSizeSelect") ? normalizeFontSize($("bookFaSizeSelect").value, FA_SIZE_MIN, FA_SIZE_MAX) : null;
+        const langMode = $("bookLangModeSelect") ? normalizeLangMode($("bookLangModeSelect").value) : null;
 
         if (state.editingBookId) {
           const book = getBookById(state.editingBookId);
@@ -5249,6 +5276,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           const prevFa = (typeof book.faFont === "string" && FA_FONTS[book.faFont]) ? book.faFont : "";
           const prevArSize = normalizeFontSize(book.arSize, AR_SIZE_MIN, AR_SIZE_MAX);
           const prevFaSize = normalizeFontSize(book.faSize, FA_SIZE_MIN, FA_SIZE_MAX);
+          const prevLangMode = normalizeLangMode(book.langMode);
           book.title = title;
           book.author = author;
           book.category = category;
@@ -5258,6 +5286,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           if (faFont) book.faFont = faFont; else delete book.faFont;
           if (arSize !== null) book.arSize = arSize; else delete book.arSize;
           if (faSize !== null) book.faSize = faSize; else delete book.faSize;
+          if (langMode) book.langMode = langMode; else delete book.langMode;
           book.updatedAt = now;
           await dbPut("books", book);
           // Clear only the specific personal override keys whose book default was explicitly changed here.
@@ -5268,6 +5297,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
             if (prevFa !== faFont && ov.faFont !== undefined) { delete ov.faFont; ovChanged = true; }
             if (prevArSize !== arSize && ov.arSize !== undefined) { delete ov.arSize; ovChanged = true; }
             if (prevFaSize !== faSize && ov.faSize !== undefined) { delete ov.faSize; ovChanged = true; }
+            if (prevLangMode !== langMode && ov.langMode !== undefined) { delete ov.langMode; ovChanged = true; }
             if (ovChanged) {
               if (Object.keys(ov).length) state.prefs.bookFonts[book.id] = ov;
               else delete state.prefs.bookFonts[book.id];
@@ -5296,6 +5326,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           if (faFont) newBook.faFont = faFont;
           if (arSize !== null) newBook.arSize = arSize;
           if (faSize !== null) newBook.faSize = faSize;
+          if (langMode) newBook.langMode = langMode;
           await dbPut("books", newBook);
           state.books.push(newBook);
           closeModal("bookFormModal");
@@ -5737,13 +5768,28 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         await saveReadingProgressNow({ force: true });
       }
 
+      function applyLangModeByScope(mode) {
+        const valid = normalizeLangMode(mode);
+        if (!valid) return;
+        const inReaderWithBook = state.viewMode === "reader" && !!state.currentBookId && !!getBookById(state.currentBookId);
+        if (inReaderWithBook && state.fontScope === "book") {
+          if (!state.prefs.bookFonts || typeof state.prefs.bookFonts !== "object") state.prefs.bookFonts = {};
+          const prev = state.prefs.bookFonts[state.currentBookId] || {};
+          state.prefs.bookFonts[state.currentBookId] = { ...prev, langMode: valid };
+        } else {
+          state.prefs.langMode = valid;
+        }
+        savePrefs();
+        applyPrefsUI();
+        renderReader();
+      }
+
       function renderReader() {
         const container = $("readerContainer");
         container.innerHTML = "";
         const effectiveLayout = state.prefs.layoutMode === "stacked" ? "stacked" : "side-by-side";
-        const effectiveLang = (state.prefs.langMode === "fa" || state.prefs.langMode === "ar") ? state.prefs.langMode : "both";
+        const effectiveLang = getEffectiveFontsForBook(state.currentBookId || null).langMode;
         state.prefs.layoutMode = effectiveLayout;
-        state.prefs.langMode = effectiveLang;
         container.classList.remove("mode-side-by-side", "mode-stacked", "mode-practice", "lang-fa", "lang-ar", "lang-both");
         container.classList.add(`mode-${effectiveLayout}`, `lang-${effectiveLang}`);
 
@@ -5850,12 +5896,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           });
         });
         headerCard.querySelectorAll("#inlineLangSwitcher button").forEach(btn => {
-          btn.addEventListener("click", () => {
-            state.prefs.langMode = btn.dataset.langMode;
-            savePrefs();
-            applyPrefsUI();
-            renderReader();
-          });
+          btn.addEventListener("click", () => applyLangModeByScope(btn.dataset.langMode));
         });
         headerCard.querySelector("#inlinePageSizeSelect").addEventListener("change", (e) => {
           cancelScheduledProgressSave();
@@ -6890,7 +6931,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           $("shareCardFooterBook").textContent = book ? book.title : "کتابخانه دوزبانه";
         }
 
-        state.shareLangMode = (state.prefs.langMode === "fa" || state.prefs.langMode === "ar") ? state.prefs.langMode : "both";
+        state.shareLangMode = getEffectiveFontsForBook(book ? book.id : state.currentBookId).langMode || "both";
         if ($("shareLangControl")) {
           $("shareLangControl").querySelectorAll("button").forEach(btn => {
             btn.classList.toggle("active", btn.dataset.lang === state.shareLangMode);
@@ -7837,6 +7878,8 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
             const bFaSize = normalizeFontSize(b.faSize, FA_SIZE_MIN, FA_SIZE_MAX);
             if (bArSize !== null) entry.arSize = bArSize;
             if (bFaSize !== null) entry.faSize = bFaSize;
+            const bLangMode = normalizeLangMode(b.langMode);
+            if (bLangMode) entry.langMode = bLangMode;
             return entry;
           });
         const includedBookIds = new Set(catalogBooks.map(b => b.id));
@@ -8642,10 +8685,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         $("langModeControl").addEventListener("click", (e) => {
           const btn = e.target.closest("button");
           if (!btn) return;
-          state.prefs.langMode = btn.dataset.langMode;
-          savePrefs();
-          applyPrefsUI();
-          renderReader();
+          applyLangModeByScope(btn.dataset.langMode);
         });
         $("pageSizeControl").addEventListener("click", (e) => {
           const btn = e.target.closest("button");
@@ -8729,7 +8769,8 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
             delete state.prefs.bookFonts[state.currentBookId];
             savePrefs();
             applyPrefsUI();
-            showToast("قلم و اندازه متن این کتاب به حالت پیش‌فرض بازگشت.", "success");
+            if (state.viewMode === "reader") renderReader();
+            showToast("تنظیمات نمایش و قلم این کتاب به حالت پیش‌فرض بازگشت.", "success");
           });
         }
 
@@ -9277,6 +9318,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       const bFaSz = Math.round(Number(b.faSize));
       if (b.arSize !== null && b.arSize !== undefined && String(b.arSize).trim() !== "" && Number.isFinite(bArSz) && bArSz >= 16 && bArSz <= 40) normalized.arSize = bArSz;
       if (b.faSize !== null && b.faSize !== undefined && String(b.faSize).trim() !== "" && Number.isFinite(bFaSz) && bFaSz >= 12 && bFaSz <= 28) normalized.faSize = bFaSz;
+      if (b.langMode === "fa" || b.langMode === "ar" || b.langMode === "both") normalized.langMode = b.langMode;
       return normalized;
     }
 
@@ -9333,7 +9375,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       const existingBookMap = new Map(st.books.map(b => [b.id, b]));
       const existingChMap = new Map(st.chapters.map(c => [c.id, c]));
 
-      const bookFields = ["title", "author", "category", "description", "coverColor", "arFont", "faFont", "arSize", "faSize", "isPublic", "order", "updatedAt"];
+      const bookFields = ["title", "author", "category", "description", "coverColor", "arFont", "faFont", "arSize", "faSize", "langMode", "isPublic", "order", "updatedAt"];
       const chFields = ["bookId", "title", "category", "sourceNote", "isPublic", "order", "updatedAt", "paragraphs"];
 
       const booksToPut = books.filter(b => !sameRecord(existingBookMap.get(b.id), b, bookFields));
