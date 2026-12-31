@@ -141,6 +141,8 @@
       margin: 0;
       padding: 0;
       height: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
       background: var(--bg-app);
       color: var(--text-primary);
       font-family: var(--font-fa);
@@ -182,12 +184,17 @@
       display: flex;
       flex-direction: column;
       height: 100vh;
+      height: 100dvh;
+      width: 100%;
+      max-width: 100%;
       overflow: hidden;
     }
 
     /* HEADER */
     .app-header {
       height: var(--header-h);
+      width: 100%;
+      max-width: 100%;
       flex-shrink: 0;
       background: var(--bg-header);
       backdrop-filter: blur(10px);
@@ -195,8 +202,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 16px;
-      gap: 12px;
+      padding: 0 14px;
+      gap: 10px;
       z-index: 40;
     }
     .header-group {
@@ -205,11 +212,21 @@
       gap: 8px;
       min-width: 0;
     }
+    .header-group:first-child {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .header-group:last-child {
+      flex: 0 0 auto;
+    }
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
       min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
     }
     .brand-icon {
       width: 36px;
@@ -225,7 +242,9 @@
     .brand-text {
       display: flex;
       flex-direction: column;
+      flex: 1 1 auto;
       min-width: 0;
+      overflow: hidden;
     }
     .brand-title {
       font-weight: 800;
@@ -626,6 +645,64 @@
       outline: none;
       border-color: var(--accent);
     }
+    .font-scope-row {
+      margin-bottom: 8px;
+    }
+    .font-scope-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .font-reset-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 5px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-strong);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .font-reset-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .book-font-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .book-font-grid .font-select {
+      width: 100%;
+      max-width: none;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    .book-font-field label {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+    .book-font-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 5px;
+      line-height: 1.5;
+    }
+    @media (max-width: 480px) {
+      .book-font-grid {
+        grid-template-columns: 1fr;
+      }
+    }
     .sidebar-controls {
       padding: 10px 12px;
       border-bottom: 1px solid var(--border);
@@ -854,7 +931,10 @@
     /* READER MAIN */
     .reader-pane {
       flex: 1;
+      min-width: 0;
+      max-width: 100%;
       overflow-y: auto;
+      overflow-x: hidden;
       padding: 28px 24px 96px;
       scroll-behavior: smooth;
       position: relative;
@@ -877,6 +957,8 @@
       padding: 24px 28px;
       margin-bottom: 22px;
       box-shadow: var(--shadow-sm);
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
     .chapter-header-badges {
       display: flex;
@@ -890,6 +972,7 @@
       align-items: center;
       gap: 8px;
       margin: 0 0 8px;
+      min-width: 0;
     }
     .chapter-title {
       margin: 0;
@@ -897,6 +980,8 @@
       font-weight: 800;
       line-height: 1.4;
       color: var(--text-primary);
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
     .chapter-title-edit-btn {
       width: 30px;
@@ -935,6 +1020,8 @@
       margin-top: 16px;
       padding-top: 14px;
       border-top: 1px solid var(--border);
+      max-width: 100%;
+      min-width: 0;
     }
     .chapter-toolbar-modes {
       display: flex;
@@ -942,10 +1029,23 @@
       align-items: flex-start;
       gap: 8px;
       max-width: 100%;
+      min-width: 0;
     }
     .chapter-toolbar-modes .segmented {
       flex-wrap: wrap;
       max-width: 100%;
+    }
+    .chapter-toolbar-modes .segmented button {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .chapter-toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      max-width: 100%;
+      min-width: 0;
     }
     .page-size-inline {
       display: inline-flex;
@@ -1873,6 +1973,10 @@
     /* =====================================================================
        RESPONSIVE
     ===================================================================== */
+    @media (max-width: 1080px) {
+      .search-trigger { min-width: auto; padding: 0 10px; }
+      .search-trigger .search-text, .search-trigger .search-kbd { display: none; }
+    }
     @media (max-width: 960px) {
       .mode-side-by-side .paragraph-body {
         grid-template-columns: 1fr;
@@ -1884,8 +1988,6 @@
         border-bottom: 1px dashed var(--border);
         padding-bottom: 14px;
       }
-      .search-trigger { min-width: auto; padding: 0 10px; }
-      .search-trigger .search-text, .search-trigger .search-kbd { display: none; }
     }
     @media (max-width: 820px) {
       .sidebar {
@@ -1912,6 +2014,25 @@
       .brand-sub { display: none; }
     }
     @media (max-width: 520px) {
+      .app-header { padding: 0 10px; gap: 6px; }
+      .header-group { gap: 4px; }
+      .brand { gap: 7px; }
+      .brand.clickable { padding: 2px; margin: 0; }
+      .brand-icon { width: 32px; height: 32px; border-radius: 9px; }
+      .brand-title { font-size: 14px; }
+      .icon-btn { width: 34px; height: 34px; }
+      .chapter-header { padding: 14px; }
+      .chapter-toolbar-modes { width: 100%; }
+      .chapter-toolbar-modes .segmented { width: 100%; }
+      .chapter-toolbar-modes .segmented button {
+        font-size: 11.5px;
+        padding: 6px 6px;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.3;
+      }
+      .chapter-toolbar-actions { width: 100%; gap: 6px; }
+      .chapter-toolbar-actions .btn-sm { padding: 6px 9px; font-size: 12px; }
       .p-action-btn { padding: 4px 7px; font-size: 11.5px; gap: 4px; }
       .p-action-btn .bookmark-label-long { display: none; }
       .dropdown-panel,
@@ -1957,7 +2078,7 @@
       cursor: pointer;
       border-radius: var(--radius-sm);
       padding: 2px 4px;
-      margin: -2px -4px;
+      margin: 0;
       transition: background var(--transition);
     }
     .brand.clickable:hover { background: var(--bg-subtle); }
@@ -2370,7 +2491,16 @@
               </div>
             </div>
             <div class="menu-section">
-              <div class="menu-label">نوع قلم (فونت)</div>
+              <div class="menu-label">
+                <span>نوع قلم (فونت)</span>
+                <span class="font-scope-badge hidden" id="activeBookFontBadge">اختصاصی</span>
+              </div>
+              <div class="font-scope-row hidden" id="fontScopeRow">
+                <div class="segmented" id="fontScopeControl" role="group" aria-label="محدوده اعمال فونت">
+                  <button type="button" data-scope="book" class="active">فقط این کتاب</button>
+                  <button type="button" data-scope="global">همه کتاب‌ها</button>
+                </div>
+              </div>
               <div class="font-control">
                 <span>قلم عربی</span>
                 <select class="font-select" id="arFontSelect" aria-label="انتخاب فونت عربی">
@@ -2393,6 +2523,7 @@
                   <option value="Amiri" style="font-family:'Amiri',serif;">امیری (سنتی)</option>
                 </select>
               </div>
+              <button type="button" class="font-reset-btn hidden" id="btnResetBookFonts">بازگشت به فونت پیش‌فرض این کتاب</button>
             </div>
           </div>
         </div>
@@ -2652,6 +2783,36 @@
           <label for="bookDescInput">توضیح کوتاه (اختیاری):</label>
           <textarea id="bookDescInput" class="form-textarea" rows="3" placeholder="توضیح مختصری درباره این کتاب یا نسخه ترجمه..."></textarea>
         </div>
+        <div class="form-field">
+          <label>قلم پیش‌فرض این کتاب (اختیاری):</label>
+          <div class="book-font-grid">
+            <div class="book-font-field">
+              <label for="bookArFontSelect">قلم عربی</label>
+              <select class="font-select" id="bookArFontSelect">
+                <option value="">پیش‌فرض کتابخانه</option>
+                <option value="Nazanin" style="font-family:'Nazanin','B Nazanin',serif;">نازنین (کلاسیک)</option>
+                <option value="Amiri" style="font-family:'Amiri',serif;">امیری (کلاسیک)</option>
+                <option value="Scheherazade New" style="font-family:'Scheherazade New',serif;">شهرزاد (مصحفی)</option>
+                <option value="Noto Naskh Arabic" style="font-family:'Noto Naskh Arabic',serif;">نوتو نسخ</option>
+                <option value="Lateef" style="font-family:'Lateef',serif;">لطیف (نرم و خوانا)</option>
+                <option value="Harmattan" style="font-family:'Harmattan',sans-serif;">حرمتان (ساده)</option>
+              </select>
+            </div>
+            <div class="book-font-field">
+              <label for="bookFaFontSelect">قلم فارسی</label>
+              <select class="font-select" id="bookFaFontSelect">
+                <option value="">پیش‌فرض کتابخانه</option>
+                <option value="Vazirmatn" style="font-family:'Vazirmatn',sans-serif;">وزیرمتن (مدرن)</option>
+                <option value="Nazanin" style="font-family:'Nazanin','B Nazanin',serif;">نازنین (کلاسیک)</option>
+                <option value="Markazi Text" style="font-family:'Markazi Text',serif;">مرکزی (کتابی)</option>
+                <option value="Noto Naskh Arabic" style="font-family:'Noto Naskh Arabic',serif;">نوتو نسخ (ادبی)</option>
+                <option value="Readex Pro" style="font-family:'Readex Pro',sans-serif;">ریدکس (هندسی)</option>
+                <option value="Amiri" style="font-family:'Amiri',serif;">امیری (سنتی)</option>
+              </select>
+            </div>
+          </div>
+          <div class="book-font-hint">اگر خالی بماند، با فونت پیش‌فرض کتابخانه نمایش داده می‌شود. هنگام مطالعه هم می‌توانید از منوی تنظیمات فقط برای همین کتاب تغییر دهید.</div>
+        </div>
         <div class="form-field" style="margin-bottom:0">
           <label>رنگ جلد در کتابخانه:</label>
           <div class="color-palette-row" id="bookColorPalette"></div>
@@ -2668,7 +2829,7 @@
   <div class="modal-overlay hidden" id="addAIModal">
     <div class="modal">
       <div class="modal-header">
-        <h2 class="modal-title">افزودن متن یا کتاب جدید (AI / JSON)</h2>
+        <h2 class="modal-title">افزودن بخش جدید یا ادامه بخش (AI / JSON)</h2>
         <button class="icon-btn" data-close="addAIModal" aria-label="بستن">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
@@ -2701,12 +2862,23 @@
         <div id="aiTabImport" class="hidden">
           <div class="import-target-box">
             <div class="import-target-row">
-              <label for="importTargetBookSelect" style="font-size:12.5px;font-weight:700;color:var(--text-secondary);">مقصد افزودن بخش‌ها:</label>
+              <label for="importTargetBookSelect" style="font-size:12.5px;font-weight:700;color:var(--text-secondary);">انتخاب کتاب:</label>
               <select id="importTargetBookSelect" class="form-select"></select>
               <div class="new-book-inline hidden" id="importNewBookFields">
                 <input type="text" id="importNewBookTitle" class="form-input" placeholder="عنوان کتاب جدید (الزامی)" />
                 <input type="text" id="importNewBookAuthor" class="form-input" placeholder="نویسنده / مترجم (اختیاری)" />
               </div>
+            </div>
+            <div class="import-target-row" style="margin-top:10px;">
+              <label for="importModeSelect" style="font-size:12.5px;font-weight:700;color:var(--text-secondary);">نحوه افزودن بندها:</label>
+              <select id="importModeSelect" class="form-select">
+                <option value="new">ساخت بخش (فصل) جدید</option>
+                <option value="append">الحاق بندهای جدید به انتهای یک بخش موجود (ادامه بخش)</option>
+              </select>
+            </div>
+            <div class="import-target-row hidden" id="importChapterRow" style="margin-top:10px;">
+              <label for="importTargetChapterSelect" style="font-size:12.5px;font-weight:700;color:var(--text-secondary);">انتخاب بخش هدف برای ادامه:</label>
+              <select id="importTargetChapterSelect" class="form-select"></select>
             </div>
           </div>
 
@@ -3210,7 +3382,8 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         faFont: "Vazirmatn",
         pageSize: 10,
         sidebarOpen: window.innerWidth > 820,
-        lastHighlightColor: "yellow"
+        lastHighlightColor: "yellow",
+        bookFonts: {}
       };
 
       /* =====================================================================
@@ -3247,6 +3420,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         selectedBookColor: "emerald",
         editingChapterId: null,
         editingPNoteKey: null,
+        fontScope: "book",
         isAdmin: false,
         confirmCallback: null
       };
@@ -3436,12 +3610,50 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         };
       }
 
+      function normalizeBookFontsMap(raw) {
+        const out = {};
+        if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+        for (const [bookId, entry] of Object.entries(raw)) {
+          if (!bookId || !entry || typeof entry !== "object" || Array.isArray(entry)) continue;
+          const clean = {};
+          if (typeof entry.arFont === "string" && AR_FONTS[entry.arFont]) clean.arFont = entry.arFont;
+          if (typeof entry.faFont === "string" && FA_FONTS[entry.faFont]) clean.faFont = entry.faFont;
+          if (clean.arFont || clean.faFont) out[bookId] = clean;
+        }
+        return out;
+      }
+
+      function getEffectiveFontsForBook(bookId = null) {
+        const globalAr = AR_FONTS[state.prefs.arFont] ? state.prefs.arFont : "Nazanin";
+        const globalFa = FA_FONTS[state.prefs.faFont] ? state.prefs.faFont : "Vazirmatn";
+        const book = bookId ? getBookById(bookId) : null;
+        const override = (bookId && state.prefs.bookFonts && state.prefs.bookFonts[bookId]) ? state.prefs.bookFonts[bookId] : null;
+        const bookAr = (book && typeof book.arFont === "string" && AR_FONTS[book.arFont]) ? book.arFont : null;
+        const bookFa = (book && typeof book.faFont === "string" && FA_FONTS[book.faFont]) ? book.faFont : null;
+        const ovAr = (override && typeof override.arFont === "string" && AR_FONTS[override.arFont]) ? override.arFont : null;
+        const ovFa = (override && typeof override.faFont === "string" && FA_FONTS[override.faFont]) ? override.faFont : null;
+        const hasPersonalOverride = !!(ovAr || ovFa);
+        const hasBookDefault = !!(bookAr || bookFa);
+        return {
+          arFont: ovAr || bookAr || globalAr,
+          faFont: ovFa || bookFa || globalFa,
+          globalAr,
+          globalFa,
+          hasPersonalOverride,
+          hasBookDefault,
+          hasCustomFont: hasPersonalOverride || hasBookDefault
+        };
+      }
+
       function loadPrefs() {
         try {
           const raw = localStorage.getItem(PREFS_KEY) || localStorage.getItem(LEGACY_PREFS_KEY);
-          return raw ? { ...DEFAULT_PREFS, ...JSON.parse(raw) } : { ...DEFAULT_PREFS };
+          const parsed = raw ? JSON.parse(raw) : {};
+          const merged = { ...DEFAULT_PREFS, ...(parsed && typeof parsed === "object" ? parsed : {}) };
+          merged.bookFonts = normalizeBookFontsMap(merged.bookFonts);
+          return merged;
         } catch {
-          return { ...DEFAULT_PREFS };
+          return { ...DEFAULT_PREFS, bookFonts: {} };
         }
       }
 
@@ -3885,15 +4097,45 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         document.documentElement.style.setProperty("--ar-size", `${state.prefs.arSize}px`);
         document.documentElement.style.setProperty("--fa-size", `${state.prefs.faSize}px`);
 
-        const arFontKey = AR_FONTS[state.prefs.arFont] ? state.prefs.arFont : "Nazanin";
-        const faFontKey = FA_FONTS[state.prefs.faFont] ? state.prefs.faFont : "Vazirmatn";
-        document.documentElement.style.setProperty("--font-ar", AR_FONTS[arFontKey]);
-        document.documentElement.style.setProperty("--font-fa", FA_FONTS[faFontKey]);
+        const inReaderWithBook = state.viewMode === "reader" && !!state.currentBookId && !!getBookById(state.currentBookId);
+        const effectiveFonts = getEffectiveFontsForBook(inReaderWithBook ? state.currentBookId : null);
+        document.documentElement.style.setProperty("--font-ar", AR_FONTS[effectiveFonts.arFont]);
+        document.documentElement.style.setProperty("--font-fa", FA_FONTS[effectiveFonts.faFont]);
 
         $("arSizeVal").textContent = toFaDigits(state.prefs.arSize);
         $("faSizeVal").textContent = toFaDigits(state.prefs.faSize);
-        if ($("arFontSelect")) $("arFontSelect").value = arFontKey;
-        if ($("faFontSelect")) $("faFontSelect").value = faFontKey;
+
+        const activeFontScope = inReaderWithBook && state.fontScope === "book" ? "book" : "global";
+        const displayArFont = activeFontScope === "book" ? effectiveFonts.arFont : effectiveFonts.globalAr;
+        const displayFaFont = activeFontScope === "book" ? effectiveFonts.faFont : effectiveFonts.globalFa;
+        if ($("arFontSelect")) $("arFontSelect").value = displayArFont;
+        if ($("faFontSelect")) $("faFontSelect").value = displayFaFont;
+
+        if ($("fontScopeRow")) $("fontScopeRow").classList.toggle("hidden", !inReaderWithBook);
+        document.querySelectorAll("#fontScopeControl button").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.scope === activeFontScope);
+        });
+        const badgeEl = $("activeBookFontBadge");
+        if (badgeEl) {
+          if (inReaderWithBook && effectiveFonts.hasPersonalOverride) {
+            badgeEl.textContent = "اختصاصی این کتاب";
+            badgeEl.classList.remove("hidden");
+          } else if (inReaderWithBook && effectiveFonts.hasBookDefault) {
+            badgeEl.textContent = "قلم خود کتاب";
+            badgeEl.classList.remove("hidden");
+          } else {
+            badgeEl.classList.add("hidden");
+          }
+        }
+        const resetBtn = $("btnResetBookFonts");
+        if (resetBtn) {
+          resetBtn.classList.toggle("hidden", !(inReaderWithBook && effectiveFonts.hasPersonalOverride));
+          if (inReaderWithBook && effectiveFonts.hasPersonalOverride) {
+            resetBtn.textContent = effectiveFonts.hasBookDefault
+              ? "بازگشت به قلم پیش‌فرض این کتاب"
+              : "بازگشت به قلم پیش‌فرض همه کتاب‌ها";
+          }
+        }
 
         const effectiveLayout = state.prefs.layoutMode === "stacked" ? "stacked" : "side-by-side";
         const effectiveLang = (state.prefs.langMode === "fa" || state.prefs.langMode === "ar") ? state.prefs.langMode : "both";
@@ -4009,6 +4251,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
 
       function renderCurrentView() {
         syncViewChrome();
+        applyPrefsUI();
         renderSidebar();
         if (state.viewMode === "bookshelf") {
           renderBookshelf();
@@ -4608,6 +4851,12 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         $("bookAuthorInput").value = book ? (book.author || "") : "";
         $("bookCategoryInput").value = book ? (book.category || "") : "";
         $("bookDescInput").value = book ? (book.description || "") : "";
+        if ($("bookArFontSelect")) {
+          $("bookArFontSelect").value = (book && typeof book.arFont === "string" && AR_FONTS[book.arFont]) ? book.arFont : "";
+        }
+        if ($("bookFaFontSelect")) {
+          $("bookFaFontSelect").value = (book && typeof book.faFont === "string" && FA_FONTS[book.faFont]) ? book.faFont : "";
+        }
         state.selectedBookColor = book ? (book.coverColor || "emerald") : BOOK_COLORS[state.books.length % BOOK_COLORS.length].id;
         renderBookColorPalette();
         openModal("bookFormModal");
@@ -4626,17 +4875,30 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         const category = $("bookCategoryInput").value.trim();
         const description = $("bookDescInput").value.trim();
         const coverColor = state.selectedBookColor || "emerald";
+        const rawArFont = $("bookArFontSelect") ? $("bookArFontSelect").value : "";
+        const rawFaFont = $("bookFaFontSelect") ? $("bookFaFontSelect").value : "";
+        const arFont = rawArFont && AR_FONTS[rawArFont] ? rawArFont : "";
+        const faFont = rawFaFont && FA_FONTS[rawFaFont] ? rawFaFont : "";
 
         if (state.editingBookId) {
           const book = getBookById(state.editingBookId);
           if (!book) return;
+          const prevAr = (typeof book.arFont === "string" && AR_FONTS[book.arFont]) ? book.arFont : "";
+          const prevFa = (typeof book.faFont === "string" && FA_FONTS[book.faFont]) ? book.faFont : "";
           book.title = title;
           book.author = author;
           book.category = category;
           book.description = description;
           book.coverColor = coverColor;
+          if (arFont) book.arFont = arFont; else delete book.arFont;
+          if (faFont) book.faFont = faFont; else delete book.faFont;
           book.updatedAt = now;
           await dbPut("books", book);
+          // Clear any stale personal override only if the book's default font was explicitly changed here.
+          if ((prevAr !== arFont || prevFa !== faFont) && state.prefs.bookFonts && state.prefs.bookFonts[book.id]) {
+            delete state.prefs.bookFonts[book.id];
+            savePrefs();
+          }
           closeModal("bookFormModal");
           renderCurrentView();
           showToast("مشخصات کتاب به‌روزرسانی شد.", "success");
@@ -4655,6 +4917,8 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
             createdAt: now,
             updatedAt: now
           };
+          if (arFont) newBook.arFont = arFont;
+          if (faFont) newBook.faFont = faFont;
           await dbPut("books", newBook);
           state.books.push(newBook);
           closeModal("bookFormModal");
@@ -4712,6 +4976,10 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
             if (state.readingProgress.bookId === bookId || removedChIds.has(state.readingProgress.chapterId)) {
               state.readingProgress = { bookId: null, chapterId: null, page: 1, scrollTop: 0 };
               if (state.db) await dbPut("meta", { key: "readingProgress", value: state.readingProgress });
+            }
+            if (state.prefs.bookFonts && state.prefs.bookFonts[bookId]) {
+              delete state.prefs.bookFonts[bookId];
+              savePrefs();
             }
             state.books.forEach((b, i) => { b.order = i; });
             await dbPutMany("books", state.books);
@@ -5100,7 +5368,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
                 <button data-lang-mode="both" class="${effectiveLang === "both" ? "active" : ""}">هم فارسی و هم عربی</button>
               </div>
             </div>
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div class="chapter-toolbar-actions">
               <button class="btn btn-secondary btn-sm" id="btnOpenShareCard">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px;"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
                 <span>اشتراک‌گذاری</span>
@@ -6345,7 +6613,43 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       /* =====================================================================
          AI PROMPT & JSON IMPORTER
       ===================================================================== */
-      function openAddAIModal(tab = "prompt", targetBookId = null) {
+      function updateChapterSelectForBook(bookId, selectedChapterId = null) {
+        const chSel = $("importTargetChapterSelect");
+        if (!chSel) return;
+        const bookChs = bookId && bookId !== "__new__" ? getChaptersForBook(bookId) : [];
+        chSel.innerHTML = bookChs.length
+          ? bookChs.map(c => `<option value="${escapeHtml(c.id)}"${c.id === selectedChapterId ? " selected" : ""}>${escapeHtml(c.title)} (${toFaDigits(c.paragraphs ? c.paragraphs.length : 0)} بند)</option>`).join("")
+          : `<option value="">(این کتاب هنوز بخشی ندارد)</option>`;
+        if (bookChs.length && selectedChapterId && bookChs.some(c => c.id === selectedChapterId)) {
+          chSel.value = selectedChapterId;
+        }
+      }
+
+      function syncImportModeUI() {
+        const bookSel = $("importTargetBookSelect");
+        const modeSel = $("importModeSelect");
+        const chapterRow = $("importChapterRow");
+        const btnImport = $("btnConfirmImportJson");
+        const selectedBookId = bookSel ? bookSel.value : "__new__";
+        const hasChapters = selectedBookId !== "__new__" && getChaptersForBook(selectedBookId).length > 0;
+
+        if (modeSel) {
+          const appendOpt = modeSel.querySelector('option[value="append"]');
+          if (appendOpt) appendOpt.disabled = !hasChapters;
+          if (!hasChapters && modeSel.value === "append") {
+            modeSel.value = "new";
+          }
+        }
+        const isAppend = !!(modeSel && modeSel.value === "append" && hasChapters);
+        if (chapterRow) {
+          chapterRow.classList.toggle("hidden", !isAppend);
+        }
+        if (btnImport) {
+          btnImport.textContent = isAppend ? "افزودن به انتهای بخش" : "افزودن به کتابخانه";
+        }
+      }
+
+      function openAddAIModal(tab = "prompt", targetBookId = null, targetChapterId = null, importMode = "new") {
         const editableBooks = state.books.filter(canEditBook);
         const requestedBook = targetBookId && targetBookId !== "__new__" ? getBookById(targetBookId) : null;
         const chosenBook = (requestedBook && canEditBook(requestedBook))
@@ -6371,6 +6675,14 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         }
         if ($("importNewBookTitle")) $("importNewBookTitle").value = "";
         if ($("importNewBookAuthor")) $("importNewBookAuthor").value = "";
+
+        const targetBookIdForChapters = sel && sel.value !== "__new__" ? sel.value : null;
+        const defaultChapterId = targetChapterId || (chosenBook && state.currentBookId === chosenBook.id ? state.currentChapterId : null);
+        updateChapterSelectForBook(targetBookIdForChapters, defaultChapterId);
+
+        const modeSel = $("importModeSelect");
+        if (modeSel) modeSel.value = importMode;
+        syncImportModeUI();
 
         switchAIModalTab(tab);
         openModal("addAIModal");
@@ -6636,13 +6948,17 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         const bookHintHtml = result.book && result.book.title
           ? `<div style="margin-bottom:4px;">کتاب پیشنهادی در فایل: <strong>${escapeHtml(result.book.title)}</strong>${result.book.author ? ` (${escapeHtml(result.book.author)})` : ""}</div>`
           : "";
+        const modeSel = $("importModeSelect");
+        const isAppend = !!(modeSel && modeSel.value === "append");
+        const targetCh = isAppend && $("importTargetChapterSelect") ? getChapterById($("importTargetChapterSelect").value) : null;
+        const summaryHtml = isAppend && targetCh
+          ? `<strong>اعتبارسنجی موفق!</strong> ${toFaDigits(result.totalParagraphs)} بند جدید به انتهای بخش <strong>«${escapeHtml(targetCh.title)}»</strong> (فعلاً ${toFaDigits((targetCh.paragraphs || []).length)} بند) اضافه خواهد شد:`
+          : `<strong>اعتبارسنجی موفق!</strong> ${toFaDigits(result.sections.length)} بخش و ${toFaDigits(result.totalParagraphs)} بند آماده افزودن است:`;
         fb.innerHTML = `
           <div class="alert alert-success">
             ${warnHtml}
-            ${bookHintHtml}
-            <strong>اعتبارسنجی موفق!</strong>
-            ${toFaDigits(result.sections.length)} بخش و
-            ${toFaDigits(result.totalParagraphs)} بند آماده افزودن است:
+            ${isAppend ? "" : bookHintHtml}
+            ${summaryHtml}
             <ul class="preview-list">
               ${result.sections.map(s => `<li><strong>${escapeHtml(s.title)}</strong> (${escapeHtml(s.category)} — ${toFaDigits(s.paragraphs.length)} بند)</li>`).join("")}
             </ul>
@@ -6656,6 +6972,67 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           if (!state.pendingImportSections) return;
         }
         const now = new Date().toISOString();
+        const mode = $("importModeSelect") ? $("importModeSelect").value : "new";
+
+        if (mode === "append") {
+          const chSel = $("importTargetChapterSelect");
+          const targetChId = chSel ? chSel.value : null;
+          const targetCh = targetChId ? getChapterById(targetChId) : null;
+          if (!targetCh) {
+            showToast("لطفاً بخش موجود برای الحاق ادامه را انتخاب کنید.", "error");
+            return;
+          }
+          const incomingParagraphs = [];
+          state.pendingImportSections.sections.forEach(sec => {
+            if (sec.paragraphs) incomingParagraphs.push(...sec.paragraphs);
+          });
+          if (!incomingParagraphs.length) {
+            showToast("هیچ بندی در فایل واردشده یافت نشد.", "error");
+            return;
+          }
+          if (!Array.isArray(targetCh.paragraphs)) targetCh.paragraphs = [];
+          const prevParaCount = targetCh.paragraphs.length;
+          const existingIds = new Set(targetCh.paragraphs.map(p => p.id));
+          incomingParagraphs.forEach((p, idx) => {
+            let pid = p.id;
+            if (!pid || existingIds.has(pid)) {
+              pid = `cont_${Date.now()}_${idx + 1}`;
+            }
+            while (existingIds.has(pid)) {
+              pid = `${pid}_x`;
+            }
+            existingIds.add(pid);
+            targetCh.paragraphs.push({
+              id: pid,
+              ...(p.heading ? { heading: p.heading } : {}),
+              ar: p.ar || "",
+              fa: p.fa || ""
+            });
+          });
+          targetCh.updatedAt = now;
+          await dbPut("chapters", targetCh);
+          if (state.pendingImportSections.glossaryPairs && state.pendingImportSections.glossaryPairs.length) {
+            await upsertDictionaryEntries(state.pendingImportSections.glossaryPairs, "imported", false);
+          }
+          state.pendingImportSections = null;
+          $("jsonPasteInput").value = "";
+          $("jsonValidationFeedback").innerHTML = "";
+          $("btnConfirmImportJson").disabled = true;
+          closeModal("addAIModal");
+
+          state.currentBookId = targetCh.bookId;
+          state.currentChapterId = targetCh.id;
+          state.viewMode = "reader";
+          await selectChapter(targetCh.id, true);
+          const pageSize = Number(state.prefs.pageSize) || 0;
+          if (pageSize > 0) {
+            state.currentPage = Math.floor(prevParaCount / pageSize) + 1;
+            renderReader();
+          }
+          showToast(`${toFaDigits(incomingParagraphs.length)} بند جدید با موفقیت به انتهای بخش «${targetCh.title}» اضافه شد.`, "success");
+          return;
+        }
+
         const sel = $("importTargetBookSelect");
         let targetBookId = sel ? sel.value : "__new__";
         const metaBook = state.pendingImportSections.book;
@@ -6755,19 +7132,24 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         const now = new Date().toISOString();
         const catalogBooks = state.books
           .filter(b => !b.isSample)
-          .map((b, idx) => ({
-            id: b.id,
-            title: b.title || "بدون عنوان",
-            author: b.author || "",
-            category: b.category || "",
-            description: b.description || "",
-            coverColor: b.coverColor || "emerald",
-            isPublic: true,
-            isSample: false,
-            order: typeof b.order === "number" ? b.order : idx,
-            createdAt: b.createdAt || now,
-            updatedAt: b.updatedAt || now
-          }));
+          .map((b, idx) => {
+            const entry = {
+              id: b.id,
+              title: b.title || "بدون عنوان",
+              author: b.author || "",
+              category: b.category || "",
+              description: b.description || "",
+              coverColor: b.coverColor || "emerald",
+              isPublic: true,
+              isSample: false,
+              order: typeof b.order === "number" ? b.order : idx,
+              createdAt: b.createdAt || now,
+              updatedAt: b.updatedAt || now
+            };
+            if (typeof b.arFont === "string" && AR_FONTS[b.arFont]) entry.arFont = b.arFont;
+            if (typeof b.faFont === "string" && FA_FONTS[b.faFont]) entry.faFont = b.faFont;
+            return entry;
+          });
         const includedBookIds = new Set(catalogBooks.map(b => b.id));
         const catalogChapters = state.chapters
           .filter(c => includedBookIds.has(c.bookId))
@@ -6900,6 +7282,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           await dbPutMany("dictionary", d.dictionary);
           if (d.prefs) {
             state.prefs = { ...DEFAULT_PREFS, ...d.prefs };
+            state.prefs.bookFonts = normalizeBookFontsMap(state.prefs.bookFonts);
             savePrefs();
           }
           if (d.readingProgress) {
@@ -7434,14 +7817,49 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           state.prefs.faSize = Math.max(12, state.prefs.faSize - 1);
           savePrefs(); applyPrefsUI();
         });
+        if ($("fontScopeControl")) {
+          $("fontScopeControl").addEventListener("click", (e) => {
+            const btn = e.target.closest("button");
+            if (!btn) return;
+            state.fontScope = btn.dataset.scope === "global" ? "global" : "book";
+            applyPrefsUI();
+          });
+        }
         $("arFontSelect").addEventListener("change", (e) => {
-          state.prefs.arFont = e.target.value;
+          const val = e.target.value;
+          if (!AR_FONTS[val]) return;
+          const inReaderWithBook = state.viewMode === "reader" && !!state.currentBookId && !!getBookById(state.currentBookId);
+          if (inReaderWithBook && state.fontScope === "book") {
+            if (!state.prefs.bookFonts || typeof state.prefs.bookFonts !== "object") state.prefs.bookFonts = {};
+            const prev = state.prefs.bookFonts[state.currentBookId] || {};
+            state.prefs.bookFonts[state.currentBookId] = { ...prev, arFont: val };
+          } else {
+            state.prefs.arFont = val;
+          }
           savePrefs(); applyPrefsUI();
         });
         $("faFontSelect").addEventListener("change", (e) => {
-          state.prefs.faFont = e.target.value;
+          const val = e.target.value;
+          if (!FA_FONTS[val]) return;
+          const inReaderWithBook = state.viewMode === "reader" && !!state.currentBookId && !!getBookById(state.currentBookId);
+          if (inReaderWithBook && state.fontScope === "book") {
+            if (!state.prefs.bookFonts || typeof state.prefs.bookFonts !== "object") state.prefs.bookFonts = {};
+            const prev = state.prefs.bookFonts[state.currentBookId] || {};
+            state.prefs.bookFonts[state.currentBookId] = { ...prev, faFont: val };
+          } else {
+            state.prefs.faFont = val;
+          }
           savePrefs(); applyPrefsUI();
         });
+        if ($("btnResetBookFonts")) {
+          $("btnResetBookFonts").addEventListener("click", () => {
+            if (!state.currentBookId || !state.prefs.bookFonts || !state.prefs.bookFonts[state.currentBookId]) return;
+            delete state.prefs.bookFonts[state.currentBookId];
+            savePrefs();
+            applyPrefsUI();
+            showToast("قلم این کتاب به حالت پیش‌فرض بازگشت.", "success");
+          });
+        }
 
         // Backup, Dictionary Manager & Export Actions
         $("btnOpenDictManager").addEventListener("click", () => { closeAllDropdowns(); openDictManagerModal(); });
@@ -7481,7 +7899,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           if (state.viewMode === "bookshelf") {
             openBookFormModal(null);
           } else {
-            openAddAIModal("prompt", state.currentBookId || "__new__");
+            openAddAIModal("prompt", state.currentBookId || "__new__", state.currentChapterId || null, "new");
           }
         });
         $("aiModalTabs").addEventListener("click", (e) => {
@@ -7495,9 +7913,28 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         }
         if ($("importTargetBookSelect")) {
           $("importTargetBookSelect").addEventListener("change", (e) => {
+            const val = e.target.value;
             if ($("importNewBookFields")) {
-              $("importNewBookFields").classList.toggle("hidden", e.target.value !== "__new__");
+              $("importNewBookFields").classList.toggle("hidden", val !== "__new__");
             }
+            updateChapterSelectForBook(val === "__new__" ? null : val, val === state.currentBookId ? state.currentChapterId : null);
+            syncImportModeUI();
+            if ($("jsonPasteInput").value.trim().length > 10) validateAndPreviewJson();
+          });
+        }
+        if ($("importModeSelect")) {
+          $("importModeSelect").addEventListener("change", () => {
+            if ($("importTargetBookSelect")) {
+              const bVal = $("importTargetBookSelect").value;
+              updateChapterSelectForBook(bVal === "__new__" ? null : bVal, $("importTargetChapterSelect")?.value || (bVal === state.currentBookId ? state.currentChapterId : null));
+            }
+            syncImportModeUI();
+            if ($("jsonPasteInput").value.trim().length > 10) validateAndPreviewJson();
+          });
+        }
+        if ($("importTargetChapterSelect")) {
+          $("importTargetChapterSelect").addEventListener("change", () => {
+            if ($("jsonPasteInput").value.trim().length > 10) validateAndPreviewJson();
           });
         }
         $("btnCopyPrompt").addEventListener("click", () => {
@@ -7937,7 +8374,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
     function normalizeCatalogBook(b, idx) {
       if (!b || typeof b !== "object" || typeof b.id !== "string" || !b.id.trim()) return null;
       const now = new Date().toISOString();
-      return {
+      const normalized = {
         id: b.id.trim(),
         title: String(b.title || "بدون عنوان").slice(0, 300),
         author: String(b.author || "").slice(0, 300),
@@ -7950,6 +8387,9 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         createdAt: typeof b.createdAt === "string" ? b.createdAt : now,
         updatedAt: typeof b.updatedAt === "string" ? b.updatedAt : now
       };
+      if (typeof b.arFont === "string" && b.arFont.trim()) normalized.arFont = b.arFont.trim().slice(0, 60);
+      if (typeof b.faFont === "string" && b.faFont.trim()) normalized.faFont = b.faFont.trim().slice(0, 60);
+      return normalized;
     }
 
     function normalizeCatalogChapter(c, idx, validBookIds) {
@@ -8005,7 +8445,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       const existingBookMap = new Map(st.books.map(b => [b.id, b]));
       const existingChMap = new Map(st.chapters.map(c => [c.id, c]));
 
-      const bookFields = ["title", "author", "category", "description", "coverColor", "isPublic", "order", "updatedAt"];
+      const bookFields = ["title", "author", "category", "description", "coverColor", "arFont", "faFont", "isPublic", "order", "updatedAt"];
       const chFields = ["bookId", "title", "category", "sourceNote", "isPublic", "order", "updatedAt", "paragraphs"];
 
       const booksToPut = books.filter(b => !sameRecord(existingBookMap.get(b.id), b, bookFields));
