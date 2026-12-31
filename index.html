@@ -829,6 +829,39 @@
       background: var(--accent-soft);
       color: var(--accent);
     }
+    .badge-read {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(27, 94, 74, 0.32);
+    }
+    .badge-read svg,
+    .badge-read-toggle svg {
+      width: 11px;
+      height: 11px;
+      flex-shrink: 0;
+    }
+    .badge-read-toggle {
+      cursor: pointer;
+      border: 1px dashed var(--border-strong);
+      background: transparent;
+      color: var(--text-secondary);
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
+    .badge-read-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .badge-read-toggle.is-read {
+      border-style: solid;
+      border-color: rgba(27, 94, 74, 0.36);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .mini-btn.is-active-read {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
     .badge-bookmark {
       background: var(--gold-soft);
       color: var(--gold);
@@ -1117,7 +1150,49 @@
     .pagination-controls {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
+    }
+    .pagination-jump-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pagination-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .pagination-jump-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border-strong);
+      flex-shrink: 0;
+      opacity: 0.7;
+    }
+    .pagination-jump-input {
+      width: 58px;
+      padding: 4px 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-size: 12px;
+      text-align: center;
+      font-family: inherit;
+    }
+    .pagination-jump-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--bg-surface);
+    }
+    .pagination-jump-btn {
+      padding: 4px 9px;
+      font-size: 11.5px;
     }
 
     /* BILINGUAL PARAGRAPH SUBHEADING */
@@ -2977,7 +3052,7 @@
   <div class="modal-overlay hidden" id="shareCardModal">
     <div class="modal" style="max-width:760px;">
       <div class="modal-header">
-        <h2 class="modal-title">ساخت کارت اشتراک‌گذاری زیبا</h2>
+        <h2 class="modal-title">ساخت کارت اشتراک‌گذاری</h2>
         <button class="icon-btn" data-close="shareCardModal" aria-label="بستن">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
@@ -2990,6 +3065,14 @@
             <button class="btn btn-secondary btn-sm" id="btnShareDeselectAll">لغو انتخاب همه</button>
           </div>
           <div class="share-paragraph-list" id="shareParagraphCheckboxes"></div>
+        </div>
+        <div class="form-field">
+          <label>زبان متن کارت:</label>
+          <div class="segmented" id="shareLangControl">
+            <button type="button" data-lang="fa">فقط فارسی</button>
+            <button type="button" data-lang="ar">فقط عربی</button>
+            <button type="button" data-lang="both" class="active">عربی و فارسی</button>
+          </div>
         </div>
         <div class="form-field">
           <label>انتخاب پوسته کارت:</label>
@@ -3012,7 +3095,7 @@
               <div class="share-card-body" id="shareCardBodyContent"></div>
               <div class="share-card-footer">
                 <span id="shareCardFooterBook">کتابخانه دوزبانه</span>
-                <span>عربی • فارسی</span>
+                <span id="shareCardFooterLang">عربی • فارسی</span>
               </div>
             </div>
           </div>
@@ -3456,7 +3539,9 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         pageSize: 10,
         sidebarOpen: window.innerWidth > 820,
         lastHighlightColor: "yellow",
-        bookFonts: {}
+        bookFonts: {},
+        readBooks: {},
+        readChapters: {}
       };
 
       /* =====================================================================
@@ -3494,6 +3579,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         editingChapterId: null,
         editingPNoteKey: null,
         fontScope: "book",
+        shareLangMode: "both",
         isAdmin: false,
         confirmCallback: null
       };
@@ -3529,6 +3615,16 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       function toFaDigits(value) {
         const fa = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
         return String(value).replace(/\d/g, d => fa[d]);
+      }
+
+      function parseLocalizedPositiveInt(raw) {
+        const normalized = String(raw || "")
+          .replace(/[۰-۹]/g, d => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))
+          .replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
+          .trim();
+        if (!/^\d+$/.test(normalized)) return null;
+        const num = Number(normalized);
+        return Number.isSafeInteger(num) && num >= 1 ? num : null;
       }
 
       function escapeHtml(str) {
@@ -3718,15 +3814,70 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         };
       }
 
+      const READ_CHECK_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+      function normalizeIdFlagMap(raw) {
+        const out = {};
+        if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+        for (const [id, val] of Object.entries(raw)) {
+          if (id && val === true) out[id] = true;
+        }
+        return out;
+      }
+
+      function isBookRead(bookId) {
+        return !!(bookId && state.prefs.readBooks && state.prefs.readBooks[bookId] === true);
+      }
+
+      function isChapterRead(chapterId) {
+        return !!(chapterId && state.prefs.readChapters && state.prefs.readChapters[chapterId] === true);
+      }
+
+      function toggleBookRead(bookId) {
+        const book = getBookById(bookId);
+        if (!book) return;
+        if (!state.prefs.readBooks || typeof state.prefs.readBooks !== "object") state.prefs.readBooks = {};
+        if (state.prefs.readBooks[bookId]) {
+          delete state.prefs.readBooks[bookId];
+          savePrefs();
+          renderCurrentView();
+          showToast(`تگ خوانده‌شده از کتاب «${book.title}» برداشته شد.`, "info");
+        } else {
+          state.prefs.readBooks[bookId] = true;
+          savePrefs();
+          renderCurrentView();
+          showToast(`کتاب «${book.title}» به‌عنوان خوانده‌شده ثبت شد.`, "success");
+        }
+      }
+
+      function toggleChapterRead(chapterId) {
+        const ch = getChapterById(chapterId);
+        if (!ch) return;
+        if (!state.prefs.readChapters || typeof state.prefs.readChapters !== "object") state.prefs.readChapters = {};
+        if (state.prefs.readChapters[chapterId]) {
+          delete state.prefs.readChapters[chapterId];
+          savePrefs();
+          renderCurrentView();
+          showToast(`تگ خوانده‌شده از بخش «${ch.title}» برداشته شد.`, "info");
+        } else {
+          state.prefs.readChapters[chapterId] = true;
+          savePrefs();
+          renderCurrentView();
+          showToast(`بخش «${ch.title}» به‌عنوان خوانده‌شده ثبت شد.`, "success");
+        }
+      }
+
       function loadPrefs() {
         try {
           const raw = localStorage.getItem(PREFS_KEY) || localStorage.getItem(LEGACY_PREFS_KEY);
           const parsed = raw ? JSON.parse(raw) : {};
           const merged = { ...DEFAULT_PREFS, ...(parsed && typeof parsed === "object" ? parsed : {}) };
           merged.bookFonts = normalizeBookFontsMap(merged.bookFonts);
+          merged.readBooks = normalizeIdFlagMap(merged.readBooks);
+          merged.readChapters = normalizeIdFlagMap(merged.readChapters);
           return merged;
         } catch {
-          return { ...DEFAULT_PREFS, bookFonts: {} };
+          return { ...DEFAULT_PREFS, bookFonts: {}, readBooks: {}, readChapters: {} };
         }
       }
 
@@ -4818,6 +4969,8 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
               + state.paragraphNotes.filter(n => chIdSet.has(n.chapterId)).length;
             const bmCount = state.bookmarks.filter(bm => chIdSet.has(bm.chapterId)).length;
             const isReading = state.readingProgress.chapterId && chIdSet.has(state.readingProgress.chapterId);
+            const isBkRead = isBookRead(book.id);
+            const readChCount = chs.filter(c => isChapterRead(c.id)).length;
             const colorMeta = getBookColorMeta(book.coverColor);
 
             const card = document.createElement("article");
@@ -4833,6 +4986,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
                     ${book.isPublic ? `<span class="badge badge-public">عمومی</span>` : ""}
                     ${book.category && !(book.isPublic && book.category.trim() === "عمومی") ? `<span class="badge">${escapeHtml(book.category)}</span>` : ""}
                     ${book.isSample ? `<span class="badge badge-sample">نمونه</span>` : ""}
+                    ${isBkRead ? `<span class="badge badge-read">${READ_CHECK_SVG}<span>خوانده‌شده</span></span>` : ""}
                     ${isReading ? `<span class="badge badge-reading">در حال مطالعه</span>` : ""}
                   </div>
                 </div>
@@ -4842,6 +4996,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
                 <div class="book-card-meta">
                   <span>${toFaDigits(chs.length)} بخش</span>
                   <span>• ${toFaDigits(paraCount)} بند</span>
+                  ${readChCount > 0 ? `<span>• ${toFaDigits(readChCount)} خوانده‌شده</span>` : ""}
                   ${hlCount > 0 ? `<span>• ${toFaDigits(hlCount)} یادداشت</span>` : ""}
                   ${bmCount > 0 ? `<span>• ${toFaDigits(bmCount)} نشانک</span>` : ""}
                 </div>
@@ -4854,6 +5009,9 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
                     </button>
                     <button class="mini-btn" data-act="down" title="انتقال به بعد" ${globalIdx >= state.books.length - 1 ? "disabled" : ""}>
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                    </button>
+                    <button class="mini-btn${isBkRead ? " is-active-read" : ""}" data-act="toggle-read" title="${isBkRead ? "برداشتن تگ خوانده‌شده" : "ثبت به‌عنوان خوانده‌شده"}" aria-label="${isBkRead ? "برداشتن تگ خوانده‌شده" : "ثبت به‌عنوان خوانده‌شده"}">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                     </button>
                     <button class="mini-btn" data-act="import" title="افزودن متن / فصل به این کتاب">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
@@ -4879,6 +5037,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
                 e.stopPropagation();
                 const act = btn.dataset.act;
                 if (act === "open") openBook(book.id);
+                else if (act === "toggle-read") toggleBookRead(book.id);
                 else if (act === "import") openAddAIModal("prompt", book.id);
                 else if (act === "backup") exportBookBackup(book.id);
                 else if (act === "edit") openBookFormModal(book.id);
@@ -5054,10 +5213,22 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
               state.readingProgress = { bookId: null, chapterId: null, page: 1, scrollTop: 0 };
               if (state.db) await dbPut("meta", { key: "readingProgress", value: state.readingProgress });
             }
+            let prefsDirty = false;
             if (state.prefs.bookFonts && state.prefs.bookFonts[bookId]) {
               delete state.prefs.bookFonts[bookId];
-              savePrefs();
+              prefsDirty = true;
             }
+            if (state.prefs.readBooks && state.prefs.readBooks[bookId]) {
+              delete state.prefs.readBooks[bookId];
+              prefsDirty = true;
+            }
+            removedChIds.forEach(cid => {
+              if (state.prefs.readChapters && state.prefs.readChapters[cid]) {
+                delete state.prefs.readChapters[cid];
+                prefsDirty = true;
+              }
+            });
+            if (prefsDirty) savePrefs();
             state.books.forEach((b, i) => { b.order = i; });
             await dbPutMany("books", state.books);
 
@@ -5090,6 +5261,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
             const chs = getChaptersForBook(book.id);
             const chIdSet = new Set(chs.map(c => c.id));
             const isReading = state.readingProgress.chapterId && chIdSet.has(state.readingProgress.chapterId);
+            const isBkRead = isBookRead(book.id);
             const colorMeta = getBookColorMeta(book.coverColor);
             const card = document.createElement("div");
             card.className = `chapter-item${book.id === state.currentBookId ? " active" : ""}`;
@@ -5103,6 +5275,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
                 ${book.category && !(book.isPublic && book.category.trim() === "عمومی") ? `<span class="badge">${escapeHtml(book.category)}</span>` : ""}
                 <span>${toFaDigits(chs.length)} بخش</span>
                 ${book.isSample ? `<span class="badge badge-sample">نمونه</span>` : ""}
+                ${isBkRead ? `<span class="badge badge-read">${READ_CHECK_SVG}<span>خوانده‌شده</span></span>` : ""}
                 ${isReading ? `<span class="badge badge-reading">در حال مطالعه</span>` : ""}
               </div>
             `;
@@ -5133,6 +5306,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           const localIdx = bookChapters.findIndex(x => x.id === ch.id);
           const isActive = ch.id === state.currentChapterId;
           const isCurrentReading = state.readingProgress.chapterId === ch.id;
+          const isChRead = isChapterRead(ch.id);
           const prog = getChapterProgress(ch.id);
           const savedParaInfo = getSavedParagraphInfo(ch, prog);
           const hasAutoProgress = prog && (prog.page > 1 || prog.scrollTop > 40 || savedParaInfo);
@@ -5158,6 +5332,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
               <span>${toFaDigits((ch.paragraphs || []).length)} بند</span>
               ${hlCount > 0 ? `<span>• ${toFaDigits(hlCount)} یادداشت</span>` : ""}
               ${ch.isSample ? `<span class="badge badge-sample">نمونه</span>` : ""}
+              ${isChRead ? `<span class="badge badge-read">${READ_CHECK_SVG}<span>خوانده‌شده</span></span>` : ""}
               ${isCurrentReading ? `<span class="badge badge-reading">در حال مطالعه</span>` : ""}
               ${progressBadgeHtml}
               ${bookmarkBadgeHtml}
@@ -5169,6 +5344,9 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
               </button>
               <button class="mini-btn" data-act="down" title="انتقال به پایین" ${localIdx >= bookChapters.length - 1 ? "disabled" : ""}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <button class="mini-btn${isChRead ? " is-active-read" : ""}" data-act="toggle-read" title="${isChRead ? "برداشتن تگ خوانده‌شده" : "ثبت به‌عنوان خوانده‌شده"}" aria-label="${isChRead ? "برداشتن تگ خوانده‌شده" : "ثبت به‌عنوان خوانده‌شده"}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               </button>
               <button class="mini-btn" data-act="backup" title="پشتیبان‌گیری از این بخش">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -5190,6 +5368,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
               const act = btn.dataset.act;
               if (act === "up") moveChapter(ch.id, -1);
               else if (act === "down") moveChapter(ch.id, 1);
+              else if (act === "toggle-read") toggleChapterRead(ch.id);
               else if (act === "backup") exportChapterBackup(ch.id);
               else if (act === "edit") openEditChapterModal(ch.id);
               else if (act === "delete") confirmDeleteChapter(ch.id);
@@ -5333,18 +5512,71 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       function buildPaginationBar(page, totalPages, startIdx, endIdx, totalParagraphs) {
         const bar = document.createElement("div");
         bar.className = "pagination-bar";
+        const showPageControls = totalPages > 1;
         bar.innerHTML = `
           <div class="pagination-info">
-            صفحه ${toFaDigits(page)} از ${toFaDigits(totalPages)}
+            ${showPageControls ? `صفحه ${toFaDigits(page)} از ${toFaDigits(totalPages)} ` : ""}
             <span style="color:var(--text-muted);font-weight:normal;">(بند ${toFaDigits(startIdx + 1)} تا ${toFaDigits(endIdx)} از ${toFaDigits(totalParagraphs)})</span>
           </div>
+          <div class="pagination-jump-group">
+            <form class="pagination-jump" data-jump-form="paragraph" autocomplete="off">
+              <span>برو به بند:</span>
+              <input type="text" inputmode="numeric" class="pagination-jump-input" data-jump-input="paragraph" placeholder="۱–${toFaDigits(totalParagraphs)}" aria-label="شماره بند" />
+              <button type="submit" class="btn btn-secondary btn-sm pagination-jump-btn">برو</button>
+            </form>
+            ${showPageControls ? `
+            <span class="pagination-jump-divider" aria-hidden="true"></span>
+            <form class="pagination-jump" data-jump-form="page" autocomplete="off">
+              <span>برو به صفحه:</span>
+              <input type="text" inputmode="numeric" class="pagination-jump-input" data-jump-input="page" placeholder="۱–${toFaDigits(totalPages)}" aria-label="شماره صفحه" />
+              <button type="submit" class="btn btn-secondary btn-sm pagination-jump-btn">برو</button>
+            </form>
+            ` : ""}
+          </div>
+          ${showPageControls ? `
           <div class="pagination-controls">
             <button class="btn btn-secondary btn-sm" data-page="prev" ${page <= 1 ? "disabled" : ""}>→ صفحه قبل</button>
             <button class="btn btn-secondary btn-sm" data-page="next" ${page >= totalPages ? "disabled" : ""}>صفحه بعد ←</button>
           </div>
+          ` : ""}
         `;
-        bar.querySelector("[data-page='prev']").addEventListener("click", () => goToPage(page - 1));
-        bar.querySelector("[data-page='next']").addEventListener("click", () => goToPage(page + 1));
+        const prevBtn = bar.querySelector("[data-page='prev']");
+        const nextBtn = bar.querySelector("[data-page='next']");
+        if (prevBtn) prevBtn.addEventListener("click", () => goToPage(page - 1));
+        if (nextBtn) nextBtn.addEventListener("click", () => goToPage(page + 1));
+
+        const paraForm = bar.querySelector("[data-jump-form='paragraph']");
+        if (paraForm) {
+          paraForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const inp = paraForm.querySelector("[data-jump-input='paragraph']");
+            const num = parseLocalizedPositiveInt(inp ? inp.value : "");
+            if (!num || num > totalParagraphs) {
+              showToast(`شماره بند باید عددی بین ۱ تا ${toFaDigits(totalParagraphs)} باشد.`, "error");
+              if (inp) inp.focus();
+              return;
+            }
+            const ch = getChapterById(state.currentChapterId);
+            const targetPara = ch && ch.paragraphs ? ch.paragraphs[num - 1] : null;
+            if (!targetPara) return;
+            jumpToParagraph(ch.id, targetPara.id);
+          });
+        }
+
+        const pageForm = bar.querySelector("[data-jump-form='page']");
+        if (pageForm) {
+          pageForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const inp = pageForm.querySelector("[data-jump-input='page']");
+            const num = parseLocalizedPositiveInt(inp ? inp.value : "");
+            if (!num || num > totalPages) {
+              showToast(`شماره صفحه باید عددی بین ۱ تا ${toFaDigits(totalPages)} باشد.`, "error");
+              if (inp) inp.focus();
+              return;
+            }
+            goToPage(num);
+          });
+        }
         return bar;
       }
 
@@ -5420,6 +5652,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         // Chapter Header Card
         const chBookmarks = getBookmarksForChapter(ch.id);
         const chBookmarkSet = new Set(chBookmarks.map(b => b.paragraphId));
+        const isCurrentChRead = isChapterRead(ch.id);
         const headerCard = document.createElement("section");
         headerCard.className = "chapter-header";
         headerCard.innerHTML = `
@@ -5429,6 +5662,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
             ${totalPages > 1 ? `<span class="badge">صفحه ${toFaDigits(state.currentPage)} از ${toFaDigits(totalPages)}</span>` : ""}
             ${ch.isSample ? `<span class="badge badge-sample">نمونه</span>` : ""}
             <span id="headerBookmarkSlot" style="display:inline-flex;align-items:center;">${chBookmarks.length > 0 ? `<button class="badge badge-bookmark" id="btnHeaderShowBookmarks" title="مشاهده بندهای نشانک‌شده این بخش">${BOOKMARK_SVG}<span>${toFaDigits(chBookmarks.length)} نشانک</span></button>` : ""}</span>
+            <button type="button" class="badge badge-read-toggle${isCurrentChRead ? " is-read" : ""}" id="btnHeaderToggleRead" title="${isCurrentChRead ? "برداشتن تگ خوانده‌شده" : "ثبت این بخش به‌عنوان خوانده‌شده"}">${READ_CHECK_SVG}<span>${isCurrentChRead ? "خوانده‌شده" : "ثبت خوانده‌شده"}</span></button>
           </div>
           <div class="chapter-title-row">
             <h1 class="chapter-title">${escapeHtml(ch.title)}</h1>
@@ -5497,10 +5731,14 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         if (showBmHeaderBtn) {
           showBmHeaderBtn.addEventListener("click", () => openBookmarksSidebarForChapter(ch.id));
         }
+        const toggleReadHeaderBtn = headerCard.querySelector("#btnHeaderToggleRead");
+        if (toggleReadHeaderBtn) {
+          toggleReadHeaderBtn.addEventListener("click", () => toggleChapterRead(ch.id));
+        }
         container.appendChild(headerCard);
 
-        // Top Pagination Bar
-        if (totalPages > 1) {
+        // Top Pagination / Go-To Bar
+        if (allParagraphs.length > 1 || totalPages > 1) {
           container.appendChild(buildPaginationBar(state.currentPage, totalPages, startIdx, endIdx, allParagraphs.length));
         }
 
@@ -5621,8 +5859,8 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           container.appendChild(card);
         });
 
-        // Bottom Pagination Bar
-        if (totalPages > 1) {
+        // Bottom Pagination / Go-To Bar
+        if (allParagraphs.length > 1 || totalPages > 1) {
           container.appendChild(buildPaginationBar(state.currentPage, totalPages, startIdx, endIdx, allParagraphs.length));
         }
 
@@ -5906,6 +6144,10 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
             if (state.chapterProgress && state.chapterProgress[chapterId]) {
               delete state.chapterProgress[chapterId];
               await persistChapterProgressMeta();
+            }
+            if (state.prefs.readChapters && state.prefs.readChapters[chapterId]) {
+              delete state.prefs.readChapters[chapterId];
+              savePrefs();
             }
             const remBookChs = getChaptersForBook(chBookId);
             remBookChs.forEach((c, i) => { c.order = i; });
@@ -6471,9 +6713,10 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           const isChecked = selectedSet.has(p.id) || (defaultSelectedIds === null && idx === 0);
           const lbl = document.createElement("label");
           lbl.className = "share-paragraph-checkbox";
+          const previewSnippet = (p.ar || p.fa || "").slice(0, 50);
           lbl.innerHTML = `
             <input type="checkbox" value="${p.id}" ${isChecked ? "checked" : ""} />
-            <span>بند ${toFaDigits(idx + 1)}: ${escapeHtml(p.ar.slice(0, 50))}...</span>
+            <span>بند ${toFaDigits(idx + 1)}: ${escapeHtml(previewSnippet)}${(p.ar || p.fa || "").length > 50 ? "..." : ""}</span>
           `;
           lbl.querySelector("input").addEventListener("change", updateShareCardPreview);
           listEl.appendChild(lbl);
@@ -6484,6 +6727,18 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         $("shareCardHeaderCat").textContent = ch.category || "فصل";
         if ($("shareCardFooterBook")) {
           $("shareCardFooterBook").textContent = book ? book.title : "کتابخانه دوزبانه";
+        }
+
+        state.shareLangMode = (state.prefs.langMode === "fa" || state.prefs.langMode === "ar") ? state.prefs.langMode : "both";
+        if ($("shareLangControl")) {
+          $("shareLangControl").querySelectorAll("button").forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.lang === state.shareLangMode);
+            btn.onclick = () => {
+              state.shareLangMode = (btn.dataset.lang === "fa" || btn.dataset.lang === "ar") ? btn.dataset.lang : "both";
+              $("shareLangControl").querySelectorAll("button").forEach(b => b.classList.toggle("active", b === btn));
+              updateShareCardPreview();
+            };
+          });
         }
 
         $("shareThemeControl").querySelectorAll("button").forEach(btn => {
@@ -6512,6 +6767,10 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
       function updateShareCardPreview() {
         const ch = getChapterById(state.currentChapterId);
         if (!ch) return;
+        const lang = (state.shareLangMode === "fa" || state.shareLangMode === "ar") ? state.shareLangMode : "both";
+        if ($("shareCardFooterLang")) {
+          $("shareCardFooterLang").textContent = lang === "fa" ? "فقط فارسی" : (lang === "ar" ? "فقط عربی" : "عربی • فارسی");
+        }
         const checkboxes = document.querySelectorAll("#shareParagraphCheckboxes input:checked");
         const selectedIds = Array.from(checkboxes).map(i => i.value);
         const bodyEl = $("shareCardBodyContent");
@@ -6528,11 +6787,18 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           const item = document.createElement("div");
           item.className = "share-card-item";
           const parsedH = parseHeadingField(p.heading);
-          const headingHtml = parsedH ? `<div style="font-weight:700;font-size:14px;color:var(--gold);margin-bottom:4px;">${escapeHtml(parsedH.ar || parsedH.fa)}</div>` : "";
+          const headingText = parsedH
+            ? (lang === "fa" ? (parsedH.fa || parsedH.ar) : (lang === "ar" ? (parsedH.ar || parsedH.fa) : (parsedH.ar || parsedH.fa)))
+            : "";
+          const headingHtml = headingText ? `<div style="font-weight:700;font-size:14px;color:var(--gold);margin-bottom:4px;">${escapeHtml(headingText)}</div>` : "";
+          const showAr = (lang === "ar" || lang === "both") && !!p.ar;
+          const showFa = (lang === "fa" || lang === "both") && !!p.fa;
+          const arHtml = showAr ? `<div class="share-card-ar"${showFa ? "" : ' style="margin-bottom:0;"'}>${escapeHtml(p.ar)}</div>` : "";
+          const faHtml = showFa ? `<div class="share-card-fa">${escapeHtml(p.fa)}</div>` : "";
           item.innerHTML = `
             ${headingHtml}
-            <div class="share-card-ar">${escapeHtml(p.ar)}</div>
-            <div class="share-card-fa">${escapeHtml(p.fa)}</div>
+            ${arHtml}
+            ${faHtml}
           `;
           bodyEl.appendChild(item);
         });
@@ -6594,15 +6860,21 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           "---------------------------------------------",
           ""
         ].filter((line, idx) => idx !== 0 || line !== "");
+        const lang = (state.shareLangMode === "fa" || state.shareLangMode === "ar") ? state.shareLangMode : "both";
         selectedIds.forEach(pid => {
           const p = ch.paragraphs.find(x => x.id === pid);
           if (!p) return;
-          lines.push(`عربی: ${p.ar}`);
-          lines.push(`فارسی: ${p.fa}`);
+          if ((lang === "ar" || lang === "both") && p.ar) {
+            lines.push(lang === "both" ? `عربی: ${p.ar}` : p.ar);
+          }
+          if ((lang === "fa" || lang === "both") && p.fa) {
+            lines.push(lang === "both" ? `فارسی: ${p.fa}` : p.fa);
+          }
           lines.push("");
         });
         lines.push("---");
-        lines.push(book ? `برگرفته از «${book.title}» — کتابخانه دوزبانه` : "برگرفته از کتابخانه دوزبانه");
+        const footerSuffix = lang === "fa" ? "کتابخانه دوزبانه (فارسی)" : (lang === "ar" ? "کتابخانه دوزبانه (عربی)" : "کتابخانه دوزبانه");
+        lines.push(book ? `برگرفته از «${book.title}» — ${footerSuffix}` : `برگرفته از ${footerSuffix}`);
         copyText(lines.join("\n"), "متن کارت برای اشتراک‌گذاری کپی شد!");
       }
 
@@ -7299,6 +7571,10 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
         const bookFontOverride = (state.prefs.bookFonts && state.prefs.bookFonts[book.id])
           ? state.prefs.bookFonts[book.id]
           : null;
+        const readStatus = {
+          isBookRead: isBookRead(book.id),
+          readChapterIds: chapters.filter(c => isChapterRead(c.id)).map(c => c.id)
+        };
 
         const backup = {
           app: "کتابخانه دوزبانه",
@@ -7311,6 +7587,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           },
           exportedAt: new Date().toISOString(),
           bookFontOverride,
+          readStatus,
           readingProgress,
           chapterProgress,
           bookmarks,
@@ -7356,6 +7633,9 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
             chapterTitle: ch.title || "بدون عنوان"
           },
           exportedAt: new Date().toISOString(),
+          readStatus: {
+            isChapterRead: isChapterRead(ch.id)
+          },
           readingProgress,
           chapterProgress,
           bookmarks,
@@ -7458,6 +7738,9 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           const bookFontOverride = data.bookFontOverride && typeof data.bookFontOverride === "object" && !Array.isArray(data.bookFontOverride)
             ? data.bookFontOverride
             : null;
+          const readStatus = data.readStatus && typeof data.readStatus === "object" && !Array.isArray(data.readStatus)
+            ? data.readStatus
+            : null;
 
           const sanitizedChapters = data.chapters.map((ch) => {
             if (!ch || typeof ch !== "object") return ch;
@@ -7481,6 +7764,7 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
             backupScope,
             scopeMeta,
             bookFontOverride,
+            readStatus,
             books: Array.isArray(data.books) ? data.books : [],
             chapters: sanitizedChapters,
             highlights: Array.isArray(data.highlights) ? data.highlights : [],
@@ -7601,6 +7885,8 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
           if (d.prefs) {
             state.prefs = { ...DEFAULT_PREFS, ...d.prefs };
             state.prefs.bookFonts = normalizeBookFontsMap(state.prefs.bookFonts);
+            state.prefs.readBooks = normalizeIdFlagMap(state.prefs.readBooks);
+            state.prefs.readChapters = normalizeIdFlagMap(state.prefs.readChapters);
             savePrefs();
           }
           if (d.readingProgress) {
@@ -7744,6 +8030,48 @@ Process ALL provided pages completely now and output ONLY the JSON object.`;
                 savePrefs();
               }
             }
+          }
+          // Restore read tags from single-book or single-chapter backup
+          if (d.readStatus) {
+            let readPrefsChanged = false;
+            if (!state.prefs.readBooks || typeof state.prefs.readBooks !== "object") state.prefs.readBooks = {};
+            if (!state.prefs.readChapters || typeof state.prefs.readChapters !== "object") state.prefs.readChapters = {};
+            if (d.backupScope === "book" && d.scopeMeta && d.scopeMeta.bookId) {
+              const bId = d.scopeMeta.bookId;
+              if (d.readStatus.isBookRead === true) {
+                state.prefs.readBooks[bId] = true;
+                readPrefsChanged = true;
+              } else if (overwriteExisting && d.readStatus.isBookRead === false && state.prefs.readBooks[bId]) {
+                delete state.prefs.readBooks[bId];
+                readPrefsChanged = true;
+              }
+              if (Array.isArray(d.readStatus.readChapterIds)) {
+                const readSet = new Set(d.readStatus.readChapterIds.filter(x => typeof x === "string" && x));
+                if (overwriteExisting) {
+                  for (const chId of overwrittenChIds) {
+                    if (readSet.has(chId)) state.prefs.readChapters[chId] = true;
+                    else delete state.prefs.readChapters[chId];
+                    readPrefsChanged = true;
+                  }
+                }
+                for (const chId of readSet) {
+                  if (!state.prefs.readChapters[chId]) {
+                    state.prefs.readChapters[chId] = true;
+                    readPrefsChanged = true;
+                  }
+                }
+              }
+            } else if (d.backupScope === "chapter" && d.scopeMeta && d.scopeMeta.chapterId) {
+              const cId = d.scopeMeta.chapterId;
+              if (d.readStatus.isChapterRead === true) {
+                state.prefs.readChapters[cId] = true;
+                readPrefsChanged = true;
+              } else if (overwriteExisting && d.readStatus.isChapterRead === false && state.prefs.readChapters[cId]) {
+                delete state.prefs.readChapters[cId];
+                readPrefsChanged = true;
+              }
+            }
+            if (readPrefsChanged) savePrefs();
           }
         }
 
